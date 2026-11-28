@@ -1,6 +1,4 @@
-![Site tour](docs/site-tour.webp)
 
-▶ [Watch the full tour in HD](docs/site-tour.webm)
 
 Personal portfolio of **Satyam Kumar**, DevOps Engineer at Kimbal, Delhi.
 
