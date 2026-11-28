@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude
+*.pdf
+private/
+docs/
+source-images/

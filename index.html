@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satyam Kumar · DevOps Engineer</title>
+    <meta
+      name="description"
+      content="Satyam Kumar — DevOps Engineer with a DevSecOps background and cybersecurity enthusiast from Delhi, India. An anime-styled developer portfolio: projects, achievements, a live dev-mode workspace and secure-by-default engineering."
+    />
+    <meta name="theme-color" content="#C8E5F2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('satyam.theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript for its animations and interactive sections.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

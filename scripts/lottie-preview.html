@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Lottie preview</title>
+<body style="margin:0;display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#ddd;font-family:sans-serif">
+  <script src="/node_modules/lottie-web/build/player/lottie_light.min.js"></script>
+  <script>
+    // Dev-only: open via the Vite dev server at /scripts/art/lottie-preview.html
+    // ?n=a,b,c previews specific files
+    const q = new URLSearchParams(location.search).get('n');
+    for (const n of q ? q.split(',') : ['hello', 'rio', 'toggle', 'trophy', 'mail-sent', 'scroll-down', 'lock', 'security']) {
+      const f = document.createElement('figure');
+      f.style.cssText = 'margin:0;background:#fff;width:180px';
+      const box = document.createElement('div');
+      box.style.cssText = 'width:180px;height:180px;outline:1px dashed #aaa';
+      f.append(box, Object.assign(document.createElement('figcaption'), { textContent: n }));
+      document.body.append(f);
+      const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, path: `/lottie/${n}.json` });
+      a.addEventListener('DOMLoaded', () => a.goToAndStop(Math.floor(a.totalFrames * 0.7), true));
+    }
+  </script>
+</body>

@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.env*
+!.env.example
+.claude
+
+# Private documents: the resume holds a real email address and phone number
+*.pdf
+
+
+# private documents (resume holds a real email and phone)
+private/

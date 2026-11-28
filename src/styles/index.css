@@ -1,0 +1,1046 @@
+@import 'tailwindcss' source('..');
+@import '@fontsource/dela-gothic-one/latin-400.css';
+
+/* Latin-only variable fonts: the packages' default CSS ships every script subset. */
+@font-face {
+  font-family: 'Nunito Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('../../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Caveat Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* ------------------------------------------------------------------
+   Design tokens. Light = pastel blue / white / lavender / pink.
+   Dark = charcoal / navy / purple / lime. Same identity in both.
+   ------------------------------------------------------------------ */
+:root,
+:root[data-theme='light'] {
+  --bg: #fafbfd;
+  --bg-tint: #eef6fb;
+  --bg-blue: #c8e5f2;
+  --bg-lav: #efeafb;
+  --bg-pink: #fbeef2;
+  --surface: #ffffff;
+  --surface-2: #f4f8fc;
+  --ink: #18233a;
+  --ink-soft: #3a475e;
+  --border: #25354d;
+  --shadow: #25354d;
+  --sky: #75b9d7;
+  --light-blue: #c8e5f2;
+  --lav: #b8a7e8;
+  --pink: #f2c0ce;
+  --purple: #7951d9;
+  --lime: #c7f04a;
+  --coral: #f18b7b;
+  --navy: #25354d;
+  --charcoal: #171922;
+  --accent: #7951d9;
+  --on-accent: #ffffff;
+  --doodle: #25354d;
+  --logo-accent: #7951d9;
+  /* Dev Mode (code workspace) */
+  --dm-bg: #eef6fb;
+  --dm-veil: rgba(238, 246, 251, 0.82);
+  --dm-veil-strong: rgba(238, 246, 251, 0.94);
+  --dm-ink: #25354d;
+  --dm-soft: #55657e;
+  --win-bg: rgba(255, 255, 255, 0.96);
+  --win-bar: #eef2f8;
+  --win-line: #25354d;
+  --code-ln: #a9b4c8;
+  --syn-str: #4d7c0f;
+  --syn-kw: #be185d;
+  --syn-key: #1d6fa5;
+  --syn-punct: #7a869c;
+  --syn-text: #25354d;
+  --term-prompt: #4d7c0f;
+  --term-out: #55657e;
+  --stage-idle: #f4f8fc;
+  --track: rgba(37, 53, 77, 0.12);
+  --packet: #7951d9;
+  --star: #b8a7e8;
+  --band-bg: #e9ecfb;
+  --rain: rgba(70, 105, 150, 0.6);
+  --band-veil: rgba(233, 236, 251, 0.86);
+  --hand-accent: #5a33c4;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #171922;
+  --bg-tint: #1b2030;
+  --bg-blue: #1f2a40;
+  --bg-lav: #221f36;
+  --bg-pink: #2a1f2c;
+  --surface: #222838;
+  --surface-2: #2a3145;
+  --ink: #eef2f8;
+  --ink-soft: #a7b2c6;
+  --border: #39425c;
+  --shadow: #0b0d14;
+  --accent: #c7f04a;
+  --on-accent: #171922;
+  --doodle: #c7f04a;
+  --logo-accent: #b8a7e8;
+  --dm-bg: #11131c;
+  --dm-veil: rgba(17, 19, 28, 0.8);
+  --dm-veil-strong: rgba(17, 19, 28, 0.95);
+  --dm-ink: #eef2f8;
+  --dm-soft: #b4bed0;
+  --win-bg: rgba(20, 24, 38, 0.95);
+  --win-bar: #1b2030;
+  --win-line: #0b0d14;
+  --code-ln: #4b5675;
+  --syn-str: #c7f04a;
+  --syn-kw: #f2c0ce;
+  --syn-key: #75b9d7;
+  --syn-punct: #8f9bb3;
+  --syn-text: #eef2f8;
+  --term-prompt: #c7f04a;
+  --term-out: #b4bed0;
+  --stage-idle: #2a3145;
+  --track: rgba(255, 255, 255, 0.1);
+  --packet: #ffffff;
+  --star: #ffffff;
+  --band-bg: #171922;
+  --band-veil: rgba(23, 25, 34, 0.82);
+  --hand-accent: #f2c0ce;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
+  --font-hand: 'Caveat Variable', 'Comic Sans MS', cursive;
+  --font-sans: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg: var(--bg);
+  --color-tint: var(--bg-tint);
+  --color-blue: var(--bg-blue);
+  --color-lavbg: var(--bg-lav);
+  --color-pinkbg: var(--bg-pink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-border: var(--border);
+  --color-sky: var(--sky);
+  --color-light-blue: var(--light-blue);
+  --color-lav: var(--lav);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-navy: var(--navy);
+  --color-charcoal: var(--charcoal);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --radius-card: 1.75rem;
+  --radius-tile: 1.25rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-wiggle: wiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -14px) scale(1.04);
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -430;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  /* Large and ultrawide screens: grow the root size so the whole design (all in rem)
+     scales with the display. Both width and height must be large; the 50% part keeps
+     browser zoom and the visitor's own font size working. Stays 16px up to ~1800px. */
+  font-size: clamp(100%, calc(50% + min(0.46875vw, 0.8333vh)), 200%);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--charcoal);
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+[data-theme='dark'] :focus-visible {
+  outline-color: var(--lime);
+}
+
+/* in the base layer: unlayered, this would beat utilities such as h-full */
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- reusable pieces ---------- */
+@layer components {
+  .sticker {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
+  .sticker-sm {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius-tile);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
+    border: 2.5px solid var(--border);
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.92rem;
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background-color 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--shadow);
+  }
+  .btn-primary {
+    background: var(--purple);
+    color: #fff;
+  }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--charcoal);
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--surface);
+    color: var(--ink);
+    max-width: 100%;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .eyebrow {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--purple);
+  }
+  [data-theme='dark'] .eyebrow {
+    color: var(--lime);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+  .section {
+    position: relative;
+    padding-block: clamp(3.25rem, 6.5vw, 5rem);
+    overflow: clip;
+  }
+  .container-x {
+    width: min(75rem, 100%);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  /* dark featured bands stay dark in both themes */
+  .band-dark {
+    --surface: #222838;
+    --surface-2: #2a3145;
+    --ink: #eef2f8;
+    --ink-soft: #b4bed0;
+    --border: #0b0d14;
+    --shadow: #0b0d14;
+    --accent: #c7f04a;
+    --doodle: #c7f04a;
+    background: #171922;
+    color: var(--ink);
+  }
+  /* Featured band: soft periwinkle in light mode, charcoal in dark mode */
+  .band {
+    background: var(--band-bg);
+    color: var(--ink);
+    transition: background-color 0.4s ease;
+  }
+  [data-theme='dark'] .band {
+    --surface: #222838;
+    --surface-2: #2a3145;
+    --ink: #eef2f8;
+    --ink-soft: #b4bed0;
+    --border: #0b0d14;
+    --shadow: #0b0d14;
+  }
+  .dot-grid {
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- theme adaptation ---------- */
+/* Pastel tiles: full pastel in light mode, a soft tinted surface in dark mode. */
+.tint {
+  background: var(--tint);
+  color: var(--charcoal);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+[data-theme='dark'] .tint {
+  background: color-mix(in srgb, var(--tint) 32%, var(--surface));
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--tint) 55%, var(--border));
+}
+/* Spot-illustration backgrounds keep more colour so dark outlines stay readable. */
+.tint-art {
+  background: var(--tint);
+}
+[data-theme='dark'] .tint-art {
+  background: color-mix(in srgb, var(--tint) 62%, var(--surface));
+}
+/* Daylight scene artwork is dimmed slightly at night so it does not glare. */
+.scene {
+  transition: filter 0.4s ease;
+}
+[data-theme='dark'] .scene {
+  filter: brightness(0.86) saturate(1.05) contrast(1.04);
+}
+/* Purple text is too dark on charcoal: use lavender instead in dark mode. */
+[data-theme='dark'] .text-purple,
+[data-theme='dark'] .hover\:text-purple:hover {
+  color: var(--lav);
+}
+/* Lottie stickers sit on a light card in both themes */
+.lottie-card {
+  background: #fff;
+}
+[data-theme='dark'] .lottie-card {
+  background: #eef2f8;
+}
+
+/* ---------- anime sky ---------- */
+.sky-star {
+  animation: star-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+.sun-rays {
+  animation: spin 40s linear infinite;
+}
+.sky-cloud {
+  left: 0;
+  animation-name: cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-star,
+  .sun-rays,
+  .sky-cloud {
+    animation: none;
+  }
+}
+
+/* ---------- anime sun & moon ---------- */
+.sun-bob {
+  animation: sun-bob 5s ease-in-out infinite;
+}
+@keyframes sun-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+.moon-sway {
+  transform-origin: 50% 0%;
+  animation: moon-sway 6s ease-in-out infinite;
+}
+@keyframes moon-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-4px);
+  }
+}
+.moon-halo {
+  animation: halo 4s ease-in-out infinite;
+}
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.moon-z {
+  animation: zz 3s ease-in-out infinite;
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-bob,
+  .moon-sway,
+  .moon-halo,
+  .moon-z {
+    animation: none;
+  }
+}
+
+/* ---------- anime water ---------- */
+.water-glint {
+  filter: blur(1px);
+  animation: glint 2.8s ease-in-out infinite alternate;
+  mask-image: repeating-linear-gradient(180deg, black 0 3px, transparent 3px 6px);
+}
+@keyframes glint {
+  from {
+    opacity: 0.65;
+    transform: translateX(-50%) scaleX(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.15);
+  }
+}
+.water-ripple {
+  opacity: 0.6;
+  animation: ripple-drift ease-in-out infinite alternate;
+}
+@keyframes ripple-drift {
+  from {
+    transform: translateX(-14px) scaleX(0.7);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateX(14px) scaleX(1.1);
+    opacity: 0.8;
+  }
+}
+.rain-ring {
+  animation: rain-ring 1.4s ease-out infinite;
+}
+@keyframes rain-ring {
+  from {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-glint,
+  .water-ripple,
+  .rain-ring {
+    animation: none;
+  }
+}
+
+/* ---------- seasonal weather ---------- */
+.sky-fade-in {
+  animation: sky-fade 2.6s ease-in-out both;
+}
+@keyframes sky-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.snowflake {
+  position: absolute;
+  top: -30px;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 3px rgba(121, 81, 217, 0.35));
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snow-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(var(--sway), 50vh) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 105vh) rotate(360deg);
+  }
+}
+.winter-mist {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.55), transparent);
+  animation: mist 9s ease-in-out infinite alternate;
+}
+@keyframes mist {
+  from {
+    opacity: 0.5;
+    transform: translateX(-2%);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateX(2%);
+  }
+}
+.raindrop {
+  position: absolute;
+  top: -40px;
+  width: 1.5px;
+  border-radius: 2px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--rain, rgba(200, 225, 255, 0.85)));
+  transform: rotate(12deg);
+  animation: rain-fall linear infinite;
+}
+@keyframes rain-fall {
+  to {
+    translate: -60px 110vh;
+  }
+}
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6ff9e;
+  box-shadow: 0 0 10px 4px rgba(199, 240, 74, 0.7);
+  animation: firefly ease-in-out infinite alternate;
+}
+@keyframes firefly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(40px, -30px);
+    opacity: 0.3;
+  }
+}
+.sky-leaf {
+  position: absolute;
+  left: -40px;
+  animation-name: leaf-across;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes leaf-across {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(55vw, 60px) rotate(200deg);
+  }
+  100% {
+    transform: translate(115vw, 10px) rotate(400deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather {
+    display: none;
+  }
+}
+
+/* ---------- hero sakura: branch to the bottom of the home section ---------- */
+.hero-petal {
+  will-change: transform;
+  position: absolute;
+  top: -20px;
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 1px rgba(223, 106, 144, 0.25));
+  animation-name: hero-petal;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* slow wind: each petal is carried sideways by --wind while it sways and flutters (rotateX/Y flips it like a real petal) */
+@keyframes hero-petal {
+  0% {
+    transform: translate(0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.9;
+  }
+  25% {
+    transform: translate(calc(var(--wind, -160px) * 0.22 + var(--sway)), calc(var(--fall, 900px) * 0.25)) rotate(80deg) rotateX(55deg) rotateY(20deg);
+  }
+  50% {
+    transform: translate(calc(var(--wind, -160px) * 0.5 - var(--sway) * 0.5), calc(var(--fall, 900px) * 0.5)) rotate(170deg) rotateX(10deg) rotateY(60deg);
+  }
+  75% {
+    transform: translate(calc(var(--wind, -160px) * 0.78 + var(--sway) * 0.7), calc(var(--fall, 900px) * 0.75)) rotate(260deg) rotateX(60deg) rotateY(15deg);
+  }
+  94% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--wind, -160px), var(--fall, 900px)) rotate(360deg) rotateX(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+}
+/* gentle gusts: the whole cloud of petals is nudged by a slow breeze */
+.wind-gust {
+  position: absolute;
+  inset: 0;
+  animation: wind-gust 16s ease-in-out infinite;
+}
+@keyframes wind-gust {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-26px);
+  }
+  55% {
+    transform: translateX(-38px);
+  }
+  80% {
+    transform: translateX(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-petals,
+  .wind-gust {
+    display: none;
+    animation: none;
+  }
+}
+
+/* ---------- repel ---------- */
+[data-repel] {
+  transition: translate 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+/* ---------- click sparkles ---------- */
+.spark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+}
+.spark {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+  translate: -50% -50%;
+  animation: spark 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes spark {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- ambient sakura ---------- */
+.ambient-petal {
+  position: absolute;
+  top: -5vh;
+  opacity: 0.85;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(37, 53, 77, 0.18));
+  animation-name: petal-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+/* falling with a slow breeze from the right: drifts left while it sways and flutters */
+@keyframes petal-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translate(10px, 27vh) rotate(90deg) rotateX(55deg);
+  }
+  50% {
+    transform: translate(-60px, 55vh) rotate(200deg) rotateX(10deg);
+  }
+  75% {
+    transform: translate(-70px, 82vh) rotate(280deg) rotateX(60deg);
+  }
+  100% {
+    transform: translate(-130px, 110vh) rotate(360deg) rotateX(0deg);
+  }
+}
+@media (max-width: 640px) {
+  .ambient-petal:nth-child(2n) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-petals {
+    display: none;
+  }
+}
+
+/* ---------- rocket ---------- */
+.rocket-flame {
+  animation: flame-flicker 0.12s ease-in-out infinite alternate;
+}
+@keyframes flame-flicker {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+}
+.speed-line {
+  height: 40%;
+  animation: speed 0.35s linear infinite;
+}
+@keyframes speed {
+  from {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(160%);
+    opacity: 0;
+  }
+}
+
+/* ---------- dev mode sky ---------- */
+.shooting-star {
+  position: absolute;
+  height: 2px;
+  width: 120px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--star), transparent);
+  transform: rotate(-28deg);
+  opacity: 0;
+  animation: shoot 7s ease-in infinite;
+}
+@keyframes shoot {
+  0%,
+  80% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  83% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -420px 220px;
+  }
+}
+.code-float {
+  position: absolute;
+  bottom: -40px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 800;
+  opacity: 0;
+  animation: code-rise 14s linear infinite;
+}
+@keyframes code-rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+/* travelling data packet along the pipeline; moved with translate (its track is a
+   size container) because animating `left` re-ran layout on every frame */
+.packet {
+  animation: packet 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes packet {
+  from {
+    translate: -50% -50%;
+  }
+  to {
+    translate: calc(100cqw - 50%) -50%;
+  }
+}
+
+.card-shine {
+  animation: card-shine 5s ease-in-out infinite;
+}
+@keyframes card-shine {
+  0%,
+  55% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(560%) skewX(-12deg);
+  }
+}
+
+@keyframes scanline {
+  0%,
+  100% {
+    transform: translateY(-260%);
+  }
+  50% {
+    transform: translateY(260%);
+  }
+}
+
+/* ---------- sakura cursor trail ---------- */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  border-radius: 80% 10% 80% 10%;
+  opacity: 0.95;
+  will-change: transform, opacity;
+  animation: petal-fall 1.3s ease-out forwards;
+}
+@keyframes petal-fall {
+  to {
+    transform: translate(var(--dx), 70px) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ---------- now-playing equaliser ---------- */
+.eq-bar {
+  height: 30%;
+  animation: eq 0.9s ease-in-out infinite;
+}
+@keyframes eq {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* memory card flip */
+.flip {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- off-screen zones hold still (see hooks/useOffscreenPause.ts) ---------- */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- thunderstorm (live weather) ---------- */
+.lightning {
+  background: rgba(235, 240, 255, 0.85);
+  opacity: 0;
+  animation: lightning 7s linear infinite;
+}
+@keyframes lightning {
+  0%, 88%, 92%, 96%, 100% {
+    opacity: 0;
+  }
+  89%, 94% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightning {
+    animation: none;
+  }
+}
+
+/* ---------- very small screens (button phones, 240-320px wide) ---------- */
+@media (max-width: 300px) {
+  html {
+    font-size: 87.5%;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  dd,
+  figcaption,
+  a {
+    overflow-wrap: anywhere;
+  }
+  .container-x {
+    padding-inline: 0.75rem;
+  }
+}
