@@ -1,4 +1,6 @@
 @import 'tailwindcss' source('..');
+/* the still copy of the hero is written by this file, with the same classes */
+@source '../../vite-first-paint.ts';
 @import '@fontsource/dela-gothic-one/latin-400.css';
 
 /* Latin-only variable fonts: the packages' default CSS ships every script subset. */
@@ -745,6 +747,19 @@ body {
     display: none;
     animation: none;
   }
+}
+
+/* ---------- first screen ----------
+   The backdrop shared by the still hero in the HTML (vite-first-paint.ts) and the live
+   one; the live sky and decorations sit on top of it. */
+.boot-hero {
+  background: linear-gradient(180deg, var(--bg-blue), var(--bg) 88%);
+}
+/* slow connection: the still hero was already on screen, so what the live one adds
+   (sky, petals, navigation) fades in instead of popping (see hooks/intro.ts) */
+.intro-skip .hero-decor,
+.intro-skip body > #root > header {
+  animation: sky-fade 0.9s ease both;
 }
 
 /* ---------- theme switch: the new theme opens in a circle from the toggle ----------
