@@ -5,6 +5,12 @@ export const site = {
   name: 'Satyam Kumar',
   brand: 'SATYAM',
   location: 'Delhi, India',
+  /**
+   * Public address of the deployed site, without a trailing slash, e.g. 'https://satyam.dev'.
+   * Once set, the build adds the canonical link and the share-preview image
+   * (public/og.png) for LinkedIn, WhatsApp, X and friends. Leave '' until it is live.
+   */
+  url: '',
   roles: ['DevOps Engineer at Kimbal', 'DevSecOps & Cybersecurity', 'AI & Cyber Security Student'],
   tagline: 'CREATING. BUILDING. SECURING.',
   altTagline: 'Curious Mind. Creative Soul. Secure Systems.',

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './hooks/theme';
 import { startSmoothScroll } from './hooks/smoothScroll';
@@ -7,14 +7,32 @@ import { Nav } from './components/Nav';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Loader } from './components/Loader';
 import { AmbientPetals, ClickSparks, Repel } from './components/Ambient';
+import { PointerFx } from './components/PointerFx';
 import { Hero } from './sections/Hero';
 
 // sections below the first screen arrive in a separate chunk
 const BelowFold = lazy(() => import('./sections/BelowFold'));
 
+/** False until the browser has a quiet moment after the first paint. */
+function useIdle() {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const go = () => setIdle(true);
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(go, { timeout: 1500 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(go, 600);
+    return () => clearTimeout(id);
+  }, []);
+  return idle;
+}
+
 export function App() {
   useEffect(() => startSmoothScroll(), []);
   useOffscreenPause();
+  // decoration only: mounted once the hero is up, so it never competes with the first paint
+  const idle = useIdle();
 
   return (
     <ThemeProvider>
@@ -28,9 +46,14 @@ export function App() {
         </a>
         <Loader />
         <ScrollProgress />
-        <ClickSparks />
-        <Repel />
-        <AmbientPetals />
+        {idle && (
+          <>
+            <ClickSparks />
+            <Repel />
+            <AmbientPetals />
+            <PointerFx />
+          </>
+        )}
         <Nav />
         <main>
           <Hero />

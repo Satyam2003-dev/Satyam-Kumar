@@ -16,3 +16,9 @@ npm run dev
 ```
 
 Open http://localhost:5173.
+
+## Before going live
+
+Set `site.url` in `src/data/profile.ts` to the deployed address (no trailing slash).
+The build then adds the canonical link and the share-preview image (`public/og.png`)
+used by LinkedIn, WhatsApp and X.

@@ -32,7 +32,7 @@ export function SlangMarquee({
       <div
         className={`${reverse ? 'rotate-1' : '-rotate-1'} -mx-[4vw] w-[calc(100%+8vw)] overflow-hidden border-y-[2.5px] border-border py-2.5 text-charcoal ${tone === 'lime' ? 'bg-lime' : 'bg-pink'}`}
       >
-        <div className="flex w-max motion-safe:[animation:marquee_68s_linear_infinite]" style={{ animationDirection: reverse ? 'reverse' : 'normal' }}>
+        <div data-marquee className="flex w-max motion-safe:[animation:marquee_68s_linear_infinite]" style={{ animationDirection: reverse ? 'reverse' : 'normal' }}>
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 items-center">
               {[...lines, ...lines].map((l, i) => (

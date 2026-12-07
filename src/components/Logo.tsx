@@ -4,7 +4,7 @@ import { site } from '../data/profile';
 export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const tilt = [-6, 4, -3, 5, -4, 3];
   return (
-    <span className={`display group relative inline-flex select-none items-end ${size === 'lg' ? 'text-5xl md:text-6xl' : 'text-[1.35rem] sm:text-[1.6rem]'}`} aria-label={`${site.brand}.`}>
+    <span className={`display group relative inline-flex select-none items-end ${size === 'lg' ? 'text-5xl md:text-6xl' : 'text-[1.35rem] sm:text-[1.6rem]'}`} role="img" aria-label={`${site.brand}.`}>
       {site.brand.split('').map((ch, i) => (
         <span
           key={i}

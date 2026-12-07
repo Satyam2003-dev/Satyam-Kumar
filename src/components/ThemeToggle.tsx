@@ -60,8 +60,9 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => {
-        toggle();
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
       className="relative h-9 w-[4.125rem] shrink-0 overflow-hidden rounded-full transition-transform hover:scale-105 active:scale-95"
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
