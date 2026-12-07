@@ -10,7 +10,7 @@ import { TechIcon } from '../components/TechIcon';
 import { Blob, Heart, Plus, SketchCircle, Sparkle, SpeechBubble, Squiggle, Star } from '../components/Doodles';
 import { scrollToId } from '../hooks/smoothScroll';
 import { useTheme } from '../hooks/theme';
-import { useIntroDone } from '../hooks/intro';
+import { skipIntro, useIntroDone } from '../hooks/intro';
 import { useTilt } from '../hooks/useTilt';
 import { AnimeSky } from '../components/AnimeSky';
 import { HeroPetals } from '../components/Ambient';
@@ -27,6 +27,7 @@ function Letters({ text, className, delay = 0 }: { text: string; className?: str
         <motion.span
           key={i}
           className="inline-block"
+          {...still}
           variants={{ hidden: { y: '110%', rotate: 8, opacity: 0 }, show: { y: 0, rotate: 0, opacity: 1, transition: { ...spring, delay: delay + i * 0.04 } } }}
         >
           {ch}
@@ -40,6 +41,11 @@ function Letters({ text, className, delay = 0 }: { text: string; className?: str
 const step = (hidden: Record<string, number | string>, show: Record<string, number | string>, delay: number, extra: object = spring) => ({
   variants: { hidden, show: { ...show, transition: { ...extra, delay } } },
 });
+/**
+ * For the pieces that are also in the still copy of the hero (vite-first-paint.ts):
+ * when the visitor has already been looking at that copy, they start in place.
+ */
+const still = skipIntro ? ({ initial: 'show' } as const) : {};
 
 const stickers = [
   {
@@ -82,13 +88,15 @@ export function Hero() {
   const started = useIntroDone();
   const tilt = useTilt<HTMLDivElement>();
   const roomy = useMediaQuery('(min-width: 1024px) and (min-height: 700px)');
-  const still = reduce || !roomy;
-  const artY = useTransform(() => (still ? 0 : Math.min(scrollYProgress.get(), 1) * 60));
-  const textY = useTransform(() => (still ? 0 : Math.min(scrollYProgress.get(), 1) * -60));
-  const fade = useTransform(() => (still ? 1 : 1 - Math.min(scrollYProgress.get() / 0.8, 1) * 0.8));
+  const flat = reduce || !roomy;
+  const artY = useTransform(() => (flat ? 0 : Math.min(scrollYProgress.get(), 1) * 60));
+  const textY = useTransform(() => (flat ? 0 : Math.min(scrollYProgress.get(), 1) * -60));
+  const fade = useTransform(() => (flat ? 1 : 1 - Math.min(scrollYProgress.get() / 0.8, 1) * 0.8));
 
   return (
-    <section id="home" ref={ref} aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-clip pt-28 md:pt-32" style={{ background: 'var(--bg)' }}>
+    <section id="home" ref={ref} aria-labelledby="hero-title" className="boot-hero relative flex min-h-[100svh] flex-col overflow-clip pt-28 md:pt-32">
+      {/* everything decorative fades in over the plain backdrop of the still copy */}
+      <div className="hero-decor">
       <AnimeSky theme={theme} />
       {/* background shapes */}
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,black,transparent_85%)]" />
@@ -104,6 +112,7 @@ export function Hero() {
         <Lottie name="sakura-fall" speed={0.5} className="aspect-video w-full" />
       </div>
       <HeroPetals />
+      </div>
       <AnimeSticker name="shiba-stare" caption="psst… scroll" className="absolute bottom-28 left-3 z-20 hidden 2xl:block" size="h-24 w-24" tilt={-3} delay={1.4} />
 
       <motion.div initial="hidden" animate={started ? 'show' : 'hidden'} className="container-x relative z-10 grid flex-1 items-center gap-10 pb-10 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
@@ -116,6 +125,7 @@ export function Hero() {
               aria-hidden
               className="relative inline-grid h-[4.25rem] w-28 shrink-0 -rotate-3 place-items-center overflow-hidden rounded-2xl border-[2.5px] border-border bg-white px-1 shadow-[4px_4px_0_var(--shadow)] md:h-20 md:w-32"
               {...step({ scale: 0, rotate: -18 }, { scale: 1, rotate: -3 }, 0.05)}
+              {...still}
             >
               <Lottie name="hello" className="absolute inset-1" viewBox="155 190 520 325" stillFrame={60} />
               <Sparkle className="absolute -right-1.5 -top-1.5 h-4 w-4 text-lime" />
@@ -124,6 +134,7 @@ export function Hero() {
               aria-hidden
               className="font-hand text-[clamp(1.7rem,3vw,2.2rem)] font-bold leading-none text-purple [[data-theme=dark]_&]:text-lime"
               {...step({ opacity: 0, x: -12 }, { opacity: 1, x: 0 }, 0.2)}
+              {...still}
             >
               I&apos;m
             </motion.span>
@@ -137,13 +148,13 @@ export function Hero() {
               <Letters text="KUMAR" delay={0.2} className="text-purple [text-shadow:5px_5px_0_var(--lime)] [[data-theme=dark]_&]:text-lav" />
             </span>
           </h1>
-          <motion.div className="-mt-1 h-5 w-56 text-coral" style={{ originX: 0 }} {...step({ scaleX: 0 }, { scaleX: 1 }, 0.55, { duration: 0.6 })}>
+          <motion.div className="-mt-1 h-5 w-56 text-coral" style={{ originX: 0 }} {...step({ scaleX: 0 }, { scaleX: 1 }, 0.55, { duration: 0.6 })} {...still}>
             <Squiggle className="h-full w-full" />
           </motion.div>
 
           {/* slides only, never fades: this is the largest text on screen, and text that starts
               invisible is not counted as painted until its fade begins (a slower LCP) */}
-          <motion.div {...step({ y: 26 }, { y: 0 }, 0.3, { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] })}>
+          <motion.div {...step({ y: 26 }, { y: 0 }, 0.3, { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] })} {...still}>
             <p className="mt-5 inline-flex flex-wrap items-center gap-2 text-[clamp(1rem,1.8vw,1.2rem)] font-extrabold">
               <span className="chip !bg-lime !text-charcoal">DevOps Engineer @ Kimbal</span>
               <span aria-hidden className="hidden text-purple sm:inline">
@@ -193,17 +204,20 @@ export function Hero() {
               aria-hidden
               className="absolute inset-0 rounded-[2rem] border-[2.5px] border-border bg-lav"
               {...step({ rotate: 0, opacity: 0 }, { rotate: 7, opacity: 1 }, 0.2)}
+              {...still}
             />
             <motion.span
               aria-hidden
               className="absolute inset-0 rounded-[2rem] border-[2.5px] border-border bg-lime"
               {...step({ rotate: 0, opacity: 0 }, { rotate: -5, opacity: 1 }, 0.3)}
+              {...still}
             />
             <SketchCircle className="absolute -inset-x-[12%] -inset-y-[8%] text-purple opacity-40" />
 
             <motion.figure
               className="group relative m-0 -rotate-2 rounded-[2rem] border-[2.5px] border-border bg-surface p-3 shadow-[8px_8px_0_var(--shadow)] transition-transform duration-500 hover:rotate-0 sm:p-3.5"
               {...step({ y: 70, opacity: 0, rotate: -10 }, { y: 0, opacity: 1, rotate: -2 }, 0.12)}
+              {...still}
             >
               <span aria-hidden className="absolute -top-4 left-1/2 z-20 h-8 w-28 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-pink/90 shadow-sm" />
               <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-border">
@@ -216,7 +230,7 @@ export function Hero() {
                     height={1104}
                     alt="Anime-style portrait of Satyam smiling and waving, wearing a red jacket over a white hoodie with headphones around his neck"
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     className="block aspect-[2/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     draggable={false}
                   />
