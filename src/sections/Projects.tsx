@@ -10,11 +10,14 @@ import { ProjectCover } from '../components/ProjectCover';
 import { Modal } from '../components/Modal';
 import { Sparkle, Star } from '../components/Doodles';
 import { AnimeSticker } from '../components/AnimeSticker';
+import { useTilt } from '../hooks/useTilt';
 
 function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
+  const tilt = useTilt<HTMLDivElement>();
   return (
+    <div ref={tilt} className="tilt flex" style={{ ['--tilt' as string]: '2.5deg' }}>
     <motion.article
-      className="group sticker flex flex-col overflow-hidden"
+      className="group sticker relative flex w-full flex-col overflow-hidden"
       initial={{ opacity: 0, y: 60, rotate: i ? 2 : -2 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -54,7 +57,9 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => vo
           )}
         </div>
       </div>
+      <span aria-hidden className="tilt-glare pointer-events-none absolute inset-0 z-10" />
     </motion.article>
+    </div>
   );
 }
 

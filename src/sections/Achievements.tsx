@@ -47,11 +47,11 @@ function Badge({ name, color, icon, url, index, unlocked }: { name: string; colo
           </motion.span>
         )}
       </div>
-      <motion.p className="display mt-3 text-lg leading-tight" animate={{ opacity: unlocked ? 1 : 0.5 }} transition={{ delay: index * 0.22 + 0.2 }}>
+      <motion.p className="display mt-3 text-lg leading-tight" animate={{ opacity: unlocked ? 1 : 0.72 }} transition={{ delay: index * 0.22 + 0.2 }}>
         {name}
       </motion.p>
       <p className="text-xs font-extrabold uppercase tracking-widest text-ink-soft">TryHackMe</p>
-      <a href={url} target="_blank" rel="noreferrer" className="chip mt-3 transition-colors hover:!bg-lime hover:!text-charcoal" aria-label={`View the ${name} certificate on TryHackMe`}>
+      <a href={url} target="_blank" rel="noreferrer" className="chip mt-3 transition-colors hover:!bg-lime hover:!text-charcoal" aria-label={`View certificate: ${name} on TryHackMe`}>
         View certificate <ExternalLink size={13} />
       </a>
     </li>
@@ -187,7 +187,7 @@ export function Achievements() {
                 <p className="relative mt-1 font-bold text-ink-soft">{c.issuer}</p>
                 <div className="relative mt-4 flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-surface-2 px-3 py-1 text-xs font-extrabold">{c.date}</span>
-                  <a href={c.url} target="_blank" rel="noreferrer" className="chip transition-colors hover:!bg-lime hover:!text-charcoal" aria-label={`View the ${c.name} certificate`}>
+                  <a href={c.url} target="_blank" rel="noreferrer" className="chip transition-colors hover:!bg-lime hover:!text-charcoal" aria-label={`View certificate: ${c.name}`}>
                     View certificate <ExternalLink size={13} />
                   </a>
                 </div>

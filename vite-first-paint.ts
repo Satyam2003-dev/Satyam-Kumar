@@ -6,8 +6,10 @@ import { site } from './src/data/profile';
  *  1. paints the name and links straight from the HTML, before any JavaScript arrives
  *     (React replaces it on mount). Very old browsers that cannot run the site, such as
  *     those on button phones, keep this page and its working links;
- *  2. preloads the fonts and hero picture, which the browser would otherwise only
- *     discover after the JavaScript had run.
+ *  2. preloads the fonts, the hero picture and the below-the-fold chunk, which the browser
+ *     would otherwise only discover after the JavaScript had run;
+ *  3. describes the page for search engines and link previews (JSON-LD, and the
+ *     canonical link and share image once `site.url` is set in src/data/profile.ts).
  */
 
 // plain CSS on purpose: old engines ignore the layered stylesheet the app uses
@@ -58,10 +60,37 @@ export function firstPaint(): Plugin {
           tags.push({
             tag: 'link',
             // imagesizes must match HERO_SIZES in src/sections/Hero.tsx
-            attrs: { rel: 'preload', as: 'image', imagesrcset: `/${small} 480w, /${large} 736w`, imagesizes: '(min-width: 1800px) 23vw, (min-width: 1024px) 350px, 70vw', fetchpriority: 'high' },
+            attrs: { rel: 'preload', as: 'image', imagesrcset: `/${small} 480w, /${large} 736w`, imagesizes: '(min-width: 1800px) 21vw, (min-width: 1024px) 320px, 63vw', fetchpriority: 'high' },
             injectTo: 'head',
           });
         }
+        // rendered straight after the hero, so fetch it alongside the main script, not after it
+        const below = find(/BelowFold-[\w-]+\.js$/);
+        if (below) tags.push({ tag: 'link', attrs: { rel: 'modulepreload', href: `/${below}`, crossorigin: true }, injectTo: 'head' });
+
+        const sameAs = Object.values(site.links).filter(Boolean);
+        const person = {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: site.name,
+          jobTitle: 'DevOps Engineer',
+          worksFor: { '@type': 'Organization', name: 'Kimbal' },
+          address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
+          knowsAbout: ['DevOps', 'DevSecOps', 'Cloud security', 'AWS', 'CI/CD', 'Linux', 'Cybersecurity'],
+          sameAs,
+          ...(site.url ? { url: site.url, image: `${site.url}/og.png` } : {}),
+        };
+        // a data block, not a script the browser runs, so the Content Security Policy is unaffected
+        tags.push({ tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(person).replace(/</g, '\\u003c'), injectTo: 'head' });
+        if (site.url) {
+          tags.push({ tag: 'link', attrs: { rel: 'canonical', href: `${site.url}/` }, injectTo: 'head' });
+          tags.push({ tag: 'meta', attrs: { property: 'og:url', content: `${site.url}/` }, injectTo: 'head' });
+          tags.push({ tag: 'meta', attrs: { property: 'og:image', content: `${site.url}/og.png` }, injectTo: 'head' });
+          tags.push({ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' });
+          tags.push({ tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' });
+          tags.push({ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' });
+        }
+
         return { html: html.replace('<div id="root"></div>', `<div id="root">${splash()}</div>`), tags };
       },
     },

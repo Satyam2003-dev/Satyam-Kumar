@@ -18,7 +18,9 @@ export function Counter({ value, prefix = '', suffix = '' }: { value: number; pr
   }, [inView, reduce, value]);
 
   return (
-    <span ref={ref} aria-label={`${prefix}${value.toLocaleString('en-IN')}${suffix}`}>
+    <span ref={ref}>
+      {/* screen readers get the final number, not the count-up */}
+      <span className="sr-only">{`${prefix}${value.toLocaleString('en-IN')}${suffix}`}</span>
       <span aria-hidden>
         {prefix}
         {n.toLocaleString('en-IN')}
