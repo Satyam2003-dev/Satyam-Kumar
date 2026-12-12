@@ -85,7 +85,7 @@ function CameraArt() {
           animationDuration: '2.4s',
         }}
       >
-        <path d="M148 20 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#A6FF00" stroke={L} strokeWidth="2.5" strokeLinejoin="round" />
+        <path transform="translate(32 -6) scale(.8)" d="M148 20 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#A6FF00" stroke={L} strokeWidth="2.5" strokeLinejoin="round" />
       </g>
       <path d="M22 30 v12 M16 36 h12" stroke={L} strokeWidth="3.5" strokeLinecap="round" />
     </svg>
@@ -132,7 +132,7 @@ export function Interests() {
         </ul>
 
         {/* off the clock: writing and photography */}
-        <div className="mt-16 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-16 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
             <p className="eyebrow">off the clock</p>
             <h3 className="display mt-1 text-2xl md:text-3xl">When I'm not shipping pipelines</h3>
@@ -147,7 +147,7 @@ export function Interests() {
             className="w-[min(11rem,52vw)] shrink-0 self-center sm:mr-4 sm:self-auto"
           />
         </div>
-        <div className="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <div className="mt-12 grid gap-5 sm:mt-14 lg:grid-cols-[1.35fr_1fr]">
           <motion.div className="lift h-full" {...rise()}>
           <article className={`${card} p-5 md:p-7`}>
             <div className="flex items-start gap-4">

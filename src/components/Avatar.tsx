@@ -70,7 +70,7 @@ export function Polaroid({
 }) {
   return (
     <figure
-      className={`group relative m-0 rounded-[1.6rem] border-[2.5px] border-border bg-surface p-3 shadow-[7px_7px_0_var(--shadow)] transition-transform duration-500 hover:rotate-0 ${className}`}
+      className={`group relative m-0 rounded-[1.6rem] border-[2.5px] border-border bg-surface p-3 shadow-[7px_7px_0_var(--shadow)] transition-transform duration-500 hover:scale-[1.03] ${className}`}
       style={{ rotate: `${tilt}deg` }}
     >
       <span aria-hidden className="absolute -top-4 left-1/2 z-20 h-8 w-24 -translate-x-1/2 -rotate-3 rounded-sm opacity-90" style={{ background: tape }} />
