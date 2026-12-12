@@ -38,21 +38,13 @@ function viewerPlace() {
 }
 const PLACE = viewerPlace();
 
-export type Season = 'winter' | 'spring' | 'summer' | 'monsoon' | 'autumn';
-const SEASONS: Season[] = ['winter', 'spring', 'summer', 'monsoon', 'autumn'];
-const MONSOON_ZONES = ['Asia/Kolkata', 'Asia/Calcutta', 'Asia/Dhaka', 'Asia/Kathmandu', 'Asia/Karachi', 'Asia/Colombo'];
+import { seasonOn, SEASONS, type Season } from '../data/seasons';
+export type { Season };
 
-/** Season from the browser's date and hemisphere (no weather service, nothing leaves the browser). */
 function seasonAt(now: Date): Season {
   const forced = new URLSearchParams(location.search).get('season') as Season | null;
   if (forced && SEASONS.includes(forced)) return forced;
-  let v = now.getMonth() + (now.getDate() - 1) / 31; // 0 = 1 Jan … 12
-  if (PLACE.lat < 0) v = (v + 6) % 12; // southern hemisphere
-  if (v >= 10.45 || v < 2) return 'winter'; // mid-Nov → Feb
-  if (v < 4) return 'spring'; // Mar → Apr
-  if (PLACE.lat >= 0 && MONSOON_ZONES.includes(PLACE.tz) && v >= 6 && v < 8.5) return 'monsoon'; // Jul → mid-Sep
-  if (v < 8.5) return 'summer'; // May → mid-Sep
-  return 'autumn'; // mid-Sep → mid-Nov
+  return seasonOn(now.getMonth(), now.getDate());
 }
 
 /** Season for the visitor right now (browser date + region). */
@@ -129,7 +121,8 @@ function skyAt(now: Date, live: LiveSky | null): SkyState {
   }
   // preview weather with ?weather=clear|cloudy|fog|drizzle|rain|snow|storm
   const forcedWeather = new URLSearchParams(location.search).get('weather') as Weather | null;
-  const weather = forcedWeather && WEATHERS.includes(forcedWeather) ? forcedWeather : (live?.weather ?? null);
+  // the calendar decides the weather; a live reading is not used (only ?weather= for previews)
+  const weather = forcedWeather && WEATHERS.includes(forcedWeather) ? forcedWeather : null;
   return { phase, season: seasonAt(now), progress: Math.min(1, Math.max(0, progress)), now, sunrise, sunset, weather };
 }
 
@@ -265,30 +258,20 @@ function Snowflake({ size }: { size: number }) {
  */
 function effectsFor(season: Season, phase: Phase, weather: Weather | null) {
   const nightish = phase === 'night' || phase === 'dusk' || phase === 'dawn';
-  if (weather) {
-    const calm = weather === 'clear' || weather === 'cloudy';
-    return {
-      snow: weather === 'snow',
-      rain: weather === 'rain' || weather === 'storm' || weather === 'drizzle',
-      drizzle: weather === 'drizzle',
-      storm: weather === 'storm',
-      mist: weather === 'fog',
-      overcast: weather === 'cloudy',
-      fireflies: calm && season === 'summer' && nightish,
-      leaves: calm && season === 'autumn',
-      petals: calm && season === 'spring',
-    };
-  }
+  // The calendar decides the season's weather (snow in winter, rain in the monsoon, petals in
+  // spring and autumn). A live reading of real rain, snow, a storm or fog still shows on top.
+  const live = weather && weather !== 'clear' && weather !== 'cloudy' ? weather : null;
+  const wet = season === 'monsoon';
   return {
-    snow: season === 'winter' && nightish,
-    rain: season === 'monsoon',
-    drizzle: false,
-    storm: false,
-    mist: season === 'winter' && (phase === 'morning' || phase === 'dawn'),
-    overcast: false,
-    fireflies: season === 'summer' && nightish,
-    leaves: season === 'autumn',
-    petals: season === 'spring',
+    snow: live ? live === 'snow' : season === 'winter',
+    rain: live ? live === 'rain' || live === 'storm' || live === 'drizzle' : wet,
+    drizzle: live === 'drizzle',
+    storm: live === 'storm',
+    mist: live ? live === 'fog' : season === 'winter' && (phase === 'morning' || phase === 'dawn'),
+    overcast: weather === 'cloudy' || (!live && wet),
+    fireflies: !live && season === 'summer' && nightish,
+    leaves: false,
+    petals: !live && (season === 'spring' || season === 'autumn'),
   };
 }
 
@@ -346,9 +329,10 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
   const isNight = phase === 'night';
   const showStars = phase === 'night' || phase === 'dusk' || (phase === 'dawn' && progress < 0.02);
   // body travels along an arc across the top of the hero
-  // arc across the right half of the hero, clear of the heading
-  const x = 42 + progress * 54;
-  const y = 64 - Math.sin(progress * Math.PI) * 54;
+  // arc across the whole top of the hero: it peaks in the free space above the portrait
+  const x = 12 + progress * 82;
+  // the sky box starts 20% above the hero, so keep the whole arc inside the part you can see
+  const y = 56 - Math.sin(progress * Math.PI) * 28.5;
   const glow = {
     dawn: 'rgba(255,190,160,.7)',
     morning: 'rgba(255,240,190,.75)',

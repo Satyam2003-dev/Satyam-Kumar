@@ -149,9 +149,6 @@ export function Contact() {
       <Divider color="var(--bg)" variant="zigzag" />
       <Heart className="absolute left-[8%] top-28 hidden h-8 w-8 text-pink motion-safe:animate-float lg:block" />
       <Star className="absolute right-[10%] top-36 hidden h-9 w-9 text-lime motion-safe:animate-wiggle lg:block" />
-      <div aria-hidden className="pointer-events-none absolute -left-20 top-4 z-0 w-[min(38.75rem,90vw)] opacity-80">
-        <Lottie name="sakura-fall" speed={0.5} className="aspect-video w-full" />
-      </div>
       <div className="container-x">
         <SectionHeading eyebrow="say hello!" title={contact.heading} highlight="AWESOME!" id="contact-title" />
         <Reveal className="-mt-8 mb-12 text-center text-lg text-ink-soft">

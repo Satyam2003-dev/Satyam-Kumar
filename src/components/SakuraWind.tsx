@@ -96,8 +96,8 @@ function sprite(kind: Kind, variant: number, back: boolean) {
 
 /** What falls in each season: sakura always leads. */
 function pick(season: Season, r: number): Kind {
-  if (season === 'winter') return r < 0.35 ? 'snow' : r < 0.45 ? 'blossom' : 'sakura';
-  if (season === 'autumn') return r < 0.35 ? 'maple' : r < 0.45 ? 'leaf' : 'sakura';
+  if (season === 'winter') return r < 0.6 ? 'snow' : r < 0.7 ? 'blossom' : 'sakura';
+  if (season === 'autumn') return r < 0.3 ? 'blossom' : 'sakura';
   if (season === 'spring') return r < 0.25 ? 'blossom' : 'sakura';
   return r < 0.25 ? 'leaf' : r < 0.35 ? 'blossom' : 'sakura'; // summer, monsoon
 }
