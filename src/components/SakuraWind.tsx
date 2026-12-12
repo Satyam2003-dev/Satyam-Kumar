@@ -95,7 +95,7 @@ function sprite(kind: Kind, variant: number, back: boolean) {
     g.stroke(new Path2D('M12 5.5 9.8 3.4M12 5.5l2.2-2.1M12 18.5l-2.2 2.1M12 18.5l2.2 2.1'));
   } else {
     const maple = kind === 'maple';
-    const tones = maple ? ['#FF6B57', '#F2A65A', '#E4553F'] : ['#8FCB8B', '#B6FF1F', '#6FBF73'];
+    const tones = maple ? ['#FF4F3D', '#F2A65A', '#E4553F'] : ['#8FCB8B', '#A6FF00', '#6FBF73'];
     g.fillStyle = tones[variant % tones.length];
     if (back) g.globalAlpha = 0.8;
     g.fill(new Path2D(maple ? MAPLE : LEAF));
@@ -166,7 +166,7 @@ export function SakuraWind() {
     let H = 0;
     let dpr = 1;
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = innerWidth;
       H = innerHeight;
       canvas.width = Math.round(W * dpr);

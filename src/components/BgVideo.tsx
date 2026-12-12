@@ -36,6 +36,20 @@ export function BgVideo({ src, fallback, className = '' }: { src: string; fallba
   );
 
   // play only once the source is attached and the section is on screen
+  // a video far from the screen for a while gives its decoder and buffers back
+  useEffect(() => {
+    if (!near || visible) return;
+    const id = setTimeout(() => {
+      const v = ref.current;
+      if (v) {
+        v.removeAttribute('src');
+        v.load();
+      }
+      setNear(false);
+    }, 12000);
+    return () => clearTimeout(id);
+  }, [near, visible]);
+
   useEffect(() => {
     const v = ref.current;
     if (!v || !near) return;

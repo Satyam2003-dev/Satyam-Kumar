@@ -26,31 +26,31 @@
 :root,
 :root[data-theme='light'] {
   --bg: #fafbfd;
-  --bg-tint: #e0f3ff;
-  --bg-blue: #9edcff;
-  --bg-lav: #ebe1ff;
-  --bg-pink: #ffe2ee;
+  --bg-tint: #cdeeff;
+  --bg-blue: #62cfff;
+  --bg-lav: #e0d2ff;
+  --bg-pink: #ffd0e6;
   --surface: #ffffff;
   --surface-2: #f4f8fc;
   --ink: #18233a;
   --ink-soft: #3a475e;
   --border: #25354d;
   --shadow: #25354d;
-  --sky: #1fb2ff;
-  --light-blue: #9edcff;
-  --lav: #a07cff;
-  --pink: #ff94c2;
-  --purple: #6b35ff;
-  --lime: #b6ff1f;
-  --coral: #ff6b57;
+  --sky: #00a6ff;
+  --light-blue: #62cfff;
+  --lav: #8c5cff;
+  --pink: #ff6fb1;
+  --purple: #5a1fff;
+  --lime: #a6ff00;
+  --coral: #ff4f3d;
   --navy: #25354d;
   --charcoal: #171922;
-  --accent: #6b35ff;
+  --accent: #5a1fff;
   --on-accent: #ffffff;
   --doodle: #25354d;
-  --logo-accent: #6b35ff;
+  --logo-accent: #5a1fff;
   /* Dev Mode (code workspace) */
-  --dm-bg: #e0f3ff;
+  --dm-bg: #cdeeff;
   --dm-veil: rgba(238, 246, 251, 0.82);
   --dm-veil-strong: rgba(238, 246, 251, 0.94);
   --dm-ink: #25354d;
@@ -68,9 +68,9 @@
   --term-out: #55657e;
   --stage-idle: #f4f8fc;
   --track: rgba(37, 53, 77, 0.12);
-  --packet: #6b35ff;
-  --star: #a07cff;
-  --band-bg: #dfe5ff;
+  --packet: #5a1fff;
+  --star: #8c5cff;
+  --band-bg: #cfd8ff;
   --rain: rgba(70, 105, 150, 0.6);
   --band-veil: rgba(233, 236, 251, 0.86);
   --hand-accent: #5a33c4;
@@ -89,10 +89,10 @@
   --ink-soft: #a7b2c6;
   --border: #39425c;
   --shadow: #0b0d14;
-  --accent: #b6ff1f;
+  --accent: #a6ff00;
   --on-accent: #171922;
-  --doodle: #b6ff1f;
-  --logo-accent: #a07cff;
+  --doodle: #a6ff00;
+  --logo-accent: #8c5cff;
   --dm-bg: #11131c;
   --dm-veil: rgba(17, 19, 28, 0.8);
   --dm-veil-strong: rgba(17, 19, 28, 0.95);
@@ -102,12 +102,12 @@
   --win-bar: #1b2030;
   --win-line: #0b0d14;
   --code-ln: #4b5675;
-  --syn-str: #b6ff1f;
-  --syn-kw: #ff94c2;
-  --syn-key: #1fb2ff;
+  --syn-str: #a6ff00;
+  --syn-kw: #ff6fb1;
+  --syn-key: #00a6ff;
   --syn-punct: #8f9bb3;
   --syn-text: #eef2f8;
-  --term-prompt: #b6ff1f;
+  --term-prompt: #a6ff00;
   --term-out: #b4bed0;
   --stage-idle: #2a3145;
   --track: rgba(255, 255, 255, 0.1);
@@ -115,7 +115,7 @@
   --star: #ffffff;
   --band-bg: #171922;
   --band-veil: rgba(23, 25, 34, 0.82);
-  --hand-accent: #ff94c2;
+  --hand-accent: #ff6fb1;
   color-scheme: dark;
 }
 
@@ -348,8 +348,8 @@ body {
     --ink-soft: #b4bed0;
     --border: #0b0d14;
     --shadow: #0b0d14;
-    --accent: #b6ff1f;
-    --doodle: #b6ff1f;
+    --accent: #a6ff00;
+    --doodle: #a6ff00;
     background: #171922;
     color: var(--ink);
   }

@@ -155,43 +155,43 @@ export function useViewerSky() {
 /** Gradients per phase. Light theme = pastel versions, dark theme = deep versions. */
 const skies: Record<Phase, { light: string; dark: string }> = {
   night: {
-    light: 'linear-gradient(180deg, #9C8CF0 0%, #C6BCFA 45%, #ECE6FF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #0A0F24 0%, #161B3A 45%, #1B1E33 75%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #927DFF 0%, #AD9EFF 45%, #D9CCFF 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #070D27 0%, #12183E 45%, #181C36 75%, var(--bg) 100%)',
   },
   dawn: {
-    light: 'linear-gradient(180deg, #FF9F80 0%, #FFB8D2 40%, #CDEBFF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #2B2147 0%, #5A3452 40%, #3B2A3F 70%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #FF9F80 0%, #FF9EC2 40%, #B3E1FF 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #291C4C 0%, #5F2F55 40%, #3D2742 70%, var(--bg) 100%)',
   },
   morning: {
-    light: 'linear-gradient(180deg, #62C6FF 0%, #A9E0FF 40%, #FFF1D6 72%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #1A3150 0%, #29405C 40%, #2B2C3E 72%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #62C6FF 0%, #8FD7FF 40%, #FFE8BC 72%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #133057 0%, #233F62 40%, #292A40 72%, var(--bg) 100%)',
   },
   noon: {
-    light: 'linear-gradient(180deg, #2FAEFF 0%, #7FD0FF 40%, #D4F0FF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #12345A 0%, #1C4268 40%, #1C2638 75%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #2FAEFF 0%, #7FD0FF 40%, #BBE7FF 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #093463 0%, #124272 40%, #19253B 75%, var(--bg) 100%)',
   },
   afternoon: {
-    light: 'linear-gradient(180deg, #4CB8FF 0%, #A3DBFF 40%, #FFE2B0 72%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #1B2F4E 0%, #2F3A55 40%, #3A3240 72%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #4CB8FF 0%, #89D1FF 40%, #FFD996 72%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #152E54 0%, #2A385A 40%, #3A3042 72%, var(--bg) 100%)',
   },
   golden: {
-    light: 'linear-gradient(180deg, #FF8A4C 0%, #FF9EB5 38%, #E3CCFF 72%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #3D1E3F 0%, #6A3646 35%, #3A2438 70%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #FF8A4C 0%, #FF84A2 38%, #D5B2FF 72%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #411A43 0%, #703043 35%, #3D213A 70%, var(--bg) 100%)',
   },
   dusk: {
-    light: 'linear-gradient(180deg, #9F7CFF 0%, #FF9EC4 45%, #EADFFF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #1F1A46 0%, #43285A 45%, #2A2240 75%, var(--bg) 100%)',
+    light: 'linear-gradient(180deg, #9F7CFF 0%, #FF84B4 45%, #D9C5FF 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #1B144C 0%, #442260 45%, #281E44 75%, var(--bg) 100%)',
   },
 };
 
 const waters: Record<Phase, { light: string; dark: string }> = {
-  night: { light: 'linear-gradient(180deg, #9888EE, #CFC5FA)', dark: 'linear-gradient(180deg, #0D1532, #151B35)' },
-  dawn: { light: 'linear-gradient(180deg, #FF9F85, #D0EBFF)', dark: 'linear-gradient(180deg, #3D2846, #261F35)' },
-  morning: { light: 'linear-gradient(180deg, #4DBDFF, #B3E3FF)', dark: 'linear-gradient(180deg, #1A3352, #1C2840)' },
-  noon: { light: 'linear-gradient(180deg, #1FA4FF, #8FD5FF)', dark: 'linear-gradient(180deg, #123A60, #18294A)' },
-  afternoon: { light: 'linear-gradient(180deg, #46B4FF, #FFDDB0)', dark: 'linear-gradient(180deg, #1D3150, #2E2B40)' },
-  golden: { light: 'linear-gradient(180deg, #FF8F5C, #FFB8D0)', dark: 'linear-gradient(180deg, #52283F, #2B2238)' },
-  dusk: { light: 'linear-gradient(180deg, #9A78FF, #FFB8D8)', dark: 'linear-gradient(180deg, #2A1F52, #1E1B3A)' },
+  night: { light: 'linear-gradient(180deg, #8E79FD, #B7A6FF)', dark: 'linear-gradient(180deg, #081237, #111939)' },
+  dawn: { light: 'linear-gradient(180deg, #FF9F85, #B6E0FF)', dark: 'linear-gradient(180deg, #3F244A, #251C38)' },
+  morning: { light: 'linear-gradient(180deg, #4DBDFF, #9ADAFF)', dark: 'linear-gradient(180deg, #133259, #182644)' },
+  noon: { light: 'linear-gradient(180deg, #1FA4FF, #8FD5FF)', dark: 'linear-gradient(180deg, #083A6A, #122750)' },
+  afternoon: { light: 'linear-gradient(180deg, #46B4FF, #FFD296)', dark: 'linear-gradient(180deg, #173056, #2C2843)' },
+  golden: { light: 'linear-gradient(180deg, #FF8F5C, #FF9EBF)', dark: 'linear-gradient(180deg, #572340, #2A1F3B)' },
+  dusk: { light: 'linear-gradient(180deg, #9A78FF, #FF9ECA)', dark: 'linear-gradient(180deg, #261958, #1B173E)' },
 };
 const ripples = Array.from({ length: 12 }, (_, i) => ({
   left: `${(i * 31) % 92}%`,
@@ -237,7 +237,7 @@ const flakes = Array.from({ length: 42 }, (_, i) => ({
 }));
 const drops = Array.from({ length: 60 }, (_, i) => ({ left: `${(i * 17.3) % 104 - 2}%`, dur: `${0.55 + (i % 5) * 0.12}s`, delay: `${-(i * 0.13) % 1.2}s`, h: 14 + (i % 4) * 6 }));
 const flies = Array.from({ length: 18 }, (_, i) => ({ left: `${8 + ((i * 29) % 84)}%`, top: `${30 + ((i * 17) % 55)}%`, dur: `${5 + (i % 4) * 1.6}s`, delay: `${-(i * 0.7)}s` }));
-const skyLeaves = Array.from({ length: 10 }, (_, i) => ({ top: `${6 + ((i * 13) % 50)}%`, dur: `${(16 + (i % 4) * 4) * 2}s`, delay: `${-i * 5.2}s`, size: Math.round((18 + (i % 3) * 5) / 2) + 2, color: ['#FF6B57', '#E4553F', '#F2A65A', '#F2C14E'][i % 4] }));
+const skyLeaves = Array.from({ length: 10 }, (_, i) => ({ top: `${6 + ((i * 13) % 50)}%`, dur: `${(16 + (i % 4) * 4) * 2}s`, delay: `${-i * 5.2}s`, size: Math.round((18 + (i % 3) * 5) / 2) + 2, color: ['#FF4F3D', '#E4553F', '#F2A65A', '#F2C14E'][i % 4] }));
 
 function Snowflake({ size }: { size: number }) {
   return (
@@ -359,7 +359,7 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
             <span
               key={i}
               className="sky-star absolute rounded-full"
-              style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, background: theme === 'dark' ? '#fff' : '#6B35FF' }}
+              style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, background: theme === 'dark' ? '#fff' : '#5A1FFF' }}
             />
           ))}
         </div>
@@ -389,12 +389,12 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
               <ellipse cx="44" cy="37" rx="3.6" ry="2" fill="#F59FA8" opacity=".7" />
               <path d="M30 39 q2 2 4 0" stroke="#25354D" strokeWidth="1.8" fill="none" strokeLinecap="round" />
               {/* tiny night-cap */}
-              <path d="M18 16 Q30 2 46 12 Q40 14 36 20 Q27 13 18 16 Z" fill="#6B35FF" stroke="#25354D" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M18 16 Q30 2 46 12 Q40 14 36 20 Q27 13 18 16 Z" fill="#5A1FFF" stroke="#25354D" strokeWidth="2" strokeLinejoin="round" />
               <circle cx="47" cy="12" r="3" fill="#fff" stroke="#25354D" strokeWidth="1.5" />
             </svg>
             {/* drifting z's and twinkles */}
-            <span className="moon-z absolute -right-3 -top-3 font-hand text-lg font-bold text-[#6B35FF] [[data-theme=dark]_&]:text-[#E6E1FF]">z</span>
-            <span className="moon-z absolute -right-7 -top-8 font-hand text-sm font-bold text-[#6B35FF] [animation-delay:-1.2s] [[data-theme=dark]_&]:text-[#E6E1FF]">z</span>
+            <span className="moon-z absolute -right-3 -top-3 font-hand text-lg font-bold text-[#5A1FFF] [[data-theme=dark]_&]:text-[#E6E1FF]">z</span>
+            <span className="moon-z absolute -right-7 -top-8 font-hand text-sm font-bold text-[#5A1FFF] [animation-delay:-1.2s] [[data-theme=dark]_&]:text-[#E6E1FF]">z</span>
             <span className="sky-star absolute -left-6 top-2 h-1.5 w-1.5 rounded-full bg-white" />
             <span className="sky-star absolute -bottom-3 left-10 h-1 w-1 rounded-full bg-white [animation-delay:-1s]" />
           </div>

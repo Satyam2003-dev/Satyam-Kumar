@@ -10,7 +10,7 @@ export function ClickSparks() {
     layer.className = 'spark-layer';
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
-    const colors = ['#B6FF1F', '#FF94C2', '#A07CFF', '#1FB2FF', '#FFD23F'];
+    const colors = ['#A6FF00', '#FF6FB1', '#8C5CFF', '#00A6FF', '#FFC800'];
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       for (let i = 0; i < 8; i++) {
@@ -100,13 +100,39 @@ export function Repel({ radius = 130, strength = 46 }: { radius?: number; streng
   useEffect(() => {
     if (calm() || !matchMedia('(pointer: fine)').matches) return;
     const offsets = new WeakMap<Element, [number, number]>();
+    // only the elements on screen are measured on each pointer frame: an observer keeps that set,
+    // and a slow re-scan picks up elements the page adds later (sections load as you scroll)
+    const onScreen = new Set<HTMLElement | SVGElement>();
+    const watched = new WeakSet<Element>();
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const el = e.target as HTMLElement | SVGElement;
+          if (e.isIntersecting) onScreen.add(el);
+          else {
+            onScreen.delete(el);
+            if (el.style.translate) el.style.translate = ''; // leaving the screen: back in place
+            offsets.delete(el);
+          }
+        }),
+      { rootMargin: '60px' },
+    );
+    const scan = () =>
+      document.querySelectorAll<HTMLElement | SVGElement>('[data-repel]').forEach((el) => {
+        if (!watched.has(el)) {
+          watched.add(el);
+          io.observe(el);
+        }
+      });
+    scan();
+    const rescan = setInterval(scan, 2000);
     let px = -9999;
     let py = -9999;
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      const els = document.querySelectorAll<HTMLElement | SVGElement>('[data-repel]');
+      const els = onScreen;
       const reads: [HTMLElement | SVGElement, number, number][] = [];
       // read phase: layout positions without our own offset
       for (const el of els) {
@@ -146,6 +172,8 @@ export function Repel({ radius = 130, strength = 46 }: { radius?: number; streng
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
       cancelAnimationFrame(frame);
+      clearInterval(rescan);
+      io.disconnect();
     };
   }, [radius, strength]);
   return null;

@@ -53,7 +53,7 @@ export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }:
           onViewportEnter={(e) => e?.target && scrambleLetters(e.target, 1300)}
         >
           {title.split(' ').map((word, i) => {
-            const color = ['#FFFFFF', '#B6FF1F', '#FFB8CF'][i % 3];
+            const color = ['#FFFFFF', '#A6FF00', '#FFB8CF'][i % 3];
             return (
               <span key={word} style={{ color, ['--scr-color' as string]: color }}>
                 <ScrambleLetters text={word} />

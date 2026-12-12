@@ -35,21 +35,21 @@ export function Lottie({ name, className, loop = true, label, stillFrame, autopl
   const cbs = useRef({ onReady, onComplete });
   cbs.current = { onReady, onComplete };
 
-  // wait until the box is close to the viewport before downloading anything
+  // Build the animation when its box is close to the viewport, and tear it down again once it is
+  // far away: a long page then never holds every animation's thousands of SVG nodes at once.
+  // Two margins (near / far) so it never flaps at the edge; coming back rebuilds it from the
+  // browser-cached file, long before it is on screen.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '300px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const nearIo = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '500px' });
+    const farIo = new IntersectionObserver(([e]) => !e.isIntersecting && setNear(false), { rootMargin: '2200px' });
+    nearIo.observe(el);
+    farIo.observe(el);
+    return () => {
+      nearIo.disconnect();
+      farIo.disconnect();
+    };
   }, []);
 
   useEffect(() => {

@@ -30,15 +30,15 @@ export function ProjectCover({ id }: { id: string }) {
             key={i}
             aria-hidden
             className="pc-pixel absolute bottom-[22%] aspect-square w-[1.2cqw] rounded-[2px]"
-            style={{ left: `${x}%`, background: ['#B6FF1F', '#FF94C2', '#1FB2FF'][i % 3], animationDelay: `${-i * 0.55}s` }}
+            style={{ left: `${x}%`, background: ['#A6FF00', '#FF6FB1', '#00A6FF'][i % 3], animationDelay: `${-i * 0.55}s` }}
           />
         ))}
         {/* brain scan */}
         <div className="absolute left-[10%] top-[14%] grid aspect-square w-[34%] place-items-center rounded-full border-2 border-sky/70 bg-[#0F1626]/70">
           {/* radar ring */}
           <svg aria-hidden viewBox="0 0 100 100" className="pc-spin absolute -inset-[8%] h-[116%] w-[116%]">
-            <circle cx="50" cy="50" r="48" fill="none" stroke="#1FB2FF" strokeWidth="1.4" strokeDasharray="7 6" opacity=".75" />
-            <circle cx="50" cy="2" r="2.6" fill="#B6FF1F" />
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#00A6FF" strokeWidth="1.4" strokeDasharray="7 6" opacity=".75" />
+            <circle cx="50" cy="2" r="2.6" fill="#A6FF00" />
           </svg>
           <Brain className="pc-brain h-[62%] w-[62%] text-pink" strokeWidth={1.6} />
           {/* the beam sweeps the whole scan, a glowing band trailing its line */}
@@ -49,7 +49,7 @@ export function ProjectCover({ id }: { id: string }) {
         </div>
         {/* four MRI classes: the model "picks" one after another */}
         <ul aria-hidden className="absolute bottom-[9%] left-[8%] flex gap-[1.6cqw]">
-          {['#B6FF1F', '#1FB2FF', '#A07CFF', '#FF6B57'].map((c, i) => (
+          {['#A6FF00', '#00A6FF', '#8C5CFF', '#FF4F3D'].map((c, i) => (
             <li
               key={c}
               className="pc-class grid aspect-square w-[9.5cqw] max-w-11 place-items-center rounded-lg border-2 border-sky/70 bg-[#0F1626]"
@@ -62,7 +62,7 @@ export function ProjectCover({ id }: { id: string }) {
         {/* neural network with signals running through it */}
         <svg aria-hidden viewBox="0 0 120 90" className="absolute right-[3%] top-[11%] w-[16%] overflow-visible">
           {edges.map(([[x1, y1], [x2, y2]], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1FB2FF" strokeWidth="1.5" opacity=".7" />
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#00A6FF" strokeWidth="1.5" opacity=".7" />
           ))}
           {edges.map(([[x1, y1], [x2, y2], layer], i) => (
             <line
@@ -73,7 +73,7 @@ export function ProjectCover({ id }: { id: string }) {
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke="#B6FF1F"
+              stroke="#A6FF00"
               strokeWidth="2.4"
               strokeLinecap="round"
               style={{ animationDelay: `${layer * 0.6 + (i % 4) * 0.12}s` }}
@@ -86,7 +86,7 @@ export function ProjectCover({ id }: { id: string }) {
               cx={x}
               cy={y}
               r="6"
-              fill={['#B6FF1F', '#FF94C2', '#A07CFF'][i % 3]}
+              fill={['#A6FF00', '#FF6FB1', '#8C5CFF'][i % 3]}
               stroke="#fff"
               strokeWidth="2"
               style={{ animationDelay: `${i < 3 ? 0 : i < 7 ? 0.55 : 1.15}s` }}
@@ -108,8 +108,8 @@ export function ProjectCover({ id }: { id: string }) {
       {/* little hearts and links floating up from the phone: people visiting the page */}
       {[
         { I: Heart, x: '44%', c: '#FF6B8B', d: 0 },
-        { I: Link2, x: '52%', c: '#6B35FF', d: -1.4 },
-        { I: Heart, x: '60%', c: '#FF94C2', d: -2.8 },
+        { I: Link2, x: '52%', c: '#5A1FFF', d: -1.4 },
+        { I: Heart, x: '60%', c: '#FF6FB1', d: -2.8 },
       ].map(({ I, x, c, d }, i) => (
         <I key={i} aria-hidden className="pc-float-up absolute top-[14%] h-[4cqw] w-[4cqw]" style={{ left: x, color: c, animationDelay: `${d}s` }} fill={I === Heart ? c : 'none'} />
       ))}
@@ -118,7 +118,7 @@ export function ProjectCover({ id }: { id: string }) {
         <div className="flex h-full flex-col items-center gap-[6%] rounded-[1rem] bg-[#FDF7FB] px-[8%] pt-[12%]">
           <span className="pc-hop aspect-square w-[34%] rounded-full border-2 border-[#25354D] bg-lav" />
           <span className="h-[3%] w-[60%] rounded-full bg-[#25354D]/60" />
-          {['#1FB2FF', '#FF94C2', '#B6FF1F', '#A07CFF'].map((c, i) => (
+          {['#00A6FF', '#FF6FB1', '#A6FF00', '#8C5CFF'].map((c, i) => (
             <span
               key={c}
               className="pc-tap relative flex h-[9%] w-full items-center rounded-full border-2 border-[#25354D] px-[6%]"
@@ -135,7 +135,7 @@ export function ProjectCover({ id }: { id: string }) {
       </div>
       {/* stack chips */}
       {[
-        { I: KeyRound, label: 'Google OAuth', cls: 'right-[3%] top-[12%]', bg: '#FFD23F' },
+        { I: KeyRound, label: 'Google OAuth', cls: 'right-[3%] top-[12%]', bg: '#FFC800' },
         { I: Database, label: 'MongoDB', cls: 'right-[3%] top-[42%]', bg: '#B9E6B5' },
         { I: Cloud, label: 'AWS', cls: 'right-[6%] top-[72%]', bg: '#fff' },
       ].map(({ I, label, cls, bg }, i) => (
