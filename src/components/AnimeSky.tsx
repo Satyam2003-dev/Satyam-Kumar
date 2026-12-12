@@ -185,43 +185,6 @@ const skies: Record<Phase, { light: string; dark: string }> = {
   },
 };
 
-const waters: Record<Phase, { light: string; dark: string }> = {
-  night: { light: 'linear-gradient(180deg, #8E79FD, #B7A6FF)', dark: 'linear-gradient(180deg, #201d22, #252327)' },
-  dawn: { light: 'linear-gradient(180deg, #FF9F85, #B6E0FF)', dark: 'linear-gradient(180deg, #383539, #2a282c)' },
-  morning: { light: 'linear-gradient(180deg, #4DBDFF, #9ADAFF)', dark: 'linear-gradient(180deg, #36323a, #2e2c30)' },
-  noon: { light: 'linear-gradient(180deg, #1FA4FF, #8FD5FF)', dark: 'linear-gradient(180deg, #39343e, #312e34)' },
-  afternoon: { light: 'linear-gradient(180deg, #46B4FF, #FFD296)', dark: 'linear-gradient(180deg, #37333a, #363437)' },
-  golden: { light: 'linear-gradient(180deg, #FF8F5C, #FF9EBF)', dark: 'linear-gradient(180deg, #403a3d, #2d2c2e)' },
-  dusk: { light: 'linear-gradient(180deg, #9A78FF, #FF9ECA)', dark: 'linear-gradient(180deg, #39353c, #2b292c)' },
-};
-const ripples = Array.from({ length: 12 }, (_, i) => ({
-  left: `${(i * 31) % 92}%`,
-  top: `${12 + ((i * 19) % 70)}%`,
-  w: 30 + (i % 4) * 18,
-  dur: `${3.5 + (i % 5) * 0.9}s`,
-  delay: `${-(i * 0.6)}s`,
-}));
-const rings = Array.from({ length: 9 }, (_, i) => ({ left: `${(i * 37 + 7) % 95}%`, top: `${20 + ((i * 23) % 60)}%`, delay: `${-(i * 0.35)}s` }));
-
-/** Anime lake along the horizon: mirrors the sky, reflects the sun or moon, ripples drift by. */
-function Water({ phase, rainy, theme, x }: { phase: Phase; rainy: boolean; theme: 'light' | 'dark'; x: number }) {
-  const isNight = phase === 'night';
-  const glint = isNight ? 'rgba(255,246,216,.75)' : phase === 'golden' || phase === 'dawn' ? 'rgba(255,190,140,.85)' : 'rgba(255,250,220,.9)';
-  return (
-    <div className="absolute inset-x-0 bottom-[3.25rem] h-16 overflow-hidden md:h-20" style={{ background: waters[phase][theme] }}>
-      {/* shoreline highlight */}
-      <span className="absolute inset-x-0 top-0 h-[2px] bg-white/60" />
-      {/* reflection column under the sun / moon */}
-      <span className="water-glint absolute top-0 h-full w-16 -translate-x-1/2 md:w-24" style={{ left: `${x}%`, background: `linear-gradient(180deg, ${glint}, transparent 85%)` }} />
-      {ripples.map((r, i) => (
-        <span key={i} className="water-ripple absolute h-[2px] rounded-full bg-white/70" style={{ left: r.left, top: r.top, width: r.w, animationDuration: r.dur, animationDelay: r.delay }} />
-      ))}
-      {rainy &&
-        rings.map((r, i) => <span key={i} className="rain-ring absolute h-3 w-6 rounded-[50%] border border-white/70" style={{ left: r.left, top: r.top, animationDelay: r.delay }} />)}
-    </div>
-  );
-}
-
 const stars = Array.from({ length: 34 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   top: `${(i * 23) % 55}%`,
@@ -320,7 +283,6 @@ function WeatherLayer({ season, phase, weather }: { season: Season; phase: Phase
 /** The anime sky layer. Sits behind the hero content. */
 export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
   const { phase, progress, season, weather } = useViewerSky();
-  const rainy = weather ? weather === 'rain' || weather === 'drizzle' || weather === 'storm' : season === 'monsoon';
   const grey = weather === 'rain' || weather === 'storm' || weather === 'cloudy';
   // keep the previous sky underneath so a phase change crossfades instead of snapping
   const [layers, setLayers] = useState<Phase[]>([phase]);
@@ -450,16 +412,7 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
         </svg>
       ))}
 
-      <Water phase={phase} rainy={rainy} theme={theme} x={x} />
       <WeatherLayer season={season} phase={phase} weather={weather} />
-
-      {/* distant hills silhouette for an anime horizon */}
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[7.15rem] h-14 w-full opacity-50 md:bottom-[8.15rem] md:h-16">
-        <path
-          d="M0 120 L0 70 Q120 30 240 60 T480 55 T720 40 T960 62 T1200 45 T1440 58 L1440 120 Z"
-          fill={weather === 'snow' || (!weather && season === 'winter' && (phase === 'night' || phase === 'dusk')) ? (theme === 'dark' ? '#2a2a2e' : '#EEF1FB') : theme === 'dark' ? '#1c1c20' : phase === 'golden' ? '#FF9EA6' : '#8FD0F5'}
-        />
-      </svg>
     </div>
   );
 }

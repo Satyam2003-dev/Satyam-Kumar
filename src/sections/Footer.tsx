@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowUp, MapPin, Shield } from 'lucide-react';
+import { ArrowUp, Shield } from 'lucide-react';
 import { Github, Linkedin, Medium, Pexels, Unsplash } from '../components/BrandIcons';
 import { footer, site } from '../data/profile';
 import { Logo } from '../components/Logo';
@@ -74,9 +74,6 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 border-t-2 border-dashed border-border/25 py-8 md:flex-row">
           <div className="flex flex-col items-center gap-2 text-ink md:items-start">
             <Logo />
-            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-soft">
-              <MapPin size={15} /> {site.location}
-            </span>
           </div>
           <ul className="flex flex-wrap justify-center gap-3">
             {links.map(({ href, label, icon: I }) => (

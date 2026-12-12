@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, FileDown, MapPin, Sparkles } from 'lucide-react';
+import { ArrowDown, FileDown, Sparkles } from 'lucide-react';
 import { hero, site } from '../data/profile';
 import heroSmall from '../assets/images/portrait/satyam-hero-480.webp';
 import heroLarge from '../assets/images/portrait/satyam-hero-736.webp';
@@ -198,9 +198,6 @@ export function Hero() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <span className="chip">
-                <MapPin size={14} /> {site.location}
-              </span>
               {__RESUME__ && (
                 <a href={__RESUME__} download="Satyam-Kumar-Resume.pdf" className="chip transition-colors hover:!bg-lime hover:!text-charcoal">
                   <FileDown size={14} /> Download résumé

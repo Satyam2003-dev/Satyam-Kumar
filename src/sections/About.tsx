@@ -29,9 +29,6 @@ export function About() {
           >
             <Lottie name="lock" className="h-full w-full" />
           </motion.div>
-          <p className="absolute -bottom-12 left-2 rotate-[-4deg] font-hand text-2xl font-bold text-ink-soft sm:left-6">
-            Delhi, India
-          </p>
         </Reveal>
 
         {/* text */}

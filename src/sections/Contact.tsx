@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertTriangle, Loader2, Lock, Mail, MapPin, Send, Shield } from 'lucide-react';
+import { AlertTriangle, Loader2, Lock, Mail, Send, Shield } from 'lucide-react';
 import { Github, Linkedin, Medium, Pexels, Unsplash } from '../components/BrandIcons';
 import { contact, site } from '../data/profile';
 import { SectionHeading } from '../components/SectionHeading';
@@ -128,12 +128,6 @@ export function Contact() {
       value: 'Send a message with the form',
       href: '#c-name',
       color: 'var(--light-blue)',
-    },
-    {
-      icon: MapPin,
-      label: 'Based in',
-      value: site.location,
-      color: 'var(--pink)',
     },
   ];
 

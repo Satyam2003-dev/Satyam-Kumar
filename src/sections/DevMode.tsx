@@ -1,22 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import { CheckCircle2, GitCommitHorizontal, Hammer, KeyRound, Rocket, TestTube2 } from 'lucide-react';
+import { CheckCircle2, Cloud, GitCommitHorizontal, GraduationCap, Hammer, KeyRound, Rocket, ShieldCheck, TerminalSquare, TestTube2 } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { scrollToId } from '../hooks/smoothScroll';
 import { useTheme } from '../hooks/theme';
 import { site } from '../data/profile';
 import { BgVideo } from '../components/BgVideo';
-import { RocketLaunch } from '../components/RocketLaunch';
-import { Polaroid } from '../components/Avatar';
-import nightOwl from '../assets/images/characters/night-owl.webp';
-import { AnimeSticker } from '../components/AnimeSticker';
 import { Divider } from '../components/Divider';
 import nightFallback from '../assets/images/scenes/mountains.webp';
 
 // Everything typed here comes from the resume.
 const code = `const satyam = {
   role: "DevOps Engineer @ Kimbal",
-  location: "Delhi, India",
   focus: ["cloud security", "IAM & least privilege", "CI/CD security"],
   stack: ["AWS", "Linux", "GitHub Actions", "Python"],
   studying: "MS in AI & Cyber Security @ IIT Patna",
@@ -86,7 +81,7 @@ function Editor() {
 }
 
 const session: { cmd: string; out: string[] }[] = [
-  { cmd: 'whoami', out: ['satyam · devops engineer @ kimbal · delhi'] },
+  { cmd: 'whoami', out: ['satyam · devops engineer @ kimbal'] },
   { cmd: 'cat ~/now.txt', out: ['MS in AI & Cyber Security, IIT Patna (Sep 2026 – present)'] },
   { cmd: 'ls ~/stack', out: ['aws  ec2  s3  iam  linux  ubuntu  github-actions  git  python  mongodb  mysql'] },
   { cmd: 'cat ~/certs/tryhackme', out: ['SOC Level 1 · DevSecOps · Security Engineer · AI Security'] },
@@ -219,7 +214,7 @@ function Terminal() {
         <span className="h-3 w-3 rounded-full bg-coral" />
         <span className="h-3 w-3 rounded-full bg-[#FFC800]" />
         <span className="h-3 w-3 rounded-full bg-lime" />
-        <span className="ml-2 font-mono text-xs text-[var(--dm-soft)]">satyam@delhi: ~</span>
+        <span className="ml-2 font-mono text-xs text-[var(--dm-soft)]">satyam@portfolio: ~</span>
         {ready && <span className="ml-auto font-mono text-[0.78rem] font-bold text-[var(--term-prompt)]">type help ↵</span>}
       </div>
       <div
@@ -298,83 +293,63 @@ function Pipeline() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(reduce ? stages.length : 0);
 
-  // the pipeline holds on Deploy while the rocket is in the air, then starts over
-  const [launches, setLaunches] = useState(0);
-  const rocketUp = useRef(false);
-
   useEffect(() => {
     if (!inView || reduce) return;
-    const t = setInterval(() => {
-      if (rocketUp.current) return;
-      setActive((a) => (a >= stages.length ? 0 : a + 1));
-    }, 900);
+    const t = setInterval(() => setActive((a) => (a >= stages.length ? 0 : a + 1)), 1000);
     return () => clearInterval(t);
   }, [inView, reduce]);
 
-  // every time all stages pass, Deploy fires the rocket automatically
-  useEffect(() => {
-    if (active === stages.length && !reduce) {
-      rocketUp.current = true;
-      setLaunches((n) => n + 1);
-    }
-  }, [active, reduce]);
-
   return (
-    <div ref={ref} className="relative rounded-[2rem] border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] p-6 shadow-[6px_6px_0_var(--shadow)] backdrop-blur md:p-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">how I like to ship</p>
-          <h3 className="display mt-1 text-2xl text-[var(--dm-ink)] md:text-3xl">Security built into the pipeline</h3>
-        </div>
-        <p className="max-w-sm text-sm text-[var(--dm-soft)]">CI/CD on GitHub Actions with built-in security checks, the kind of pipeline I supported at work.</p>
+    <div ref={ref} className="rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] p-6 shadow-[5px_5px_0_var(--shadow)] backdrop-blur md:p-7">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+        <h3 className="display text-xl text-[var(--dm-ink)] md:text-2xl">Security built into the pipeline</h3>
+        <p className="text-sm font-semibold text-[var(--dm-soft)]">CI/CD on GitHub Actions, with checks before every deploy.</p>
       </div>
-      <div className="flex flex-col items-stretch gap-8 md:flex-row md:items-end">
-      <ol className="relative grid flex-1 grid-cols-1 gap-4 sm:grid-cols-5">
-        <span aria-hidden className="absolute left-6 top-6 hidden h-1 w-[calc(100%-3rem)] rounded-full bg-[var(--track)] sm:block" />
-        {/* a data packet keeps travelling down the line */}
-        {!reduce && (
-          <span aria-hidden className="absolute left-6 top-6 hidden h-1 w-[calc(100%-3rem)] [container-type:inline-size] sm:block">
-            <span className="packet absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--packet)] shadow-[0_0_12px_4px_rgba(199,240,74,.8)]" />
-          </span>
-        )}
-        <motion.span
-          aria-hidden
-          className="absolute left-6 top-6 hidden h-1 origin-left rounded-full bg-gradient-to-r from-sky via-lav to-lime sm:block"
-          style={{ width: 'calc(100% - 3rem)' }}
-          animate={{ scaleX: Math.min(active, stages.length - 1) / (stages.length - 1) }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-        />
+      <ol className="grid gap-3 sm:grid-cols-5">
         {stages.map((s, i) => {
           const done = i < active;
           const current = i === active && !reduce;
           const I = done ? CheckCircle2 : s.icon;
           return (
-            <li key={s.label} className="relative flex items-center gap-3 sm:flex-col sm:text-center">
-              <motion.span
-                className={`relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-[2.5px] border-[var(--win-line)] ${done ? 'bg-lime text-charcoal' : 'bg-[var(--stage-idle)] text-[var(--dm-ink)]'}`}
-                animate={done && !reduce ? { scale: [1, 1.18, 1] } : {}}
-                transition={{ duration: 0.4 }}
-              >
-                <I size={22} />
-                {current && <span aria-hidden className="absolute -inset-1.5 rounded-[1.2rem] border-2 border-lime/80 motion-safe:animate-ping" />}
-              </motion.span>
-              <div>
-                <p className="font-extrabold text-[var(--dm-ink)]">{s.label}</p>
-                <p className="text-xs font-bold text-[var(--dm-soft)]">{s.note}</p>
-              </div>
+            <li
+              key={s.label}
+              className={`flex items-center gap-3 rounded-xl border-2 px-3 py-3 transition-colors duration-300 ${done ? 'border-lime/70 bg-lime/10' : current ? 'border-[var(--dm-soft)]' : 'border-[var(--win-line)]'}`}
+            >
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${done ? 'bg-lime text-charcoal' : 'bg-[var(--stage-idle)] text-[var(--dm-ink)]'}`}>
+                <I size={20} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-extrabold leading-tight text-[var(--dm-ink)]">{s.label}</span>
+                <span className="block text-xs font-bold text-[var(--dm-soft)]">{s.note}</span>
+              </span>
             </li>
           );
         })}
       </ol>
-      <RocketLaunch
-        trigger={launches}
-        onFlightChange={(up) => {
-          rocketUp.current = up;
-        }}
-        className="mx-auto w-28 shrink-0 md:mx-0"
-      />
-      </div>
     </div>
+  );
+}
+
+const pillars = [
+  { icon: Cloud, title: 'Cloud security', text: 'AWS EC2, S3 and IAM, kept tidy and safe with least privilege.', tone: 'var(--sky)' },
+  { icon: ShieldCheck, title: 'DevSecOps', text: 'Security checks inside CI/CD, so a safe release is the default.', tone: 'var(--lime)' },
+  { icon: TerminalSquare, title: 'Automation', text: 'Linux, Python and GitHub Actions for the repetitive parts.', tone: 'var(--pink)' },
+  { icon: GraduationCap, title: 'Always learning', text: 'MS in AI & Cyber Security at IIT Patna. Top 1% on TryHackMe.', tone: 'var(--lav)' },
+];
+
+function Pillars() {
+  return (
+    <ul className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {pillars.map(({ icon: I, title, text, tone }) => (
+        <li key={title} className="rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] p-5 shadow-[5px_5px_0_var(--shadow)] backdrop-blur">
+          <span className="grid h-11 w-11 place-items-center rounded-xl border-2 border-[var(--win-line)] text-charcoal" style={{ background: tone }}>
+            <I size={22} />
+          </span>
+          <h3 className="mt-4 text-lg font-extrabold text-[var(--dm-ink)]">{title}</h3>
+          <p className="mt-1 text-[0.95rem] font-semibold leading-relaxed text-[var(--dm-soft)]">{text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -405,27 +380,13 @@ export function DevMode() {
       <Divider color="var(--s-about-b)" variant="wave" />
       <div className="container-x relative">
         <SectionHeading eyebrow="dev mode: on" title="HOW I ACTUALLY WORK" highlight="WORK" id="dev-title" />
+        <Pillars />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0">
           <Editor />
           <Terminal />
         </div>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_13.75rem]">
+        <div className="mt-6">
           <Pipeline />
-          <Polaroid
-            src={nightOwl}
-            alt="Anime-style boy in a hoodie, seen from behind, coding at night with city lights outside his window"
-            caption="3am debugging energy"
-            tilt={4}
-            tape="var(--sky)"
-            className="mx-auto w-[min(13.75rem,62vw)]"
-          />
-        </div>
-        <div className="mt-10 flex flex-wrap items-end justify-center gap-6 sm:gap-10">
-          <AnimeSticker name="git-flow" caption="branch → PR → merge, no cap" size="h-20 w-44" tilt={-3} card />
-          <AnimeSticker name="server-run" caption="uptime era" size="h-24 w-24" tilt={4} card delay={0.1} />
-          <AnimeSticker name="cloud-security" caption="cloud, but make it secure" size="h-24 w-24" tilt={-4} card delay={0.2} />
-          <AnimeSticker name="ninja-a" caption="hack the planet (legally)" size="h-24 w-24" tilt={3} card delay={0.3} />
-          <AnimeSticker name="shiba-shark" caption="certified chill" size="h-24 w-24" tilt={-2} card delay={0.4} />
         </div>
       </div>
     </section>
