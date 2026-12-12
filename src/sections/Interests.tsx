@@ -92,7 +92,7 @@ function CameraArt() {
   );
 }
 
-const card = 'sticker group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1.5';
+const card = 'sticker group flex h-full flex-col overflow-hidden';
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
@@ -113,7 +113,7 @@ export function Interests() {
         {/* interests: a real grid, so every card is fully visible at every width */}
         <ul className="grid auto-rows-fr gap-5 sm:grid-cols-2 xl:grid-cols-4" aria-label="Interests">
           {interests.map((it, i) => (
-            <motion.li key={it.id} className="h-full min-w-0" {...rise((i % 4) * 0.08)}>
+            <motion.li key={it.id} className="lift h-full min-w-0" {...rise((i % 4) * 0.08)}>
               <article className={card}>
                 <div className="tint-art relative h-48 shrink-0 border-b-[2.5px] border-border p-3 sm:h-52" style={{ ['--tint' as string]: it.color }}>
                   <InterestArt id={it.id} />
@@ -148,7 +148,8 @@ export function Interests() {
           />
         </div>
         <div className="mt-6 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
-          <motion.article className={`${card} p-5 md:p-7`} {...rise()}>
+          <motion.div className="lift h-full" {...rise()}>
+          <article className={`${card} p-5 md:p-7`}>
             <div className="flex items-start gap-4">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-border bg-charcoal text-white shadow-[3px_3px_0_var(--shadow)] [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-charcoal">
                 <Medium size={24} />
@@ -181,9 +182,11 @@ export function Interests() {
             <a href={site.links.medium} target="_blank" rel="noreferrer" className="btn btn-primary mt-6 self-start">
               <Medium size={16} /> Read all on Medium
             </a>
-          </motion.article>
+          </article>
+          </motion.div>
 
-          <motion.article className={card} {...rise(0.1)}>
+          <motion.div className="lift h-full" {...rise(0.1)}>
+          <article className={card}>
             <div className="tint-art relative h-40 border-b-[2.5px] border-border p-3 sm:h-44" style={{ ['--tint' as string]: 'var(--pink)' }}>
               <CameraArt />
               <span className="chip absolute bottom-3 left-3 !text-xs">say cheese</span>
@@ -213,7 +216,8 @@ export function Interests() {
                 </a>
               </div>
             </div>
-          </motion.article>
+          </article>
+          </motion.div>
         </div>
       </div>
     </section>
