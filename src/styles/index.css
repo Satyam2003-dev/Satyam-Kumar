@@ -1604,6 +1604,7 @@ html.power-up .cursor-ring::before {
   --s-edu-b: var(--bg-tint);
   --s-ach-b: var(--bg);
   --s-contact-b: var(--bg-lav);
+  --dm-end: #11131c; /* where Dev Mode ends: the wave into Experience is painted in it */
   --s-skills-b: var(--bg);
   --s-proj-a: var(--band-bg);
   --s-int-b: var(--bg-pink);
@@ -1618,6 +1619,7 @@ html.power-up .cursor-ring::before {
   --s-edu-b: #bff3e2;
   --s-ach-b: #ffc4c4;
   --s-contact-b: #ff9ccf;
+  --dm-end: #eef6fb;
   --s-skills-b: #fff1b0;
   --s-proj-a: #aab9ff;
   --s-int-b: #ffd2b6;

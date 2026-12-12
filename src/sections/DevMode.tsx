@@ -386,7 +386,7 @@ export function DevMode() {
   return (
     <section id="devmode" aria-labelledby="dev-title" className="section relative overflow-clip bg-[var(--dm-bg)] text-[var(--dm-ink)] transition-colors duration-500">
       <BgVideo src="/media/sakura-night.mp4" fallback={nightFallback} />
-      <div aria-hidden className="absolute inset-0 transition-colors duration-500" style={{ background: 'linear-gradient(180deg, var(--dm-veil-strong), var(--dm-veil) 45%, var(--dm-veil-strong))' }} />
+      <div aria-hidden className="absolute inset-0 transition-colors duration-500" style={{ background: 'linear-gradient(180deg, var(--dm-veil-strong), var(--dm-veil) 45%, var(--dm-veil-strong) 86%, var(--dm-end) 100%)' }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
         {[
           ['8%', '62%', '0s'],

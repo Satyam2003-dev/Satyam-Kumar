@@ -101,7 +101,7 @@ export function Experience() {
 
   return (
     <section id="experience" aria-labelledby="exp-title" className="section bg-lavbg">
-      <Divider color="var(--dm-bg)" variant="wave" />
+      <Divider color="var(--dm-end)" variant="wave" />
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <img src={journeyRoad} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover opacity-30 [mask-image:linear-gradient(180deg,transparent,black_20%,black_70%,transparent)]" />
         <div className="absolute inset-0 bg-lavbg/70" />
