@@ -1515,7 +1515,7 @@ body {
   --s-exp-b: #ffbfe6;
   --s-proj-b: #ffa9d6;
   --s-edu-b: #bff3e2;
-  --s-ach-b: #ffc4c4;
+  --s-ach-b: #c2a6ff;
   --s-contact-b: #ff9ccf;
   --dm-end: #d9c4ff;
   --s-about-a: #b6e2ff;
@@ -1545,5 +1545,5 @@ body {
   background: linear-gradient(180deg, var(--s-edu-a) 0%, #aeeaf5 55%, var(--s-edu-b) 100%);
 }
 :root:not([data-theme='dark']) #achievements {
-  background: linear-gradient(180deg, #ffe39a 0%, #ffd1b0 55%, var(--s-ach-b) 100%);
+  background: linear-gradient(180deg, #ffd45e 0%, #ff9fc8 52%, var(--s-ach-b) 100%);
 }
