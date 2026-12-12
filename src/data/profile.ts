@@ -385,7 +385,7 @@ export const education = {
       school: 'Indian Institute of Technology (IIT) Patna',
       degree: 'MS in Artificial Intelligence & Cyber Security',
       period: 'September 2026 – Present',
-      mode: 'Distance Mode',
+      mode: '',
       grade: '',
       color: 'var(--lav)',
       coursework: ['Advanced Cyber Security', 'Cyber Laws & Computer Forensics', 'Artificial Intelligence', 'Algorithms', 'Probability & Statistics'],
