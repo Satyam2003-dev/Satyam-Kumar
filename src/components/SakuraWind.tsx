@@ -11,11 +11,15 @@ import { currentSeason, type Season } from './AnimeSky';
  * drift up with the page a little, so they feel like they are in the scene. Clicking
  * a menu link sends a strong gust (see petalGust.ts).
  *
- * Few petals, on purpose. Nothing is drawn for visitors who prefer reduced motion,
+ * It is the weather of the whole site, and the calendar decides it (see data/seasons.ts):
+ * snow in winter, sakura petals in spring, fireflies in summer, rain in the monsoon and
+ * flower petals in autumn. Every kind is pushed by the same wind and the visitor's pointer.
+ *
+ * Few particles, on purpose. Nothing is drawn for visitors who prefer reduced motion,
  * and nothing runs while the tab is hidden.
  */
 
-type Kind = 'sakura' | 'blossom' | 'snow' | 'maple' | 'leaf';
+type Kind = 'sakura' | 'blossom' | 'snow' | 'maple' | 'leaf' | 'rain' | 'fly';
 
 const PETAL = 'M12 22.5 C6 16.5 4 9.5 7.6 4 C9.2 2.2 10.9 2.8 12 5 C13.1 2.8 14.8 2.2 16.4 4 C20 9.5 18 16.5 12 22.5 Z';
 const MAPLE =
@@ -71,12 +75,21 @@ function sprite(kind: Kind, variant: number, back: boolean) {
       g.arc(12, 12, 2.2, 0, Math.PI * 2);
       g.fill();
     }
+  } else if (kind === 'fly') {
+    // a firefly: a warm glowing dot
+    const grad = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+    grad.addColorStop(0, '#FFFDE0');
+    grad.addColorStop(0.2, '#F4FF6B');
+    grad.addColorStop(0.5, 'rgba(190,240,50,.5)');
+    grad.addColorStop(1, 'rgba(190,240,50,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 24, 24);
   } else if (kind === 'snow') {
     g.strokeStyle = back ? '#EDE7FF' : '#FFFFFF';
     g.lineCap = 'round';
     g.lineWidth = 2.4;
-    g.shadowColor = 'rgba(107,53,255,.45)';
-    g.shadowBlur = 3;
+    g.shadowColor = 'rgba(80,60,200,.9)';
+    g.shadowBlur = 4;
     g.stroke(new Path2D('M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'));
     g.lineWidth = 1.8;
     g.stroke(new Path2D('M12 5.5 9.8 3.4M12 5.5l2.2-2.1M12 18.5l-2.2 2.1M12 18.5l2.2 2.1'));
@@ -94,15 +107,26 @@ function sprite(kind: Kind, variant: number, back: boolean) {
   return c;
 }
 
-/** What falls in each season: sakura always leads. */
+/** What each season puts in the air. */
 function pick(season: Season, r: number): Kind {
-  if (season === 'winter') return r < 0.6 ? 'snow' : r < 0.7 ? 'blossom' : 'sakura';
-  if (season === 'autumn') return r < 0.3 ? 'blossom' : 'sakura';
-  if (season === 'spring') return r < 0.25 ? 'blossom' : 'sakura';
-  return r < 0.25 ? 'leaf' : r < 0.35 ? 'blossom' : 'sakura'; // summer, monsoon
+  if (season === 'winter') return 'snow';
+  if (season === 'monsoon') return 'rain';
+  if (season === 'summer') return 'fly';
+  return r < 0.25 ? 'blossom' : 'sakura'; // spring and autumn: flower petals
+}
+
+/** How many of them: rain and snow need more than petals; all scale with the screen. */
+function amount(season: Season, area: number) {
+  if (season === 'winter') return Math.round(Math.min(64, Math.max(34, area / 26000)));
+  if (season === 'monsoon') return Math.round(Math.min(95, Math.max(55, area / 15000)));
+  if (season === 'summer') return Math.round(Math.min(30, Math.max(16, area / 42000)));
+  return Math.round(Math.min(26, Math.max(14, area / 45000)));
 }
 
 type Petal = {
+  mode: 'fall' | 'rain' | 'fly';
+  len: number; // rain streak length
+  phase: number; // firefly glow and wander
   x: number;
   y: number;
   vx: number;
@@ -153,10 +177,14 @@ export function SakuraWind() {
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
     const make = (anywhere: boolean): Petal => {
       const kind = pick(season, Math.random());
+      const mode = kind === 'rain' ? 'rain' : kind === 'fly' ? 'fly' : 'fall';
       const depth = rand(0.55, 1);
       const [front, back] = spriteFor(kind, Math.floor(Math.random() * 3));
-      const small = kind === 'snow' ? 0.8 : kind === 'maple' ? 1.25 : kind === 'blossom' ? 1.15 : 1;
+      const small = kind === 'snow' ? 1.15 : kind === 'maple' ? 1.25 : kind === 'blossom' ? 1.15 : 1;
       return {
+        mode,
+        len: 12 + depth * 16,
+        phase: rand(0, Math.PI * 2),
         // new petals come in at the top, mostly on the right: the breeze carries them left
         x: anywhere ? rand(0, W) : rand(W * 0.1, W * 1.15),
         y: anywhere ? rand(0, H) : rand(-40, -12),
@@ -170,14 +198,14 @@ export function SakuraWind() {
         swayAmp: rand(14, 34),
         swayFreq: rand(0.6, 1.3),
         // small but readable: the petal itself is about 8–11 px, the far ones a little smaller
-        size: rand(12.5, 16) * small * (0.72 + depth * 0.28),
+        size: kind === 'fly' ? rand(20, 30) : rand(12.5, 16) * small * (0.72 + depth * 0.28),
         depth,
-        fall: rand(28, 46) * (0.6 + depth * 0.5) * (kind === 'snow' ? 0.8 : 1),
+        fall: kind === 'rain' ? rand(560, 780) * (0.65 + depth * 0.45) : kind === 'fly' ? 0 : rand(28, 46) * (0.6 + depth * 0.5) * (kind === 'snow' ? 0.8 : 1),
         front,
         back,
       };
     };
-    const count = () => Math.round(Math.min(26, Math.max(14, (W * H) / 45000)));
+    const count = () => amount(season, W * H);
     let petals = Array.from({ length: count() }, () => make(true));
 
     // ---- wind ----
@@ -227,7 +255,8 @@ export function SakuraWind() {
       const t = now / 1000;
 
       // scrolling: petals rise with the page a little (they are in front of it) and get stirred
-      const dy = scrollY - lastScroll;
+      // a long jump (a menu click scrolls a whole page at once) must not sweep the sky clean
+      const dy = Math.max(-40, Math.min(40, scrollY - lastScroll));
       lastScroll = scrollY;
       scrollVel += (dy / Math.max(dt, 0.001) - scrollVel) * 0.2;
 
@@ -272,6 +301,45 @@ export function SakuraWind() {
         }
         wy -= scrollVel * 0.06 * p.depth;
 
+        if (p.mode === 'rain') {
+          // drops are heavy: they fall almost straight, only leaning with the wind
+          p.vx += (wx * 1.6 * p.depth - p.vx) * Math.min(4 * dt, 1);
+          p.vy += (p.fall - p.vy) * Math.min(3 * dt, 1);
+          p.x += p.vx * dt;
+          p.y += p.vy * dt - dy * 0.3 * p.depth;
+          if (p.y > H + 30 || p.y < -H) Object.assign(p, make(false));
+          else if (p.x < -60) p.x = W + 40;
+          else if (p.x > W + 80) p.x = -40;
+          const sp = Math.hypot(p.vx, p.vy) || 1;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalAlpha = 0.35 + p.depth * 0.35;
+          ctx.strokeStyle = '#4F9CFF';
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 1 + p.depth * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - (p.vx / sp) * p.len, p.y - (p.vy / sp) * p.len);
+          ctx.stroke();
+          continue;
+        }
+        if (p.mode === 'fly') {
+          // fireflies wander slowly, glow and fade, and are carried a little by the wind
+          p.sway += dt;
+          const ax = Math.sin(t * 0.7 + p.phase) * 26 + Math.cos(t * 0.31 + p.phase * 2) * 14;
+          const ay = Math.cos(t * 0.6 + p.phase * 1.7) * 22 - 4;
+          p.vx += (ax + wx * 0.5 * p.depth - p.vx) * Math.min(1.2 * dt, 1);
+          p.vy += (ay + wy - p.vy) * Math.min(1.2 * dt, 1);
+          p.x += p.vx * dt;
+          p.y += p.vy * dt - dy * 0.3 * p.depth;
+          if (p.x < -40) p.x = W + 30;
+          else if (p.x > W + 40) p.x = -30;
+          if (p.y < -40) p.y = H + 30;
+          else if (p.y > H + 40) p.y = -30;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalAlpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.9 + p.phase * 3));
+          ctx.drawImage(p.front, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+          continue;
+        }
         // tumbling: a petal edge-on to the air falls faster than one lying flat
         const flat = Math.abs(Math.cos(p.flip));
         const fall = p.fall * (1.25 - flat * 0.5);

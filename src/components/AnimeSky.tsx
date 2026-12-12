@@ -257,21 +257,21 @@ function Snowflake({ size }: { size: number }) {
  * (fireflies, autumn leaves, spring petals). Offline, the season decides everything.
  */
 function effectsFor(season: Season, phase: Phase, weather: Weather | null) {
-  const nightish = phase === 'night' || phase === 'dusk' || phase === 'dawn';
-  // The calendar decides the season's weather (snow in winter, rain in the monsoon, petals in
-  // spring and autumn). A live reading of real rain, snow, a storm or fog still shows on top.
+  // The calendar decides the season. Its particles (snow, rain, petals, fireflies) now fall over
+  // the whole site, drawn by SakuraWind, so this sky only adds its backdrop: haze and clouds.
+  // The particles are drawn here only for a ?weather= preview.
   const live = weather && weather !== 'clear' && weather !== 'cloudy' ? weather : null;
   const wet = season === 'monsoon';
   return {
-    snow: live ? live === 'snow' : season === 'winter',
-    rain: live ? live === 'rain' || live === 'storm' || live === 'drizzle' : wet,
+    snow: live === 'snow',
+    rain: live === 'rain' || live === 'storm' || live === 'drizzle',
     drizzle: live === 'drizzle',
     storm: live === 'storm',
     mist: live ? live === 'fog' : season === 'winter' && (phase === 'morning' || phase === 'dawn'),
     overcast: weather === 'cloudy' || (!live && wet),
-    fireflies: !live && season === 'summer' && nightish,
+    fireflies: false,
     leaves: false,
-    petals: !live && (season === 'spring' || season === 'autumn'),
+    petals: false,
   };
 }
 
@@ -342,7 +342,8 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
     dusk: 'rgba(220,170,240,.6)',
     night: 'rgba(230,225,255,.5)',
   }[phase];
-  const sunFill = { dawn: '#FFB98A', morning: '#FFE9A0', noon: '#FFE27A', afternoon: '#FFD36B', golden: '#FFB070', dusk: '#FFA07A', night: '#FFF6D8' }[phase];
+  // golden all day long, a little deeper at the edges of the day
+  const sunFill = { dawn: '#FFB347', morning: '#FFD04A', noon: '#FFC83A', afternoon: '#FFC03A', golden: '#FFA53A', dusk: '#FF9A4A', night: '#FFF6D8' }[phase];
   const cloudFill = { dawn: '#FFE6EC', morning: '#FFFFFF', noon: '#FFFFFF', afternoon: '#FFF6E5', golden: '#FFE0CC', dusk: '#E9DDF8', night: '#FFFFFF' }[phase];
 
   return (
@@ -402,17 +403,24 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
             <span className="absolute -inset-10 rounded-full" style={{ background: `radial-gradient(circle, ${glow}, transparent 65%)` }} />
             <svg viewBox="0 0 64 64" className="sun-rays absolute -inset-5 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)]">
               {Array.from({ length: 12 }, (_, i) => (
-                <rect key={i} x="31" y="1" width="2" height="8" rx="1" fill={phase === 'noon' || phase === 'morning' ? '#FFD23F' : '#FFB38A'} transform={`rotate(${i * 30} 32 32)`} />
+                <rect key={i} x="31" y="1" width="2" height="8" rx="1" fill={phase === 'dawn' || phase === 'dusk' ? '#FFB347' : '#FFC21F'} transform={`rotate(${i * 30} 32 32)`} />
               ))}
             </svg>
             <svg viewBox="0 0 64 64" className="relative h-full w-full">
               <circle cx="32" cy="32" r="22" fill={sunFill} stroke="#25354D" strokeWidth="2.5" />
-              {/* anime face: closed happy eyes + blush */}
-              <path d="M22 30 q3 -4 6 0 M36 30 q3 -4 6 0" stroke="#25354D" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-              <ellipse cx="22" cy="37" rx="3.5" ry="2" fill="#F59FA8" opacity=".75" />
-              <ellipse cx="42" cy="37" rx="3.5" ry="2" fill="#F59FA8" opacity=".75" />
-              <path d="M29 38 q3 3 6 0" stroke="#25354D" strokeWidth="2" fill="none" strokeLinecap="round" />
+              {/* a golden shine, then the happy face: smiling eyes that blink, blush, open grin */}
+              <ellipse cx="24" cy="22" rx="7" ry="4" fill="#fff" opacity=".4" transform="rotate(-30 24 22)" />
+              <g className="sun-eyes">
+                <path d="M21 30 q3.5 -5 7 0 M36 30 q3.5 -5 7 0" stroke="#25354D" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+              </g>
+              <ellipse cx="21" cy="37.5" rx="3.6" ry="2.1" fill="#FF8FA3" opacity=".8" />
+              <ellipse cx="43" cy="37.5" rx="3.6" ry="2.1" fill="#FF8FA3" opacity=".8" />
+              <path d="M26.5 36.5 Q32 46.5 37.5 36.5 Z" fill="#7A2A1E" stroke="#25354D" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M29.5 41 Q32 38.8 34.5 41 Q32 43.6 29.5 41 Z" fill="#FF7A8A" />
             </svg>
+            {/* little sparkles of sunshine */}
+            <span className="sky-star absolute -left-7 top-1 h-2 w-2 rounded-full bg-[#FFE066]" />
+            <span className="sky-star absolute -right-6 bottom-2 h-1.5 w-1.5 rounded-full bg-[#FFE066] [animation-delay:-1.3s]" />
           </div>
         )}
       </div>

@@ -438,6 +438,21 @@ body {
 .sun-rays {
   animation: spin 40s linear infinite;
 }
+.sun-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: sun-blink 5s ease-in-out infinite;
+}
+@keyframes sun-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
+}
 .sky-cloud {
   left: 0;
   animation-name: cloud-drift;
@@ -462,7 +477,7 @@ body {
 
 /* ---------- anime sun & moon ---------- */
 .sun-bob {
-  animation: sun-bob 5s ease-in-out infinite;
+  animation: sun-bob 3.4s ease-in-out infinite;
 }
 @keyframes sun-bob {
   0%,
@@ -470,24 +485,24 @@ body {
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-6px) scale(1.04);
+    transform: translateY(-8px) scale(1.06);
   }
 }
 .moon-sway {
   transform-origin: 50% 0%;
-  animation: moon-sway 6s ease-in-out infinite;
+  animation: moon-sway 11s ease-in-out infinite;
 }
 @keyframes moon-sway {
   0%,
   100% {
-    transform: rotate(-6deg) translateY(0);
+    transform: rotate(-3.5deg) translateY(0) scale(1);
   }
   50% {
-    transform: rotate(6deg) translateY(-4px);
+    transform: rotate(3.5deg) translateY(-3px) scale(1.025);
   }
 }
 .moon-halo {
-  animation: halo 4s ease-in-out infinite;
+  animation: halo 8s ease-in-out infinite;
 }
 @keyframes halo {
   0%,
@@ -501,7 +516,7 @@ body {
   }
 }
 .moon-z {
-  animation: zz 3s ease-in-out infinite;
+  animation: zz 5.5s ease-in-out infinite;
 }
 @keyframes zz {
   0% {
@@ -518,6 +533,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .sun-bob,
+  .sun-eyes,
   .moon-sway,
   .moon-halo,
   .moon-z {

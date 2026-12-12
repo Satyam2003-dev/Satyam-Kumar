@@ -106,9 +106,6 @@ export function Interests() {
     <section aria-labelledby="interests-title" className="section bg-pinkbg">
       <Divider color="var(--band-bg)" variant="wave" flip />
       <Heart className="absolute right-[12%] top-24 hidden h-8 w-8 text-coral motion-safe:animate-float lg:block" />
-      <div aria-hidden className="pointer-events-none absolute -left-6 top-6 h-28 w-28 opacity-90 md:h-40 md:w-40">
-        <Lottie name="cherry-blossom" className="h-full w-full" />
-      </div>
       <AnimeSticker name="corgi-heart" caption="lowkey obsessed" className="absolute right-[3%] top-16 z-10 hidden xl:block" size="h-24 w-24" tilt={5} />
       <div className="container-x">
         <SectionHeading eyebrow="things that excite me" title="MY DIGITAL PLAYGROUND" highlight="PLAYGROUND" id="interests-title" />
