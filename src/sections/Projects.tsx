@@ -25,7 +25,7 @@ function ProjectCard({ p, i, onOpen, cardRef, away }: { p: Project; i: number; o
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ type: 'spring', stiffness: 160, damping: 20, delay: i * 0.12 }}
-      whileHover={{ y: -8 }}
+      whileHover={{ scale: 1.03 }}
     >
       <div className="relative overflow-hidden border-b-[2.5px] border-border leading-[0]">
         <div className="transition-transform duration-700 ease-out group-hover:scale-[1.04]" role="img" aria-label={p.imageAlt}>
@@ -171,7 +171,7 @@ export function Projects() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          whileHover={{ y: -4 }}
+          whileHover={{ scale: 1.02 }}
         >
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-[2.5px] border-border bg-lime text-charcoal transition-transform duration-300 group-hover:rotate-12">
             <Github size={28} />

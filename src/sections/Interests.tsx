@@ -168,7 +168,7 @@ export function Interests() {
                     href={p.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group/post flex items-center gap-3 rounded-2xl border-2 border-border bg-surface-2 px-4 py-3 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-lime hover:text-charcoal"
+                    className="group/post flex items-center gap-3 rounded-2xl border-2 border-border bg-surface-2 px-4 py-3 transition-colors hover:bg-lime hover:text-charcoal"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.78rem] font-extrabold uppercase tracking-wider text-ink-soft group-hover/post:text-charcoal/70">{p.tag}</span>

@@ -180,7 +180,7 @@ export function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  whileHover={{ y: -4 }}
+                  whileHover={{ scale: 1.03 }}
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-[#25354D] text-[#25354D]" style={{ background: color }}>
                     <I size={20} />

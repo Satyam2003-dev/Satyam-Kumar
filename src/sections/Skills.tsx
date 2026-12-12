@@ -78,7 +78,7 @@ export function Skills() {
                       animate={{ opacity: 1, scale: 1, rotate: i % 2 ? 2 : -2 }}
                       exit={{ opacity: 0, scale: 0.6 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 22, delay: Math.min(i * 0.03, 0.3) }}
-                      whileHover={{ rotate: 0, y: -8, scale: 1.04 }}
+                      whileHover={{ scale: 1.06 }}
                       className="group relative"
                     >
                       <div

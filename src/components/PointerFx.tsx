@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const MAGNETIC = '.btn, [data-magnetic]';
+const MAGNETIC = '[data-magnetic]';
 
 /**
  * Mouse-only flourishes, one animation-frame loop for all of them:

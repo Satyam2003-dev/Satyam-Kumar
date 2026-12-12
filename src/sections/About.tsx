@@ -74,7 +74,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ type: 'spring', stiffness: 220, damping: 18, delay: i * 0.08 }}
-              whileHover={{ y: -6, rotate: 0 }}
+              whileHover={{ scale: 1.05 }}
             >
               <p className="display text-[clamp(1.35rem,6.4vw,2.5rem)] leading-none md:text-[clamp(1.8rem,3.4vw,2.5rem)]">
                 <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />

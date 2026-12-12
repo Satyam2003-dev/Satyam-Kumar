@@ -175,7 +175,7 @@ function Pillars() {
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          whileHover={{ y: -6 }}
+          whileHover={{ scale: 1.03 }}
           transition={{ type: 'spring', stiffness: 220, damping: 20, delay: i * 0.08 }}
           className="rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] p-5 shadow-[5px_5px_0_var(--shadow)] backdrop-blur"
         >

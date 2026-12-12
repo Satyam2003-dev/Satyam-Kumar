@@ -108,7 +108,7 @@ export function Achievements() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ type: 'spring', stiffness: 200, damping: 18, delay: i * 0.1 }}
-                    whileHover={{ y: -6, rotate: i % 2 ? 2 : -2 }}
+                    whileHover={{ scale: 1.06 }}
                   >
                     <motion.span
                       className="block"
@@ -188,7 +188,7 @@ export function Achievements() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ type: 'spring', stiffness: 180, damping: 20, delay: i * 0.1 }}
-                whileHover={{ y: -6 }}
+                whileHover={{ scale: 1.03 }}
               >
                 <span aria-hidden className="absolute -right-6 -top-6 h-24 w-24 rounded-full" style={{ background: ['var(--light-blue)', 'var(--pink)', 'var(--lav)'][i], opacity: 0.6 }} />
                 <Award className="relative text-purple [[data-theme=dark]_&]:text-lime" size={30} />
