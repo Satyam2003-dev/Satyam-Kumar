@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { HeroPetals } from './Ambient';
+import { ScrambleLetters, scrambleLetters } from './Scramble';
 
 /** Full-width anime landscape with slow parallax and a big line of type over it. */
 export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }: { image: string; title: string; kicker: string; fadeTo?: string }) {
@@ -49,12 +50,16 @@ export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }:
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+          onViewportEnter={(e) => e?.target && scrambleLetters(e.target, 1300)}
         >
-          {title.split(' ').map((word, i) => (
-            <span key={word} style={{ color: ['#FFFFFF', '#B6FF1F', '#FFB8CF'][i % 3] }}>
-              {word}
-            </span>
-          ))}
+          {title.split(' ').map((word, i) => {
+            const color = ['#FFFFFF', '#B6FF1F', '#FFB8CF'][i % 3];
+            return (
+              <span key={word} style={{ color, ['--scr-color' as string]: color }}>
+                <ScrambleLetters text={word} />
+              </span>
+            );
+          })}
         </motion.p>
       </div>
     </div>

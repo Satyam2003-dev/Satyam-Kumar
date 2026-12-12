@@ -355,7 +355,8 @@ export function Repel({ radius = 130, strength = 46 }: { radius?: number; streng
         const dy = cy - py;
         const d = Math.hypot(dx, dy);
         if (d < radius && d > 0.1) {
-          const push = ((radius - d) / radius) * strength;
+          // data-repel="0.5" pushes half as far
+          const push = ((radius - d) / radius) * strength * (Number(el.dataset.repel) || 1);
           reads.push([el, (dx / d) * push, (dy / d) * push]);
         } else if (ox || oy) reads.push([el, 0, 0]);
       }

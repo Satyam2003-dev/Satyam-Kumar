@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import faceUrl from '../assets/images/portrait/satyam-face.webp';
 import bustUrl from '../assets/images/portrait/satyam-bust.webp';
@@ -127,21 +127,38 @@ const orbitIcons = ['aws', 'githubactions', 'linux', 'python', 'iam', 'git', 'mo
 
 /** Satyam in the middle, his tools orbiting around him. */
 export function AvatarOrbit() {
+  // hover pushes the icons outwards; a click makes them burst out and spring back
+  const [burst, setBurst] = useState(false);
+  const timer = useRef(0);
+  const pop = () => {
+    clearTimeout(timer.current);
+    setBurst(true);
+    timer.current = window.setTimeout(() => setBurst(false), 380);
+  };
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[20.625rem]">
+    <div className={`orbit relative mx-auto aspect-square w-full max-w-[20.625rem] ${burst ? 'is-burst' : ''}`}>
       <div aria-hidden className="absolute inset-[6%] rounded-full border-[3px] border-dashed border-lav" />
       <div aria-hidden className="absolute inset-[20%] rounded-full border-[2.5px] border-dotted border-sky" />
-      <div className="absolute inset-[24%]">
+      <button
+        type="button"
+        onClick={pop}
+        aria-label="Make the skill icons burst out"
+        className="absolute inset-[24%] z-10 cursor-pointer rounded-full transition-transform duration-200 active:scale-95"
+      >
         <div className="h-full w-full rounded-full border-[2.5px] border-border bg-lime p-1.5 shadow-[5px_5px_0_var(--shadow)]">
           <Photo crop="face" className="h-full w-full rounded-full border-2 border-border" />
         </div>
-      </div>
+      </button>
       {/* the ring rotates; each icon counter-rotates so it stays upright */}
       <ul aria-hidden className="absolute inset-0 motion-safe:animate-[spin_40s_linear_infinite]">
         {orbitIcons.map((icon, i) => {
           const a = (i / orbitIcons.length) * Math.PI * 2;
           return (
-            <li key={icon} className="absolute h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + Math.cos(a) * 44}%`, top: `${50 + Math.sin(a) * 44}%` }}>
+            <li
+              key={icon}
+              className="orbit-item absolute h-[15%] w-[15%]"
+              style={{ left: `${50 + Math.cos(a) * 44}%`, top: `${50 + Math.sin(a) * 44}%`, ['--dx' as string]: Math.cos(a).toFixed(3), ['--dy' as string]: Math.sin(a).toFixed(3) }}
+            >
               <span className="grid h-full w-full place-items-center rounded-full border-[2.5px] border-[#25354D] bg-white shadow-[2px_2px_0_var(--shadow)] motion-safe:animate-[spin_40s_linear_infinite_reverse]">
                 <TechIcon icon={icon} size={22} />
               </span>

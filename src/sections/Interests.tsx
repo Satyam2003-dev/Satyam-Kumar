@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Camera, PenLine } from 'lucide-react';
 import { creative, interests, site } from '../data/profile';
+import latestPosts from 'virtual:medium-posts';
 import { SectionHeading } from '../components/SectionHeading';
 import { Lottie } from '../components/Lottie';
 import { Heart, Sparkle } from '../components/Doodles';
@@ -163,7 +164,7 @@ export function Interests() {
               </div>
             </div>
             <ul className="mt-5 space-y-3">
-              {writing.posts.map((p) => (
+              {(latestPosts ?? writing.posts).map((p) => (
                 <li key={p.url}>
                   <a
                     href={p.url}
