@@ -101,6 +101,7 @@ export function Footer() {
           © {new Date().getFullYear()} {site.name} · {site.tagline}
           <Heart className="h-3.5 w-3.5 text-pink" />
         </p>
+        <p className="-mt-5 pb-8 text-center font-mono text-[0.7rem] font-bold text-ink-soft opacity-70">psst: ↑ ↑ ↓ ↓ ← → ← → B A, or tap the logo 5 times</p>
       </div>
     </footer>
   );

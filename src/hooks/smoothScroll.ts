@@ -1,5 +1,6 @@
 import type Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { petalGust } from '../components/petalGust';
 
 // Momentum smooth scrolling. Skipped entirely for visitors who prefer reduced
 // motion, so they keep the browser's native scrolling. The library is fetched once
@@ -43,10 +44,14 @@ export function startSmoothScroll() {
   };
 }
 
-/** Scroll to a section id, smoothly when Lenis runs, natively otherwise. */
-export function scrollToId(id: string) {
+/**
+ * Scroll to a section id, smoothly when Lenis runs, natively otherwise.
+ * A gust of sakura petals sweeps across the screen on the way, unless `gust` is false.
+ */
+export function scrollToId(id: string, { gust = true }: { gust?: boolean } = {}) {
   const el = document.getElementById(id);
   if (!el) return;
+  if (gust) petalGust();
   // clear the fixed nav, which grows with the root font size on large screens
   const nav = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
   if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : -nav, duration: 1.2 });

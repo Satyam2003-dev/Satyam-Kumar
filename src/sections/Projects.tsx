@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, CalendarDays, Trophy, UserRound, Wrench } from 'lucide-react';
 import { Github } from '../components/BrandIcons';
@@ -12,11 +12,14 @@ import { Sparkle, Star } from '../components/Doodles';
 import { AnimeSticker } from '../components/AnimeSticker';
 import { useTilt } from '../hooks/useTilt';
 
-function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
+function ProjectCard({ p, i, onOpen, cardRef, away }: { p: Project; i: number; onOpen: () => void; cardRef: (el: HTMLElement | null) => void; away: boolean }) {
   const tilt = useTilt<HTMLDivElement>();
   return (
     <div ref={tilt} className="tilt flex" style={{ ['--tilt' as string]: '2.5deg' }}>
     <motion.article
+      ref={cardRef}
+      // while its details are open the card has "become" the dialog, so it leaves its place empty
+      style={{ visibility: away ? 'hidden' : undefined }}
       className="group sticker relative flex w-full flex-col overflow-hidden"
       initial={{ opacity: 0, y: 60, rotate: i ? 2 : -2 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
@@ -118,6 +121,10 @@ function ProjectDetails({ p }: { p: Project }) {
 export function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
   const close = useCallback(() => setOpen(null), []);
+  // the dialog grows out of the card that opened it, and shrinks back into it on close
+  const cards = useRef<Record<string, HTMLElement | null>>({});
+  const last = useRef<Project | null>(null);
+  const [away, setAway] = useState<string | null>(null);
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="section band">
@@ -139,7 +146,13 @@ export function Projects() {
               key={p.id}
               p={p}
               i={i}
+              cardRef={(el) => {
+                cards.current[p.id] = el;
+              }}
+              away={away === p.id}
               onOpen={() => {
+                last.current = p;
+                setAway(p.id);
                 setOpen(p);
               }}
             />
@@ -174,7 +187,13 @@ export function Projects() {
         </motion.a>
       </div>
 
-      <Modal open={open !== null} onClose={close} title={open?.title ?? 'Project details'}>
+      <Modal
+        open={open !== null}
+        onClose={close}
+        title={open?.title ?? 'Project details'}
+        origin={() => (last.current ? cards.current[last.current.id] : null)}
+        onClosed={() => setAway(null)}
+      >
         {open && <ProjectDetails p={open} />}
       </Modal>
     </section>

@@ -1156,3 +1156,136 @@ body {
     padding-inline: 0.75rem;
   }
 }
+
+/* ---------- hacker decode (components/Scramble.tsx) ----------
+   While a letter is still "encrypted" the real letter keeps its place but is hidden,
+   and a random glyph is drawn over it, so the line never changes width. */
+.scr-ch {
+  position: relative;
+}
+.scr-ch[data-ch] {
+  visibility: hidden;
+}
+.scr-ch[data-ch]::after {
+  content: attr(data-ch);
+  visibility: visible;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  color: var(--scr-color, var(--purple));
+}
+[data-theme='dark'] .scr-ch[data-ch]::after {
+  color: var(--scr-color, var(--lime));
+}
+
+/* ---------- sakura gust between sections (components/petalGust.ts) ---------- */
+.gust-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gust-layer svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  filter: drop-shadow(0 1px 1px rgba(223, 106, 144, 0.3));
+}
+
+/* ---------- skills orbit: icons push outwards on hover, burst on click ---------- */
+/* centred on its point of the ring; the push adds to the -50% */
+.orbit-item {
+  translate: -50% -50%;
+  transition: translate 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.35);
+}
+.orbit:hover .orbit-item {
+  translate: calc(-50% + var(--dx) * 14px) calc(-50% + var(--dy) * 14px);
+}
+.orbit.is-burst .orbit-item {
+  translate: calc(-50% + var(--dx) * 70px) calc(-50% + var(--dy) * 70px);
+  transition-duration: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit .orbit-item {
+    translate: -50% -50%;
+  }
+}
+
+/* ---------- power-up mode (hooks/powerUp.ts): neon outlines everywhere ---------- */
+html.power-up .sticker,
+html.power-up .sticker-sm,
+html.power-up .btn {
+  box-shadow:
+    4px 4px 0 var(--shadow),
+    0 0 0 2px var(--lime),
+    0 0 22px 4px color-mix(in srgb, var(--purple) 55%, transparent);
+}
+html.power-up h1,
+html.power-up h2 {
+  animation: power-text 1.4s ease-in-out infinite alternate;
+}
+@keyframes power-text {
+  from {
+    text-shadow: 0 0 10px color-mix(in srgb, var(--lime) 80%, transparent);
+  }
+  to {
+    text-shadow: 0 0 22px color-mix(in srgb, var(--pink) 90%, transparent);
+  }
+}
+html.power-up .cursor-ring::before {
+  border-color: var(--lime);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--lime) 70%, transparent);
+}
+.power-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lime) 55%, transparent) 0 2deg, transparent 2deg 9deg);
+  mask-image: radial-gradient(circle, transparent 18%, #000 62%);
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 62%);
+}
+.power-word {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 301;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 11vw, 7rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--lime);
+  -webkit-text-stroke: 3px #25354d;
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #25354d;
+}
+.power-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 301;
+  translate: -50% 0;
+  padding: 0.5rem 1rem;
+  border: 2.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--charcoal);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+/* fixed-width glyphs: a wide one over a narrow letter (i, l) must not spill onto its neighbours */
+.scr-ch[data-ch]::after {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.82em;
+  line-height: 1;
+  top: 50%;
+  translate: -50% -50%;
+}

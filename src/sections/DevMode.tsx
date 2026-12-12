@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { CheckCircle2, GitCommitHorizontal, Hammer, KeyRound, Rocket, TestTube2 } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
+import { scrollToId } from '../hooks/smoothScroll';
+import { useTheme } from '../hooks/theme';
+import { togglePowerUp } from '../hooks/powerUp';
+import { site } from '../data/profile';
+import { Scramble } from '../components/Scramble';
 import { BgVideo } from '../components/BgVideo';
 import { RocketLaunch } from '../components/RocketLaunch';
 import { Polaroid } from '../components/Avatar';
@@ -90,17 +95,128 @@ const session: { cmd: string; out: string[] }[] = [
   { cmd: './ship.sh', out: ['✓ build   ✓ secret-scan   ✓ tests   ✓ deploy', 'shipped securely'] },
 ];
 
+type Line = { cmd: string; out: string[] };
+
+const HELP = [
+  'help              this list',
+  'whoami            who runs this terminal',
+  'ls                what is in here',
+  'cat about.txt     a short bio',
+  'skills            the stack',
+  'projects          jump to my projects',
+  'contact           jump to the contact form',
+  'socials           where to find me',
+  'theme             switch light / dark',
+  'powerup           ✦ try it',
+  'sudo hire satyam  you know you want to',
+  'clear             clean the screen',
+];
+
+/** Answers a typed command. Side effects (scrolling, theme) happen here too. */
+function run(input: string, toggleTheme: () => void): string[] | 'clear' {
+  const [cmd, ...args] = input.trim().split(/\s+/);
+  const arg = args.join(' ');
+  switch (cmd.toLowerCase()) {
+    case '':
+      return [];
+    case 'help':
+    case '?':
+      return HELP;
+    case 'whoami':
+      return [session[0].out[0]];
+    case 'ls':
+      return ['about.txt  now.txt  stack/  certs/  projects/  ship.sh'];
+    case 'cat':
+      if (/about/.test(arg)) return ['DevOps engineer who likes shipping things securely.', 'Cloud, CI/CD, least privilege, and anime on weekends.'];
+      if (/now/.test(arg)) return session[1].out;
+      if (!arg) return ['cat: which file? try: cat about.txt'];
+      return [`cat: ${arg}: no such file. try: ls`];
+    case 'skills':
+    case 'stack':
+      return session[2].out;
+    case 'certs':
+      return session[3].out;
+    case 'projects':
+      setTimeout(() => scrollToId('projects'), 500);
+      return ['opening projects/ …'];
+    case 'contact':
+    case 'hire':
+      setTimeout(() => scrollToId('contact'), 500);
+      return ['opening the contact form …'];
+    case 'socials':
+      return [`github    ${site.links.github}`, `linkedin  ${site.links.linkedin}`, `medium    ${site.links.medium}`].filter((l) => !l.endsWith(' '));
+    case 'theme':
+      toggleTheme();
+      return ['theme switched ✓'];
+    case 'powerup':
+      return [togglePowerUp() ? '⚡ POWER UP! neon mode on' : 'power-up mode off'];
+    case 'sudo':
+      if (/^hire\s+satyam/i.test(arg)) {
+        setTimeout(() => scrollToId('contact'), 1200);
+        return ['[sudo] password for recruiter: ********', '✓ access granted. excellent choice.', 'opening the contact form …'];
+      }
+      return ['nice try. this incident will be reported 👀'];
+    case 'rm':
+      return ['permission denied: least privilege is a lifestyle'];
+    case 'hack':
+      return ['ethical hacking only. see you on tryhackme.com'];
+    case 'exit':
+      return ['logout? never. type help'];
+    case 'echo':
+      return [arg];
+    case 'date':
+      return [new Date().toString()];
+    case 'clear':
+      return 'clear';
+    default:
+      return [`command not found: ${cmd}. type help`];
+  }
+}
+
 function Terminal() {
   const ref = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const reduce = useReducedMotion();
+  const { toggle } = useTheme();
   const [step, setStep] = useState(reduce ? session.length : 0);
+  // after the scripted session the visitor can type: their commands are kept here
+  const [typed, setTyped] = useState<Line[]>([]);
+  const [value, setValue] = useState('');
+  const [cleared, setCleared] = useState(0); // lines hidden by `clear`
+  const history = useRef<string[]>([]);
+  const back = useRef(0);
 
   useEffect(() => {
     if (!inView || reduce) return;
     const t = setInterval(() => setStep((s) => (s >= session.length ? (clearInterval(t), s) : s + 1)), 1100);
     return () => clearInterval(t);
   }, [inView, reduce]);
+
+  // keep the newest line in view, inside the terminal only (never the page)
+  useEffect(() => {
+    const el = screen.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [typed, step]);
+
+  const ready = step >= session.length;
+  const all = [...session.slice(0, step), ...typed];
+  const lines = all.slice(cleared);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = value;
+    setValue('');
+    if (cmd.trim()) history.current.push(cmd);
+    back.current = 0;
+    const out = run(cmd, toggle);
+    if (out === 'clear') {
+      setCleared(all.length);
+      return;
+    }
+    setTyped((t) => [...t, { cmd, out }]);
+  };
 
   return (
     <div ref={ref} className="overflow-hidden rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] shadow-[6px_6px_0_var(--shadow)] backdrop-blur">
@@ -109,21 +225,61 @@ function Terminal() {
         <span className="h-3 w-3 rounded-full bg-[#FFD23F]" />
         <span className="h-3 w-3 rounded-full bg-lime" />
         <span className="ml-2 font-mono text-xs text-[var(--dm-soft)]">satyam@delhi: ~</span>
+        {ready && <span className="ml-auto font-mono text-[0.7rem] font-bold text-[var(--term-prompt)]">type help ↵</span>}
       </div>
-      <div className="min-h-[18.75rem] space-y-2 overflow-hidden break-words p-4 font-mono text-[0.78rem] leading-relaxed sm:text-sm" role="log" aria-label="Terminal session">
-        {session.slice(0, step).map((s) => (
-          <motion.div key={s.cmd} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            <p>
-              <span className="text-[var(--term-prompt)]">❯</span> <span className="font-bold text-[var(--dm-ink)]">{s.cmd}</span>
-            </p>
-            {s.out.map((o) => (
-              <p key={o} className="text-[var(--term-out)]">
-                {o}
+      <div
+        ref={screen}
+        data-lenis-prevent
+        onClick={() => input.current?.focus({ preventScroll: true })}
+        className="h-[18.75rem] space-y-2 overflow-y-auto break-words p-4 font-mono text-[0.78rem] leading-relaxed sm:text-sm"
+      >
+        <div role="log" aria-label="Terminal session" aria-live="polite" className="space-y-2">
+          {lines.map((s, i) => (
+            <motion.div key={cleared + i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+              <p>
+                <span className="text-[var(--term-prompt)]">❯</span> <span className="font-bold text-[var(--dm-ink)]">{s.cmd}</span>
               </p>
-            ))}
-          </motion.div>
-        ))}
-        {step < session.length && (
+              {s.out.map((o, k) => (
+                <p key={k} className="whitespace-pre-wrap text-[var(--term-out)]">
+                  {o}
+                </p>
+              ))}
+            </motion.div>
+          ))}
+        </div>
+        {ready ? (
+          <form onSubmit={submit} className="flex items-center gap-2">
+            <span className="text-[var(--term-prompt)]">❯</span>
+            <label htmlFor="term-input" className="sr-only">
+              Type a terminal command, for example help
+            </label>
+            <input
+              ref={input}
+              id="term-input"
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              onKeyDown={(e) => {
+                // ↑ / ↓ walk through earlier commands, like a real shell
+                const h = history.current;
+                if (e.key === 'ArrowUp' && h.length) {
+                  e.preventDefault();
+                  back.current = Math.min(back.current + 1, h.length);
+                  setValue(h[h.length - back.current]);
+                } else if (e.key === 'ArrowDown' && back.current) {
+                  e.preventDefault();
+                  back.current -= 1;
+                  setValue(back.current ? h[h.length - back.current] : '');
+                }
+              }}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              enterKeyHint="send"
+              placeholder="type help"
+              className="min-w-0 flex-1 bg-transparent font-bold text-[var(--dm-ink)] caret-[var(--term-prompt)] outline-none placeholder:font-normal placeholder:text-[var(--code-ln)] max-sm:text-base"
+            />
+          </form>
+        ) : (
           <p>
             <span className="text-[var(--term-prompt)]">❯</span> <span className="inline-block h-4 w-2 translate-y-0.5 bg-[var(--term-prompt)] motion-safe:animate-pulse" />
           </p>
@@ -173,7 +329,7 @@ function Pipeline() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">how I like to ship</p>
-          <h3 className="display mt-1 text-2xl text-[var(--dm-ink)] md:text-3xl">Security built into the pipeline</h3>
+          <Scramble as="h3" className="display mt-1 text-2xl text-[var(--dm-ink)] md:text-3xl" text="Security built into the pipeline" duration={1100} />
         </div>
         <p className="max-w-sm text-sm text-[var(--dm-soft)]">CI/CD on GitHub Actions with built-in security checks, the kind of pipeline I supported at work.</p>
       </div>
@@ -253,7 +409,7 @@ export function DevMode() {
       </div>
       <Divider color="var(--bg)" variant="wave" />
       <div className="container-x relative">
-        <SectionHeading eyebrow="dev mode: on" title="HOW I ACTUALLY WORK" highlight="WORK" id="dev-title" />
+        <SectionHeading eyebrow="dev mode: on" title="HOW I ACTUALLY WORK" highlight="WORK" id="dev-title" scramble />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0">
           <Editor />
           <Terminal />

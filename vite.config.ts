@@ -4,6 +4,68 @@ import { clientIp, handleContact } from './server/contact';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { firstPaint } from './vite-first-paint';
+import { existsSync } from 'node:fs';
+import { site } from './src/data/profile';
+
+/**
+ * Your newest Medium posts, read from the public RSS feed when the site is built
+ * (so visitors never wait on Medium, and the Content Security Policy is unchanged).
+ * If the feed cannot be reached the module exports null and the hand-written list in
+ * src/data/profile.ts is shown instead. Each Vercel deploy refreshes the list.
+ */
+function mediumPosts(): Plugin {
+  const id = 'virtual:medium-posts';
+  const resolved = '\0' + id;
+  let cached: Promise<string> | null = null;
+  // Medium tags are lower case: spell the usual ones the way they are written
+  const NAMES: Record<string, string> = { devops: 'DevOps', devsecops: 'DevSecOps', aws: 'AWS', ai: 'AI', 'cyber security': 'Cybersecurity', cybersecurity: 'Cybersecurity', linux: 'Linux', 'ci cd': 'CI/CD' };
+  const decode = (s = '') =>
+    s
+      .replace(/<!\[CDATA\[|\]\]>/g, '')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .trim();
+  const load = async () => {
+    const handle = site.links.medium.match(/medium\.com\/(@[\w.-]+)/)?.[1];
+    if (!handle || process.env.SKIP_MEDIUM) return null;
+    try {
+      const res = await fetch(`https://medium.com/feed/${handle}`, { signal: AbortSignal.timeout(6000) });
+      if (!res.ok) return null;
+      const xml = await res.text();
+      const posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+        .map(([, item]) => {
+          const get = (tag: string) => decode(item.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1]);
+          const tag = get('category').replace(/-/g, ' ');
+          return {
+            title: get('title'),
+            url: get('link').split('?')[0],
+            tag: tag ? (NAMES[tag] ?? tag.replace(/\b\w/g, (c) => c.toUpperCase())) : 'Article',
+          };
+        })
+        .filter((p) => p.title && p.url.startsWith('https://medium.com/'))
+        .slice(0, 3);
+      return posts.length ? posts : null;
+    } catch {
+      return null;
+    }
+  };
+  return {
+    name: 'medium-posts',
+    resolveId: (source) => (source === id ? resolved : null),
+    load(source) {
+      if (source !== resolved) return null;
+      cached ??= load().then((posts) => {
+        this.info(posts ? `Medium: ${posts.length} latest posts` : 'Medium feed unavailable: using the list in profile.ts');
+        return `export default ${JSON.stringify(posts)};`;
+      });
+      return cached;
+    },
+  };
+}
 
 // Same policy as vercel.json, applied to `npm run preview`
 // so the production build is tested under the real Content Security Policy.
@@ -69,7 +131,11 @@ function contactApi(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), firstPaint(), contactApi(loadEnv(mode, process.cwd(), ''))],
+  plugins: [react(), tailwindcss(), firstPaint(), mediumPosts(), contactApi(loadEnv(mode, process.cwd(), ''))],
+  define: {
+    // the hero shows a "Download résumé" button once public/resume.pdf exists
+    __RESUME__: JSON.stringify(existsSync('public/resume.pdf') ? '/resume.pdf' : ''),
+  },
   server: { port: 5173 },
   preview: {
     headers: {

@@ -26,7 +26,7 @@ export function Skills() {
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] [&>*]:min-w-0">
           <Reveal className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
             <AvatarOrbit />
-            <p className="mt-2 hidden text-center font-hand text-2xl font-bold text-ink-soft sm:block">hover a tile for a little note</p>
+            <p className="mt-2 hidden text-center font-hand text-2xl font-bold text-ink-soft sm:block">tap my face ✦ hover a tile for a note</p>
             <Arrow className="absolute -right-6 bottom-6 hidden h-14 w-16 -rotate-[30deg] text-ink-soft lg:block" />
             <div className="mt-6 flex items-end justify-center gap-4">
               <AnimeSticker name="ninja-b" caption="stealth mode: least privilege" size="h-24 w-24" tilt={-4} />
@@ -87,11 +87,14 @@ export function Skills() {
                         className="sticker-sm tint flex h-full flex-col items-center gap-3 px-3 py-5 text-center outline-none focus-visible:ring-4 focus-visible:ring-purple"
                         style={{ ['--tint' as string]: colorOf(s.category) }}
                       >
+                        {/* the wrapper dodges the mouse; the tile inside keeps its own float and spin */}
+                        <span data-repel="0.45" className="block">
                         <span
                           className="grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-[#25354D] bg-white transition-transform duration-500 group-hover:rotate-[360deg] motion-safe:animate-float-slow"
                           style={{ animationDelay: `${-i * 0.7}s` }}
                         >
                           <TechIcon icon={s.icon} />
+                        </span>
                         </span>
                         <span className="text-[0.95rem] font-extrabold leading-tight">{s.name}</span>
                         <span className="text-xs font-semibold leading-snug opacity-75 sm:hidden">{s.tip}</span>

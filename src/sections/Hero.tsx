@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, MapPin, Sparkles } from 'lucide-react';
+import { ArrowDown, FileDown, MapPin, Sparkles } from 'lucide-react';
 import { hero, site } from '../data/profile';
 import heroSmall from '../assets/images/portrait/satyam-hero-480.webp';
 import heroLarge from '../assets/images/portrait/satyam-hero-736.webp';
@@ -92,25 +92,37 @@ export function Hero() {
   const artY = useTransform(() => (flat ? 0 : Math.min(scrollYProgress.get(), 1) * 60));
   const textY = useTransform(() => (flat ? 0 : Math.min(scrollYProgress.get(), 1) * -60));
   const fade = useTransform(() => (flat ? 1 : 1 - Math.min(scrollYProgress.get() / 0.8, 1) * 0.8));
+  // Depth: the scenery behind moves at its own speed, like layers in an anime opening pan.
+  // Far things (the sky) lag behind the scroll, near ones (the branch) rush ahead.
+  // Decoration only, so it runs on every screen size; never for reduced motion.
+  const p = () => (reduce ? 0 : Math.min(scrollYProgress.get(), 1));
+  const skyY = useTransform(() => p() * 150);
+  const blobY = useTransform(() => p() * 240);
+  const branchY = useTransform(() => p() * -130);
+  const branchR = useTransform(() => p() * -8);
+  const stickerY = [0, 1, 2, 3].map((i) => useTransform(() => (flat ? 0 : p() * -(36 + i * 22)))); // eslint-disable-line react-hooks/rules-of-hooks
 
   return (
     <section id="home" ref={ref} aria-labelledby="hero-title" className="boot-hero relative flex min-h-[100svh] flex-col overflow-clip pt-28 md:pt-32">
       {/* everything decorative fades in over the plain backdrop of the still copy */}
       <div className="hero-decor">
-      <AnimeSky theme={theme} />
+      {/* the sky reaches above the hero, so it can sink as the page scrolls without a gap */}
+      <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[20%] bottom-0" style={{ y: skyY }}>
+        <AnimeSky theme={theme} />
+      </motion.div>
       {/* background shapes */}
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,black,transparent_85%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ y: blobY }}>
         <Blob className="absolute -left-24 top-24 h-80 w-80 text-lav opacity-40 motion-safe:[animation:drift_14s_ease-in-out_infinite]" />
         <Blob className="absolute -right-20 bottom-24 h-96 w-96 text-pink opacity-40 motion-safe:[animation:drift_18s_ease-in-out_infinite_reverse]" />
         <Plus className="absolute left-[46%] top-36 hidden h-6 w-6 text-purple opacity-60 sm:block" />
         <Plus className="absolute left-[2%] top-[62%] hidden h-5 w-5 text-coral opacity-70 xl:block" />
         <Sparkle className="absolute left-[52%] top-[18%] hidden h-6 w-6 text-lime lg:block" />
-      </div>
+      </motion.div>
       {/* sakura branch drifting petals across the top */}
-      <div aria-hidden className="pointer-events-none absolute -right-8 top-12 z-0 w-[min(23.75rem,60vw)] -scale-x-100 opacity-90 md:top-8">
-        <Lottie name="sakura-fall" speed={0.5} className="aspect-video w-full" />
-      </div>
+      <motion.div aria-hidden className="pointer-events-none absolute -right-8 top-12 z-0 w-[min(23.75rem,60vw)] opacity-90 md:top-8" style={{ y: branchY, rotate: branchR }}>
+        <Lottie name="sakura-fall" speed={0.5} className="aspect-video w-full -scale-x-100" />
+      </motion.div>
       <HeroPetals />
       </div>
       <AnimeSticker name="shiba-stare" caption="psst… scroll" className="absolute bottom-28 left-3 z-20 hidden 2xl:block" size="h-24 w-24" tilt={-3} delay={1.4} />
@@ -191,6 +203,11 @@ export function Hero() {
               <span className="chip">
                 <MapPin size={14} /> {site.location}
               </span>
+              {__RESUME__ && (
+                <a href={__RESUME__} download="Satyam-Kumar-Resume.pdf" className="chip transition-colors hover:!bg-lime hover:!text-charcoal">
+                  <FileDown size={14} /> Download résumé
+                </a>
+              )}
               <span className="font-hand text-xl font-bold text-ink-soft">{site.altTagline}</span>
             </div>
           </motion.div>
@@ -263,7 +280,7 @@ export function Hero() {
               <motion.div
                 key={s.icon}
                 className={`tilt-pop absolute z-20 ${s.cls}`}
-                style={{ ['--pop' as string]: `${12 + i * 5}px` }}
+                style={{ ['--pop' as string]: `${12 + i * 5}px`, y: stickerY[i] }}
                 {...step({ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }, 0.7 + i * 0.08)}
               >
                 <div

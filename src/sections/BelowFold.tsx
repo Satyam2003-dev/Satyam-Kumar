@@ -22,7 +22,7 @@ export default function BelowFold() {
   // honour a deep link such as /#projects once these sections exist
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id && id !== 'home') requestAnimationFrame(() => scrollToId(id));
+    if (id && id !== 'home') requestAnimationFrame(() => scrollToId(id, { gust: false }));
   }, []);
 
   return (
