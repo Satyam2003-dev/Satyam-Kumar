@@ -15,15 +15,17 @@ let busy = false;
 export function petalGust() {
   if (busy || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   busy = true;
+  // the same gust blows the petals already falling across the site (SakuraWind.tsx)
+  dispatchEvent(new CustomEvent('sakura-gust', { detail: -460 }));
   const W = innerWidth;
   const H = innerHeight;
-  const count = W < 640 ? 16 : 30;
+  const count = W < 640 ? 22 : 40;
   const layer = document.createElement('div');
   layer.className = 'gust-layer';
   layer.setAttribute('aria-hidden', 'true');
   layer.innerHTML = Array.from({ length: count }, (_, i) => {
     const [fill, stroke] = FILLS[i % FILLS.length];
-    const size = 10 + Math.round(Math.random() * 14);
+    const size = 6 + Math.round(Math.random() * 6); // small petals: 6–12 px
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${PETAL}" fill="${fill}" stroke="${stroke}" stroke-width=".7"/></svg>`;
   }).join('');
   document.body.appendChild(layer);

@@ -74,6 +74,8 @@ export function Achievements() {
   }, [inView]);
 
   const highlightIcons = [Award, Flame, Users];
+  // which highlight numbers have finished rolling: each gets a confetti pop
+  const [landed, setLanded] = useState<number[]>([]);
 
   return (
     <section id="achievements" aria-labelledby="ach-title" className="section bg-bg">
@@ -103,17 +105,24 @@ export function Achievements() {
                 return (
                   <motion.li
                     key={h.label}
-                    className="sticker-sm p-5 text-center lg:px-2"
+                    className="sticker-sm relative p-5 text-center lg:px-2"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ type: 'spring', stiffness: 200, damping: 18, delay: i * 0.1 }}
                     whileHover={{ y: -6, rotate: i % 2 ? 2 : -2 }}
                   >
-                    <I className="mx-auto text-purple [[data-theme=dark]_&]:text-lime" size={26} />
+                    <motion.span
+                      className="block"
+                      animate={landed.includes(i) ? { y: [0, -10, 0], rotate: [0, -14, 10, 0], scale: [1, 1.25, 1] } : {}}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <I className="mx-auto text-purple [[data-theme=dark]_&]:text-lime" size={26} />
+                    </motion.span>
                     <p className="display mt-2 whitespace-nowrap text-3xl lg:text-[clamp(1.4rem,1.9vw,1.75rem)]">
-                      <Counter value={h.value} prefix={h.prefix} suffix={h.suffix} />
+                      <Counter value={h.value} prefix={h.prefix} suffix={h.suffix} onDone={() => setLanded((l) => [...l, i])} />
                     </p>
+                    {landed.includes(i) && <Burst count={12} radius={70} />}
                     <p className="mt-1 text-sm font-bold text-ink-soft">{h.label}</p>
                   </motion.li>
                 );

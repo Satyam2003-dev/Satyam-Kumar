@@ -7,7 +7,8 @@ import { usePowerUpKeys } from './hooks/powerUp';
 import { Nav } from './components/Nav';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Loader } from './components/Loader';
-import { AmbientPetals, ClickSparks, Repel } from './components/Ambient';
+import { ClickSparks, Repel } from './components/Ambient';
+import { SakuraWind } from './components/SakuraWind';
 import { PointerFx } from './components/PointerFx';
 import { Hero } from './sections/Hero';
 
@@ -57,7 +58,7 @@ export function App() {
           <>
             <ClickSparks />
             <Repel />
-            <AmbientPetals />
+            <SakuraWind />
             <PointerFx />
           </>
         )}

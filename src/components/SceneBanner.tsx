@@ -24,7 +24,7 @@ export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }:
           background: `linear-gradient(180deg, color-mix(in srgb, ${fadeTo} 80%, transparent) 0%, transparent 28%, transparent 62%, ${fadeTo} 100%)`,
         }}
       />
-      <HeroPetals spread="full" count={16} />
+      <HeroPetals spread="full" count={10} />
       {/* readability filter: a soft blurred, darkened glow behind the words only */}
       <div
         aria-hidden

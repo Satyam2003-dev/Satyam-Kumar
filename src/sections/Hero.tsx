@@ -93,13 +93,11 @@ export function Hero() {
   const textY = useTransform(() => (flat ? 0 : Math.min(scrollYProgress.get(), 1) * -60));
   const fade = useTransform(() => (flat ? 1 : 1 - Math.min(scrollYProgress.get() / 0.8, 1) * 0.8));
   // Depth: the scenery behind moves at its own speed, like layers in an anime opening pan.
-  // Far things (the sky) lag behind the scroll, near ones (the branch) rush ahead.
+  // Far things (the sky) lag behind the scroll, near ones (the stickers) rush ahead.
   // Decoration only, so it runs on every screen size; never for reduced motion.
   const p = () => (reduce ? 0 : Math.min(scrollYProgress.get(), 1));
   const skyY = useTransform(() => p() * 150);
   const blobY = useTransform(() => p() * 240);
-  const branchY = useTransform(() => p() * -130);
-  const branchR = useTransform(() => p() * -8);
   const stickerY = [0, 1, 2, 3].map((i) => useTransform(() => (flat ? 0 : p() * -(36 + i * 22)))); // eslint-disable-line react-hooks/rules-of-hooks
 
   return (
@@ -118,10 +116,6 @@ export function Hero() {
         <Plus className="absolute left-[46%] top-36 hidden h-6 w-6 text-purple opacity-60 sm:block" />
         <Plus className="absolute left-[2%] top-[62%] hidden h-5 w-5 text-coral opacity-70 xl:block" />
         <Sparkle className="absolute left-[52%] top-[18%] hidden h-6 w-6 text-lime lg:block" />
-      </motion.div>
-      {/* sakura branch drifting petals across the top */}
-      <motion.div aria-hidden className="pointer-events-none absolute -right-8 top-12 z-0 w-[min(23.75rem,60vw)] opacity-90 md:top-8" style={{ y: branchY, rotate: branchR }}>
-        <Lottie name="sakura-fall" speed={0.5} className="aspect-video w-full -scale-x-100" />
       </motion.div>
       <HeroPetals />
       </div>
