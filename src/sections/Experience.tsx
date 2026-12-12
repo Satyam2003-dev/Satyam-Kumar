@@ -104,7 +104,7 @@ export function Experience() {
       <Divider color="var(--dm-end)" variant="wave" />
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <img src={journeyRoad} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover opacity-30 [mask-image:linear-gradient(180deg,transparent,black_20%,black_70%,transparent)]" />
-        <div className="absolute inset-0 bg-lavbg/70" />
+        <div className="absolute inset-0 bg-lavbg/70 [mask-image:linear-gradient(180deg,transparent,black_16%,black_84%,transparent)]" />
       </div>
       <Spiral className="absolute right-[6%] top-20 hidden h-16 w-16 text-purple opacity-60 md:block" />
       <Star className="absolute left-[8%] top-40 hidden h-8 w-8 text-lime md:block motion-safe:animate-wiggle" />

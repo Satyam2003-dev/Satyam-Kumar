@@ -78,43 +78,43 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #141236;
-  --bg-tint: #1a2050;
-  --bg-blue: #10346e;
-  --bg-lav: #2a1f68;
+  --bg: #251236;
+  --bg-tint: #371a50;
+  --bg-blue: #42106e;
+  --bg-lav: #461f68;
   --bg-pink: #4a1f5c;
-  --surface: #221e55;
-  --surface-2: #2a3145;
-  --ink: #eef2f8;
-  --ink-soft: #c4cde0;
-  --border: #39425c;
-  --shadow: #0b0d14;
+  --surface: #3b1e55;
+  --surface-2: #39244b;
+  --ink: #f3eef8;
+  --ink-soft: #d3c2e2;
+  --border: #4c3065;
+  --shadow: #100a15;
   --accent: #a6ff00;
-  --on-accent: #171922;
+  --on-accent: #1d1326;
   --doodle: #a6ff00;
-  --logo-accent: #8c5cff;
-  --dm-bg: #0f0f33;
-  --dm-veil: rgba(17, 19, 28, 0.8);
-  --dm-veil-strong: rgba(17, 19, 28, 0.95);
-  --dm-ink: #eef2f8;
-  --dm-soft: #b4bed0;
-  --win-bg: rgba(20, 24, 38, 0.95);
-  --win-bar: #1b2030;
-  --win-line: #0b0d14;
-  --code-ln: #4b5675;
+  --logo-accent: #b35cff;
+  --dm-bg: #220f33;
+  --dm-veil: rgba(23, 15, 30, 0.8);
+  --dm-veil-strong: rgba(23, 15, 30, 0.95);
+  --dm-ink: #f3eef8;
+  --dm-soft: #c3add7;
+  --win-bg: rgba(30, 19, 39, 0.95);
+  --win-bar: #261833;
+  --win-line: #100a15;
+  --code-ln: #623e82;
   --syn-str: #a6ff00;
   --syn-kw: #ff6fb1;
-  --syn-key: #00a6ff;
-  --syn-punct: #8f9bb3;
-  --syn-text: #eef2f8;
+  --syn-key: #8800ff;
+  --syn-punct: #a380c2;
+  --syn-text: #f3eef8;
   --term-prompt: #a6ff00;
-  --term-out: #b4bed0;
-  --stage-idle: #2a3145;
+  --term-out: #c3add7;
+  --stage-idle: #39244b;
   --track: rgba(255, 255, 255, 0.1);
   --packet: #ffffff;
   --star: #ffffff;
-  --band-bg: #141236;
-  --band-veil: rgba(23, 25, 34, 0.82);
+  --band-bg: #251236;
+  --band-veil: rgba(29, 19, 38, 0.82);
   --hand-accent: #ff6fb1;
   color-scheme: dark;
 }
@@ -1604,7 +1604,8 @@ html.power-up .cursor-ring::before {
   --s-edu-b: var(--bg-tint);
   --s-ach-b: var(--bg);
   --s-contact-b: var(--bg-lav);
-  --dm-end: #11131c; /* where Dev Mode ends: the wave into Experience is painted in it */
+  --dm-end: var(--bg-lav); /* Dev Mode ends in exactly Experience's first colour */
+  --s-about-a: var(--bg); /* the hero ends in exactly About's first colour */
   --s-skills-b: var(--bg);
   --s-proj-a: var(--band-bg);
   --s-int-b: var(--bg-pink);
@@ -1619,7 +1620,8 @@ html.power-up .cursor-ring::before {
   --s-edu-b: #bff3e2;
   --s-ach-b: #ffc4c4;
   --s-contact-b: #ff9ccf;
-  --dm-end: #eef6fb;
+  --dm-end: #d9c4ff;
+  --s-about-a: #b6e2ff;
   --s-skills-b: #fff1b0;
   --s-proj-a: #aab9ff;
   --s-int-b: #ffd2b6;
@@ -1628,7 +1630,7 @@ html.power-up .cursor-ring::before {
   --footer-bg: linear-gradient(180deg, #ff9ccf 0%, #c3b0ff 45%, #93b4ff 100%);
 }
 :root:not([data-theme='dark']) #about {
-  background: linear-gradient(180deg, var(--bg) 0%, #a9e4ff 22%, #c4d8ff 60%, var(--s-about-b) 100%);
+  background: linear-gradient(180deg, var(--s-about-a) 0%, #bcd9ff 40%, #c6d2ff 70%, var(--s-about-b) 100%);
 }
 :root:not([data-theme='dark']) #experience {
   background: linear-gradient(180deg, #d9c4ff 0%, #f2c2f5 50%, var(--s-exp-b) 100%);

@@ -157,23 +157,23 @@ export function useViewerSky() {
 const skies: Record<Phase, { light: string; dark: string }> = {
   night: {
     light: 'linear-gradient(180deg, #927DFF 0%, #AD9EFF 45%, #D9CCFF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #070D27 0%, #12183E 45%, #181C36 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #180727 0%, #29123e 45%, #281836 75%, var(--bg) 100%)',
   },
   dawn: {
     light: 'linear-gradient(180deg, #FF9F80 0%, #FF9EC2 40%, #B3E1FF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #291C4C 0%, #5F2F55 40%, #3D2742 70%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #361c4c 0%, #5F2F55 40%, #3D2742 70%, var(--bg) 100%)',
   },
   morning: {
     light: 'linear-gradient(180deg, #62C6FF 0%, #8FD7FF 40%, #FFE8BC 72%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #133057 0%, #233F62 40%, #292A40 72%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #371357 0%, #452362 40%, #362247 72%, var(--bg) 100%)',
   },
   noon: {
     light: 'linear-gradient(180deg, #2FAEFF 0%, #7FD0FF 40%, #BBE7FF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #093463 0%, #124272 40%, #19253B 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #390963 0%, #451272 40%, #2b193b 75%, var(--bg) 100%)',
   },
   afternoon: {
     light: 'linear-gradient(180deg, #4CB8FF 0%, #89D1FF 40%, #FFD996 72%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #152E54 0%, #2A385A 40%, #3A3042 72%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #371554 0%, #442a5a 40%, #3A3042 72%, var(--bg) 100%)',
   },
   golden: {
     light: 'linear-gradient(180deg, #FF8A4C 0%, #FF84A2 38%, #D5B2FF 72%, var(--bg) 100%)',
@@ -181,18 +181,18 @@ const skies: Record<Phase, { light: string; dark: string }> = {
   },
   dusk: {
     light: 'linear-gradient(180deg, #9F7CFF 0%, #FF84B4 45%, #D9C5FF 75%, var(--bg) 100%)',
-    dark: 'linear-gradient(180deg, #1B144C 0%, #442260 45%, #281E44 75%, var(--bg) 100%)',
+    dark: 'linear-gradient(180deg, #32144c 0%, #442260 45%, #321e44 75%, var(--bg) 100%)',
   },
 };
 
 const waters: Record<Phase, { light: string; dark: string }> = {
-  night: { light: 'linear-gradient(180deg, #8E79FD, #B7A6FF)', dark: 'linear-gradient(180deg, #081237, #111939)' },
-  dawn: { light: 'linear-gradient(180deg, #FF9F85, #B6E0FF)', dark: 'linear-gradient(180deg, #3F244A, #251C38)' },
-  morning: { light: 'linear-gradient(180deg, #4DBDFF, #9ADAFF)', dark: 'linear-gradient(180deg, #133259, #182644)' },
-  noon: { light: 'linear-gradient(180deg, #1FA4FF, #8FD5FF)', dark: 'linear-gradient(180deg, #083A6A, #122750)' },
-  afternoon: { light: 'linear-gradient(180deg, #46B4FF, #FFD296)', dark: 'linear-gradient(180deg, #173056, #2C2843)' },
+  night: { light: 'linear-gradient(180deg, #8E79FD, #B7A6FF)', dark: 'linear-gradient(180deg, #210837, #261139)' },
+  dawn: { light: 'linear-gradient(180deg, #FF9F85, #B6E0FF)', dark: 'linear-gradient(180deg, #3F244A, #2b1b39)' },
+  morning: { light: 'linear-gradient(180deg, #4DBDFF, #9ADAFF)', dark: 'linear-gradient(180deg, #381359, #2f1844)' },
+  noon: { light: 'linear-gradient(180deg, #1FA4FF, #8FD5FF)', dark: 'linear-gradient(180deg, #3c086a, #331250)' },
+  afternoon: { light: 'linear-gradient(180deg, #46B4FF, #FFD296)', dark: 'linear-gradient(180deg, #391756, #372348)' },
   golden: { light: 'linear-gradient(180deg, #FF8F5C, #FF9EBF)', dark: 'linear-gradient(180deg, #572340, #2A1F3B)' },
-  dusk: { light: 'linear-gradient(180deg, #9A78FF, #FF9ECA)', dark: 'linear-gradient(180deg, #261958, #1B173E)' },
+  dusk: { light: 'linear-gradient(180deg, #9A78FF, #FF9ECA)', dark: 'linear-gradient(180deg, #3b1958, #2c173e)' },
 };
 const ripples = Array.from({ length: 12 }, (_, i) => ({
   left: `${(i * 31) % 92}%`,
@@ -457,7 +457,7 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[7.15rem] h-14 w-full opacity-50 md:bottom-[8.15rem] md:h-16">
         <path
           d="M0 120 L0 70 Q120 30 240 60 T480 55 T720 40 T960 62 T1200 45 T1440 58 L1440 120 Z"
-          fill={weather === 'snow' || (!weather && season === 'winter' && (phase === 'night' || phase === 'dusk')) ? (theme === 'dark' ? '#3A4262' : '#EEF1FB') : theme === 'dark' ? '#2A3147' : phase === 'golden' ? '#FF9EA6' : '#8FD0F5'}
+          fill={weather === 'snow' || (!weather && season === 'winter' && (phase === 'night' || phase === 'dusk')) ? (theme === 'dark' ? '#3E3060' : '#EEF1FB') : theme === 'dark' ? '#2A2147' : phase === 'golden' ? '#FF9EA6' : '#8FD0F5'}
         />
       </svg>
     </div>
