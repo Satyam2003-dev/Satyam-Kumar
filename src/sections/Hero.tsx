@@ -123,6 +123,8 @@ export function Hero() {
       </div>
       <AnimeSticker name="shiba-stare" caption="psst… scroll" className="absolute bottom-28 left-3 z-20 hidden 2xl:block" size="h-24 w-24" tilt={-3} delay={1.4} />
 
+      {/* the sun / moon lives here, above the content, in the empty lane under the nav */}
+      <div id="sky-body-slot" aria-hidden className="pointer-events-none absolute inset-0 z-[15]" />
       <motion.div initial="hidden" animate={started ? 'show' : 'hidden'} className="container-x relative z-10 grid flex-1 items-center gap-10 pb-10 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
         {/* ---------- text ---------- */}
         <motion.div style={{ y: textY, opacity: fade }} className="relative order-1 min-w-0">

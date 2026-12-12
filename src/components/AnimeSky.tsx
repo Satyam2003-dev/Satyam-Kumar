@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { fetchLiveSky, type LiveSky, type Weather } from './liveSky';
 
 // A sky that follows the real sun and weather where the VISITOR is.
@@ -328,11 +329,16 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
   }, [phase]);
   const isNight = phase === 'night';
   const showStars = phase === 'night' || phase === 'dusk' || (phase === 'dawn' && progress < 0.02);
-  // body travels along an arc across the top of the hero
-  // arc across the left and middle of the hero: it never runs behind the portrait and its speech bubble
-  const x = 8 + progress * 46;
-  // the sky box starts 20% above the hero, so keep the whole arc inside the part you can see
-  const y = 56 - Math.sin(progress * Math.PI) * 28.5;
+  // The sun / moon is drawn in its own layer ABOVE the hero content (see SkyBody), in the empty lane
+  // between the nav and the headline, so nothing can ever cover it.
+  const x = 24 + progress * 22; // desktop position in %, also where the lake reflects it
+  const bodyVars = {
+    '--bx-m': `${62 + progress * 20}%`,
+    '--bx-d': `${x}%`,
+    '--by': `${150 - Math.sin(progress * Math.PI) * 24}px`,
+  } as React.CSSProperties;
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById('sky-body-slot')), []);
   const glow = {
     dawn: 'rgba(255,190,160,.7)',
     morning: 'rgba(255,240,190,.75)',
@@ -346,27 +352,8 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
   const sunFill = { dawn: '#FFB347', morning: '#FFD04A', noon: '#FFC83A', afternoon: '#FFC03A', golden: '#FFA53A', dusk: '#FF9A4A', night: '#FFF6D8' }[phase];
   const cloudFill = { dawn: '#FFE6EC', morning: '#FFFFFF', noon: '#FFFFFF', afternoon: '#FFF6E5', golden: '#FFE0CC', dusk: '#E9DDF8', night: '#FFFFFF' }[phase];
 
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {layers.map((p, i) => (
-        <div key={p} className={`absolute inset-0 ${i === layers.length - 1 && layers.length > 1 ? 'sky-fade-in' : ''}`} style={{ background: skies[p][theme] }} />
-      ))}
-
-      {/* stars */}
-      {showStars && (
-        <div className="absolute inset-0">
-          {stars.map((s, i) => (
-            <span
-              key={i}
-              className="sky-star absolute rounded-full"
-              style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, background: theme === 'dark' ? '#fff' : '#5A1FFF' }}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* sun or moon */}
-      <div className={`absolute -translate-x-1/2 -translate-y-1/2 transition-[left,top,opacity] duration-1000 ${grey ? 'opacity-45' : 'opacity-90'}`} style={{ left: `${x}%`, top: `${y}%` }}>
+  const sunMoon: ReactNode = (
+      <div className={`absolute left-[var(--bx-m)] top-[var(--by)] -translate-x-1/2 -translate-y-1/2 transition-[left,top,opacity] duration-1000 md:left-[var(--bx-d)] ${grey ? 'opacity-70' : 'opacity-100'}`} style={bodyVars}>
         {isNight ? (
           <div className="moon-sway relative h-16 w-16 md:h-20 md:w-20">
             <span className="moon-halo absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(230,225,255,.6),transparent_65%)]" />
@@ -424,6 +411,28 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
           </div>
         )}
       </div>
+  );
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {layers.map((p, i) => (
+        <div key={p} className={`absolute inset-0 ${i === layers.length - 1 && layers.length > 1 ? 'sky-fade-in' : ''}`} style={{ background: skies[p][theme] }} />
+      ))}
+
+      {/* stars */}
+      {showStars && (
+        <div className="absolute inset-0">
+          {stars.map((s, i) => (
+            <span
+              key={i}
+              className="sky-star absolute rounded-full"
+              style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, background: theme === 'dark' ? '#fff' : '#5A1FFF' }}
+            />
+          ))}
+        </div>
+      )}
+
+      {slot && createPortal(sunMoon, slot)}
 
       {/* drifting anime clouds, tinted by the time of day */}
       {[
