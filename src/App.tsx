@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './hooks/theme';
 import { startSmoothScroll } from './hooks/smoothScroll';
@@ -14,6 +14,17 @@ import { Hero } from './sections/Hero';
 
 // sections below the first screen arrive in a separate chunk
 const BelowFold = lazy(() => import('./sections/BelowFold'));
+
+/** Decorative layers sit inside this: if one ever fails, the page carries on without it. */
+class Decor extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 /** False until the browser has a quiet moment after the first paint. */
 function useIdle() {
@@ -56,10 +67,12 @@ export function App() {
         <ScrollProgress />
         {idle && (
           <>
-            <ClickSparks />
-            <Repel />
-            <SakuraWind />
-            <PointerFx />
+            <Decor>
+              <ClickSparks />
+              <Repel />
+              <SakuraWind />
+              <PointerFx />
+            </Decor>
           </>
         )}
         <Nav />

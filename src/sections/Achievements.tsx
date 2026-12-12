@@ -3,7 +3,6 @@ import { motion, useInView } from 'motion/react';
 import { Award, BrainCircuit, ExternalLink, Flame, Infinity as InfinityIcon, Lock, Medal, Radar, Users, Wrench } from 'lucide-react';
 import { achievements, site } from '../data/profile';
 import { SectionHeading } from '../components/SectionHeading';
-import { Scramble } from '../components/Scramble';
 import { Reveal } from '../components/Reveal';
 import { AvatarBadge } from '../components/Avatar';
 import { Lottie } from '../components/Lottie';
@@ -49,8 +48,7 @@ function Badge({ name, color, icon, url, index, unlocked }: { name: string; colo
         )}
       </div>
       <motion.p className="display mt-3 text-lg leading-tight" animate={{ opacity: unlocked ? 1 : 0.72 }} transition={{ delay: index * 0.22 + 0.2 }}>
-        {/* encrypted while locked, decoded as the badge flips */}
-        <Scramble text={name} trigger={unlocked} delay={index * 0.22 + 0.15} duration={800} />
+        {name}
       </motion.p>
       <p className="text-xs font-extrabold uppercase tracking-widest text-ink-soft">TryHackMe</p>
       <a href={url} target="_blank" rel="noreferrer" className="chip mt-3 transition-colors hover:!bg-lime hover:!text-charcoal" aria-label={`View certificate: ${name} on TryHackMe`}>
@@ -79,7 +77,7 @@ export function Achievements() {
 
   return (
     <section id="achievements" aria-labelledby="ach-title" className="section bg-bg">
-      <Divider color="var(--bg-tint)" variant="scallop" />
+      <Divider color="var(--s-edu-b)" variant="scallop" />
       <Star className="absolute right-[5%] top-20 hidden h-9 w-9 text-lime motion-safe:animate-wiggle lg:block" />
       <Sparkle className="absolute left-[6%] top-56 hidden h-7 w-7 text-pink motion-safe:animate-float lg:block" />
       <div className="container-x">
@@ -148,7 +146,7 @@ export function Achievements() {
         {/* live profile stats */}
         <Reveal className="sticker mt-14 overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-[2.5px] border-border bg-charcoal px-6 py-4 text-white">
-            <Scramble as="p" className="display text-lg" text="TryHackMe · cyberhitman" style={{ ['--scr-color' as string]: 'var(--lime)' }} />
+            <p className="display text-lg">TryHackMe · cyberhitman</p>
             <p className="text-xs font-bold text-[#b4bed0]">TryHackMe highlights</p>
           </div>
           <dl className="grid grid-cols-2 divide-x-2 divide-border">

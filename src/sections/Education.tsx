@@ -212,7 +212,7 @@ export function Education() {
                       </p>
                       <ul className="flex flex-wrap gap-2">
                         {e.coursework.map((c) => (
-                          <li key={c} className="chip !text-[0.78rem]">
+                          <li key={c} className="chip !text-[0.85rem]">
                             {c}
                           </li>
                         ))}

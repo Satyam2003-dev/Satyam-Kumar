@@ -46,7 +46,7 @@ function Badge({ kind }: { kind: 'shield' | 'lock' | 'spark' | 'check' }) {
 function InterestArt({ id }: { id: string }) {
   const a = art[id];
   if (!a) return null;
-  const chip = 'absolute rounded-lg border-2 border-[#25354D] px-1.5 py-0.5 font-mono text-[0.65rem] font-extrabold text-[#25354D] motion-safe:animate-float';
+  const chip = 'absolute rounded-lg border-2 border-[#25354D] px-1.5 py-0.5 font-mono text-[0.72rem] font-extrabold text-[#25354D] motion-safe:animate-float';
   return (
     <div className="relative h-full w-full">
       <Lottie name={a.lottie} className="mx-auto h-full w-full transition-transform duration-500 group-hover:scale-105" label={a.label} />
@@ -104,7 +104,7 @@ export function Interests() {
   const { writing, photography } = creative;
   return (
     <section aria-labelledby="interests-title" className="section bg-pinkbg">
-      <Divider color="var(--band-bg)" variant="wave" flip />
+      <Divider color="var(--s-proj-b)" variant="wave" flip />
       <Heart className="absolute right-[12%] top-24 hidden h-8 w-8 text-coral motion-safe:animate-float lg:block" />
       <AnimeSticker name="corgi-heart" caption="lowkey obsessed" className="absolute right-[3%] top-16 z-10 hidden xl:block" size="h-24 w-24" tilt={5} />
       <div className="container-x">
@@ -124,7 +124,7 @@ export function Interests() {
                     {it.title}
                     <Sparkle className="h-4 w-4 shrink-0 text-purple opacity-0 transition-opacity group-hover:opacity-100 [[data-theme=dark]_&]:text-lime" />
                   </h3>
-                  <p className="mt-2 text-[0.95rem] text-ink-soft">{it.text}</p>
+                  <p className="mt-2 text-[1rem] text-ink-soft">{it.text}</p>
                 </div>
               </article>
             </motion.li>
@@ -170,7 +170,7 @@ export function Interests() {
                     className="group/post flex items-center gap-3 rounded-2xl border-2 border-border bg-surface-2 px-4 py-3 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-lime hover:text-charcoal"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[0.7rem] font-extrabold uppercase tracking-wider text-ink-soft group-hover/post:text-charcoal/70">{p.tag}</span>
+                      <span className="block text-[0.78rem] font-extrabold uppercase tracking-wider text-ink-soft group-hover/post:text-charcoal/70">{p.tag}</span>
                       <span className="block font-bold leading-snug">{p.title}</span>
                     </span>
                     <ArrowUpRight size={18} className="shrink-0 transition-transform group-hover/post:-translate-y-0.5 group-hover/post:translate-x-0.5" />

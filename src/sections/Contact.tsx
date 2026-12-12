@@ -143,10 +143,10 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="section"
       style={{
-        background: 'linear-gradient(180deg, var(--bg-blue), var(--bg-lav))',
+        background: 'var(--contact-bg)',
       }}
     >
-      <Divider color="var(--bg)" variant="zigzag" />
+      <Divider color="var(--s-ach-b)" variant="zigzag" />
       <Heart className="absolute left-[8%] top-28 hidden h-8 w-8 text-pink motion-safe:animate-float lg:block" />
       <Star className="absolute right-[10%] top-36 hidden h-9 w-9 text-lime motion-safe:animate-wiggle lg:block" />
       <div className="container-x">

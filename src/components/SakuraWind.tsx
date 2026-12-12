@@ -19,12 +19,14 @@ import { currentSeason, type Season } from './AnimeSky';
  * and nothing runs while the tab is hidden.
  */
 
-type Kind = 'sakura' | 'blossom' | 'snow' | 'maple' | 'leaf' | 'rain' | 'fly';
+type Kind = 'sakura' | 'blossom' | 'snow' | 'maple' | 'leaf' | 'ginkgo' | 'oak' | 'rain' | 'fly';
 
 const PETAL = 'M12 22.5 C6 16.5 4 9.5 7.6 4 C9.2 2.2 10.9 2.8 12 5 C13.1 2.8 14.8 2.2 16.4 4 C20 9.5 18 16.5 12 22.5 Z';
 const MAPLE =
   'M12 1 L13.6 6 L17.2 4 L16.3 8.4 L21.5 7.2 L18.8 11.2 L22.5 13.2 L17.2 14.2 L18.2 18.4 L13.2 16.4 L12.6 21 L11.4 21 L10.8 16.4 L5.8 18.4 L6.8 14.2 L1.5 13.2 L5.2 11.2 L2.5 7.2 L7.7 8.4 L6.8 4 L10.4 6 Z';
 const LEAF = 'M3.5 20.5 C3.5 10 10 3.5 20.5 3.5 C20.5 14 14 20.5 3.5 20.5 Z';
+const GINKGO = 'M12 22.5 L11.2 14.5 C5 13.5 2.2 9 3.2 4.2 C5.5 3 8.5 3.6 11 6 L12 4.5 L13 6 C15.5 3.6 18.5 3 20.8 4.2 C21.8 9 19 13.5 12.8 14.5 Z';
+const OAK = 'M12 22.5 L12 20 C8 20 6 17 7.5 15 C4.5 14.5 4 11.5 6.5 10 C4.5 8 6 5 9 5.5 C9.5 3 12 1.5 12 1.5 C12 1.5 14.5 3 15 5.5 C18 5 19.5 8 17.5 10 C20 11.5 19.5 14.5 16.5 15 C18 17 16 20 12 20 Z';
 
 const SPRITE = 48; // sprites are drawn once at this size, then scaled down
 
@@ -33,6 +35,7 @@ function sprite(kind: Kind, variant: number, back: boolean) {
   const c = document.createElement('canvas');
   c.width = c.height = SPRITE;
   const g = c.getContext('2d')!;
+  if (kind === 'rain') return c; // rain is drawn as lines, it has no sprite
   g.scale(SPRITE / 24, SPRITE / 24);
   // strong enough to show on the white sections
   const pinks = [
@@ -94,15 +97,20 @@ function sprite(kind: Kind, variant: number, back: boolean) {
     g.lineWidth = 1.8;
     g.stroke(new Path2D('M12 5.5 9.8 3.4M12 5.5l2.2-2.1M12 18.5l-2.2 2.1M12 18.5l2.2 2.1'));
   } else {
-    const maple = kind === 'maple';
-    const tones = maple ? ['#FF4F3D', '#F2A65A', '#E4553F'] : ['#8FCB8B', '#A6FF00', '#6FBF73'];
-    g.fillStyle = tones[variant % tones.length];
+    // autumn leaves in the colours of an anime October: maple red, ginkgo gold, oak amber, fresh green
+    const look = {
+      maple: { tones: ['#FF4B3A', '#FF7A2F', '#E0312A'], path: MAPLE, vein: 'M12 21 L12 23.5 M12 16 L12 7 M12 13 L7 9.5 M12 13 L17 9.5' },
+      ginkgo: { tones: ['#FFD21F', '#FFC107', '#FFE45C'], path: GINKGO, vein: 'M12 22.5 L12 7 M12 15 L7 8 M12 15 L17 8' },
+      oak: { tones: ['#D9731A', '#B85A12', '#EDA02A'], path: OAK, vein: 'M12 21 L12 4 M12 15 L8 12 M12 15 L16 12 M12 9.5 L9.5 7.5 M12 9.5 L14.5 7.5' },
+      leaf: { tones: ['#8FCB4B', '#B6E01F', '#6FBF3D'], path: LEAF, vein: 'M3.5 20.5 L16 8 M9 15 L9 11 M12.5 11.5 L16 11.5' },
+    }[kind as 'maple' | 'ginkgo' | 'oak' | 'leaf'];
+    g.fillStyle = look.tones[variant % look.tones.length];
     if (back) g.globalAlpha = 0.8;
-    g.fill(new Path2D(maple ? MAPLE : LEAF));
+    g.fill(new Path2D(look.path));
     g.globalAlpha = 1;
-    g.strokeStyle = 'rgba(37,53,77,.45)';
+    g.strokeStyle = 'rgba(80,35,20,.5)';
     g.lineWidth = 0.8;
-    g.stroke(new Path2D(maple ? 'M12 21 L12 23.5 M12 16 L12 7 M12 13 L7 9.5 M12 13 L17 9.5' : 'M3.5 20.5 L16 8 M9 15 L9 11 M12.5 11.5 L16 11.5'));
+    g.stroke(new Path2D(look.vein));
   }
   return c;
 }
@@ -112,14 +120,19 @@ function pick(season: Season, r: number): Kind {
   if (season === 'winter') return 'snow';
   if (season === 'monsoon') return 'rain';
   if (season === 'summer') return 'fly';
-  return r < 0.25 ? 'blossom' : 'sakura'; // spring and autumn: flower petals
+  if (season === 'autumn') {
+    // a mix of leaves and the last sakura petals
+    return r < 0.24 ? 'maple' : r < 0.4 ? 'ginkgo' : r < 0.54 ? 'oak' : r < 0.66 ? 'leaf' : r < 0.86 ? 'sakura' : 'blossom';
+  }
+  return r < 0.25 ? 'blossom' : 'sakura'; // spring: flower petals
 }
 
 /** How many of them: rain and snow need more than petals; all scale with the screen. */
 function amount(season: Season, area: number) {
-  if (season === 'winter') return Math.round(Math.min(64, Math.max(34, area / 26000)));
+  if (season === 'winter') return Math.round(Math.min(80, Math.max(40, area / 21000)));
   if (season === 'monsoon') return Math.round(Math.min(95, Math.max(55, area / 15000)));
   if (season === 'summer') return Math.round(Math.min(30, Math.max(16, area / 42000)));
+  if (season === 'autumn') return Math.round(Math.min(34, Math.max(18, area / 36000)));
   return Math.round(Math.min(26, Math.max(14, area / 45000)));
 }
 
@@ -180,7 +193,7 @@ export function SakuraWind() {
       const mode = kind === 'rain' ? 'rain' : kind === 'fly' ? 'fly' : 'fall';
       const depth = rand(0.55, 1);
       const [front, back] = spriteFor(kind, Math.floor(Math.random() * 3));
-      const small = kind === 'snow' ? 1.15 : kind === 'maple' ? 1.25 : kind === 'blossom' ? 1.15 : 1;
+      const small = kind === 'snow' ? 1.45 : kind === 'blossom' ? 1.15 : kind === 'sakura' ? 1 : 1.12; // leaves stay small, but readable
       return {
         mode,
         len: 12 + depth * 16,

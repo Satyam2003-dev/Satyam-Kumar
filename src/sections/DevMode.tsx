@@ -6,7 +6,6 @@ import { scrollToId } from '../hooks/smoothScroll';
 import { useTheme } from '../hooks/theme';
 import { togglePowerUp } from '../hooks/powerUp';
 import { site } from '../data/profile';
-import { Scramble } from '../components/Scramble';
 import { BgVideo } from '../components/BgVideo';
 import { RocketLaunch } from '../components/RocketLaunch';
 import { Polaroid } from '../components/Avatar';
@@ -66,7 +65,7 @@ function Editor() {
         <span className="ml-3 rounded-t-md border-x-2 border-t-2 border-[var(--win-line)] bg-[var(--win-bg)] px-3 py-0.5 font-mono text-xs text-[var(--dm-ink)]">satyam.ts</span>
         <span className="px-2 font-mono text-xs text-[var(--dm-soft)]">pipeline.yml</span>
       </div>
-      <pre className="min-h-[18.75rem] overflow-hidden whitespace-pre-wrap break-words p-4 font-mono text-[0.78rem] leading-relaxed sm:text-sm" aria-label="satyam.ts: a short profile written as code">
+      <pre className="min-h-[18.75rem] overflow-hidden whitespace-pre-wrap break-words p-4 font-mono text-[0.85rem] leading-relaxed sm:text-sm" aria-label="satyam.ts: a short profile written as code">
         <code>
           {lines.map((line, i) => (
             <div key={i} className="flex">
@@ -225,13 +224,13 @@ function Terminal() {
         <span className="h-3 w-3 rounded-full bg-[#FFC800]" />
         <span className="h-3 w-3 rounded-full bg-lime" />
         <span className="ml-2 font-mono text-xs text-[var(--dm-soft)]">satyam@delhi: ~</span>
-        {ready && <span className="ml-auto font-mono text-[0.7rem] font-bold text-[var(--term-prompt)]">type help ↵</span>}
+        {ready && <span className="ml-auto font-mono text-[0.78rem] font-bold text-[var(--term-prompt)]">type help ↵</span>}
       </div>
       <div
         ref={screen}
         data-lenis-prevent
         onClick={() => input.current?.focus({ preventScroll: true })}
-        className="h-[18.75rem] space-y-2 overflow-y-auto break-words p-4 font-mono text-[0.78rem] leading-relaxed sm:text-sm"
+        className="h-[18.75rem] space-y-2 overflow-y-auto break-words p-4 font-mono text-[0.85rem] leading-relaxed sm:text-sm"
       >
         <div role="log" aria-label="Terminal session" aria-live="polite" className="space-y-2">
           {lines.map((s, i) => (
@@ -329,7 +328,7 @@ function Pipeline() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">how I like to ship</p>
-          <Scramble as="h3" className="display mt-1 text-2xl text-[var(--dm-ink)] md:text-3xl" text="Security built into the pipeline" duration={1100} />
+          <h3 className="display mt-1 text-2xl text-[var(--dm-ink)] md:text-3xl">Security built into the pipeline</h3>
         </div>
         <p className="max-w-sm text-sm text-[var(--dm-soft)]">CI/CD on GitHub Actions with built-in security checks, the kind of pipeline I supported at work.</p>
       </div>
@@ -407,9 +406,9 @@ export function DevMode() {
           </span>
         ))}
       </div>
-      <Divider color="var(--bg)" variant="wave" />
+      <Divider color="var(--s-about-b)" variant="wave" />
       <div className="container-x relative">
-        <SectionHeading eyebrow="dev mode: on" title="HOW I ACTUALLY WORK" highlight="WORK" id="dev-title" scramble />
+        <SectionHeading eyebrow="dev mode: on" title="HOW I ACTUALLY WORK" highlight="WORK" id="dev-title" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0">
           <Editor />
           <Terminal />

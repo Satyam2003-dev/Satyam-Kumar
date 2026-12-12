@@ -35,14 +35,14 @@ export function Footer() {
     <footer className="band relative overflow-clip pt-20">
       {/* wavy top edge */}
       <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-10 w-full -translate-y-[1px]">
-        <path d="M0 0 H1440 V20 C1320 60 1200 0 1080 24 C960 48 840 4 720 26 C600 48 480 2 360 26 C240 50 120 6 0 30 Z" fill="var(--bg-lav)" />
+        <path d="M0 0 H1440 V20 C1320 60 1200 0 1080 24 C960 48 840 4 720 26 C600 48 480 2 360 26 C240 50 120 6 0 30 Z" fill="var(--s-contact-b)" />
       </svg>
       <img src={sunset} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 [[data-theme=dark]_&]:opacity-25" />
       <div
         aria-hidden
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(180deg, var(--band-bg), var(--band-veil) 45%, var(--band-bg))',
+          background: 'var(--footer-bg)',
         }}
       />
       <div aria-hidden className="dot-grid absolute inset-0 opacity-30" />
@@ -101,7 +101,7 @@ export function Footer() {
           © {new Date().getFullYear()} {site.name} · {site.tagline}
           <Heart className="h-3.5 w-3.5 text-pink" />
         </p>
-        <p className="-mt-5 pb-8 text-center font-mono text-[0.7rem] font-bold text-ink-soft opacity-70">psst: ↑ ↑ ↓ ↓ ← → ← → B A, or tap the logo 5 times</p>
+        <p className="-mt-5 pb-8 text-center font-mono text-[0.78rem] font-bold text-ink-soft opacity-70">psst: ↑ ↑ ↓ ↓ ← → ← → B A, or tap the logo 5 times</p>
       </div>
     </footer>
   );

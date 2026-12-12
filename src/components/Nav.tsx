@@ -70,7 +70,7 @@ export function Nav() {
                   href={`#${n.id}`}
                   onClick={(e) => go(e, n.id)}
                   aria-current={active === n.id ? 'true' : undefined}
-                  className={`relative block rounded-full px-3 py-1.5 text-[0.86rem] font-extrabold transition-colors ${active === n.id ? 'text-charcoal' : 'text-ink hover:text-purple'}`}
+                  className={`relative block rounded-full px-3 py-1.5 text-[0.92rem] font-extrabold transition-colors ${active === n.id ? 'text-charcoal' : 'text-ink hover:text-purple'}`}
                 >
                   {active === n.id && (
                     <motion.span

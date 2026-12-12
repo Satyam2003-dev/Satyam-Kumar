@@ -17,7 +17,7 @@ export function Skills() {
 
   return (
     <section id="skills" aria-labelledby="skills-title" className="section bg-bg">
-      <Divider color="var(--bg-lav)" variant="scallop" />
+      <Divider color="var(--s-exp-b)" variant="scallop" />
       <Plus className="absolute left-[10%] top-28 hidden h-6 w-6 text-coral lg:block" />
       <Squiggle className="absolute -right-6 top-40 hidden h-6 w-40 text-lav md:block" />
       <div className="container-x">
@@ -96,7 +96,7 @@ export function Skills() {
                           <TechIcon icon={s.icon} />
                         </span>
                         </span>
-                        <span className="text-[0.95rem] font-extrabold leading-tight">{s.name}</span>
+                        <span className="text-[1rem] font-extrabold leading-tight">{s.name}</span>
                         <span className="text-xs font-semibold leading-snug opacity-75 sm:hidden">{s.tip}</span>
                       </div>
                       <span

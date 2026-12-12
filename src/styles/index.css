@@ -25,15 +25,15 @@
    ------------------------------------------------------------------ */
 :root,
 :root[data-theme='light'] {
-  --bg: #fafbfd;
-  --bg-tint: #cdeeff;
+  --bg: #e2f3ff;
+  --bg-tint: #c2e8ff;
   --bg-blue: #62cfff;
-  --bg-lav: #e0d2ff;
-  --bg-pink: #ffd0e6;
+  --bg-lav: #dacbff;
+  --bg-pink: #ffc7e0;
   --surface: #ffffff;
   --surface-2: #f4f8fc;
-  --ink: #18233a;
-  --ink-soft: #3a475e;
+  --ink: #101a30;
+  --ink-soft: #27344d;
   --border: #25354d;
   --shadow: #25354d;
   --sky: #00a6ff;
@@ -54,7 +54,7 @@
   --dm-veil: rgba(238, 246, 251, 0.82);
   --dm-veil-strong: rgba(238, 246, 251, 0.94);
   --dm-ink: #25354d;
-  --dm-soft: #55657e;
+  --dm-soft: #43526c;
   --win-bg: rgba(255, 255, 255, 0.96);
   --win-bar: #eef2f8;
   --win-line: #25354d;
@@ -70,7 +70,7 @@
   --track: rgba(37, 53, 77, 0.12);
   --packet: #5a1fff;
   --star: #8c5cff;
-  --band-bg: #cfd8ff;
+  --band-bg: #c4d0ff;
   --rain: rgba(70, 105, 150, 0.6);
   --band-veil: rgba(233, 236, 251, 0.86);
   --hand-accent: #5a33c4;
@@ -78,22 +78,22 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #171922;
-  --bg-tint: #1b2030;
-  --bg-blue: #1f2a40;
-  --bg-lav: #221f36;
-  --bg-pink: #2a1f2c;
-  --surface: #222838;
+  --bg: #141236;
+  --bg-tint: #1a2050;
+  --bg-blue: #10346e;
+  --bg-lav: #2a1f68;
+  --bg-pink: #4a1f5c;
+  --surface: #221e55;
   --surface-2: #2a3145;
   --ink: #eef2f8;
-  --ink-soft: #a7b2c6;
+  --ink-soft: #c4cde0;
   --border: #39425c;
   --shadow: #0b0d14;
   --accent: #a6ff00;
   --on-accent: #171922;
   --doodle: #a6ff00;
   --logo-accent: #8c5cff;
-  --dm-bg: #11131c;
+  --dm-bg: #0f0f33;
   --dm-veil: rgba(17, 19, 28, 0.8);
   --dm-veil-strong: rgba(17, 19, 28, 0.95);
   --dm-ink: #eef2f8;
@@ -113,7 +113,7 @@
   --track: rgba(255, 255, 255, 0.1);
   --packet: #ffffff;
   --star: #ffffff;
-  --band-bg: #171922;
+  --band-bg: #141236;
   --band-veil: rgba(23, 25, 34, 0.82);
   --hand-accent: #ff6fb1;
   color-scheme: dark;
@@ -215,6 +215,9 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-weight: 500;
   overflow-x: clip;
   transition:
     background-color 0.4s ease,
@@ -237,6 +240,17 @@ body {
 
 /* in the base layer: unlayered, this would beat utilities such as h-full */
 @layer base {
+  /* tidier line breaks: no lonely last words, headings that balance their lines */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    text-wrap: balance;
+  }
   img {
     max-width: 100%;
     height: auto;
@@ -1577,4 +1591,50 @@ html.power-up .cursor-ring::before {
   .pc-float-up {
     display: none;
   }
+}
+
+/* ---------- section backgrounds ----------
+   Dark mode keeps its flat colours. Light mode gets anime-sky gradients (dawn blue to
+   twilight violet, sunset pink to peach, golden hour): each section fades into the next,
+   and the wavy edges between them are painted in the --s-*-b colour the section above ends on. */
+:root {
+  --s-about-b: var(--bg);
+  --s-exp-b: var(--bg-lav);
+  --s-proj-b: var(--band-bg);
+  --s-edu-b: var(--bg-tint);
+  --s-ach-b: var(--bg);
+  --s-contact-b: var(--bg-lav);
+  --contact-bg: linear-gradient(180deg, var(--bg-blue), var(--bg-lav));
+  --footer-bg: linear-gradient(180deg, var(--band-bg), var(--band-veil) 45%, var(--band-bg));
+}
+:root:not([data-theme='dark']) {
+  --s-about-b: #d3cbff;
+  --s-exp-b: #ffbfe6;
+  --s-proj-b: #ffa9d6;
+  --s-edu-b: #bff3e2;
+  --s-ach-b: #ffc4c4;
+  --s-contact-b: #ff9ccf;
+  --contact-bg: linear-gradient(180deg, #6fd3ff 0%, #b49cff 55%, #ff9ccf 100%);
+  --footer-bg: linear-gradient(180deg, #ff9ccf 0%, #c3b0ff 45%, #93b4ff 100%);
+}
+:root:not([data-theme='dark']) #about {
+  background: linear-gradient(180deg, #a9e4ff 0%, #c4d8ff 50%, var(--s-about-b) 100%);
+}
+:root:not([data-theme='dark']) #experience {
+  background: linear-gradient(165deg, #d9c4ff 0%, #f2c2f5 50%, var(--s-exp-b) 100%);
+}
+:root:not([data-theme='dark']) #skills {
+  background: linear-gradient(180deg, #8edcff 0%, #b5ecff 55%, #fff1b0 100%);
+}
+:root:not([data-theme='dark']) #projects {
+  background: linear-gradient(165deg, #aab9ff 0%, #d4b0ff 50%, var(--s-proj-b) 100%);
+}
+:root:not([data-theme='dark']) section.bg-pinkbg {
+  background: linear-gradient(180deg, #ffb6d9 0%, #ffd2b6 100%);
+}
+:root:not([data-theme='dark']) #education {
+  background: linear-gradient(180deg, #8fdcff 0%, #aeeaf5 55%, var(--s-edu-b) 100%);
+}
+:root:not([data-theme='dark']) #achievements {
+  background: linear-gradient(180deg, #ffe39a 0%, #ffd1b0 55%, var(--s-ach-b) 100%);
 }
