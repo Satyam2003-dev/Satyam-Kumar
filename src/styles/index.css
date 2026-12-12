@@ -403,16 +403,16 @@ body {
     color 0.4s ease;
 }
 [data-theme='dark'] .tint {
-  background: color-mix(in srgb, var(--tint) 32%, var(--surface));
+  background: color-mix(in srgb, var(--tint) 12%, var(--surface));
   color: var(--ink);
-  border-color: color-mix(in srgb, var(--tint) 55%, var(--border));
+  border-color: color-mix(in srgb, var(--tint) 25%, var(--border));
 }
 /* Spot-illustration backgrounds keep more colour so dark outlines stay readable. */
 .tint-art {
   background: var(--tint);
 }
 [data-theme='dark'] .tint-art {
-  background: color-mix(in srgb, var(--tint) 62%, var(--surface));
+  background: color-mix(in srgb, var(--tint) 38%, var(--surface));
 }
 /* Daylight scene artwork is dimmed slightly at night so it does not glare. */
 .scene {
@@ -849,43 +849,6 @@ body {
 }
 .tilt.is-active .tilt-glare {
   opacity: 1;
-}
-
-/* ---------- trailing pointer ring (components/PointerFx.tsx) ---------- */
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 96;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin: -1.125rem 0 0 -1.125rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  will-change: transform;
-}
-.cursor-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  border-radius: 50%;
-  transition:
-    scale 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.3),
-    background-color 0.25s ease,
-    border-color 0.25s ease;
-}
-.cursor-ring.is-on {
-  opacity: 1;
-}
-.cursor-ring.is-hover::before {
-  scale: 1.7;
-  border-color: var(--border);
-  background: color-mix(in srgb, var(--lime) 30%, transparent);
-}
-.cursor-ring.is-down::before {
-  scale: 0.7;
 }
 
 /* ---------- repel ---------- */
