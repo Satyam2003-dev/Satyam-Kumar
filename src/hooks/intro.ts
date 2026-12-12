@@ -20,6 +20,9 @@ if (skipIntro) document.documentElement.classList.add('intro-skip');
 
 /** Remove the HTML curtain: at once when React shows its own, else when its lift ends. */
 export function retireBootCurtain(now: boolean) {
+  // The app is running, so drop the "not loaded" note from the HTML. It sits outside
+  // #root and reveals itself by CSS after 12 s unless it is removed here.
+  document.querySelector('.boot-old')?.remove();
   if (!curtain) return;
   // its lift may be over already: the scripts can arrive long after the first paint
   const lifted = curtain.getAnimations().every((a) => a.playState === 'finished');

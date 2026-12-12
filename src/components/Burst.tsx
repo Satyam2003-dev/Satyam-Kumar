@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useMemo } from 'react';
 
-const colors = ['#C7F04A', '#F2C0CE', '#B8A7E8', '#75B9D7', '#F18B7B', '#FFE7A8'];
+const colors = ['#B6FF1F', '#FF94C2', '#A07CFF', '#1FB2FF', '#FF6B57', '#FFE7A8'];
 
 /** A one-shot confetti burst. Remount it (change `key`) to fire again. */
 export function Burst({ count = 14, radius = 90 }: { count?: number; radius?: number }) {

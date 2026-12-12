@@ -21,7 +21,7 @@ const art: Record<string, { lottie: string; label: string; chips: [string, strin
 };
 
 function Badge({ kind }: { kind: 'shield' | 'lock' | 'spark' | 'check' }) {
-  const fill = { shield: '#B8A7E8', lock: '#FFE7A8', spark: '#C7F04A', check: '#F2C0CE' }[kind];
+  const fill = { shield: '#A07CFF', lock: '#FFE7A8', spark: '#B6FF1F', check: '#FF94C2' }[kind];
   return (
     <svg aria-hidden viewBox="0 0 40 46" className="absolute bottom-3 right-3 h-10 w-9 motion-safe:animate-bounce" style={{ animationDuration: '2.4s' }}>
       {kind === 'lock' ? (
@@ -49,7 +49,7 @@ function InterestArt({ id }: { id: string }) {
   return (
     <div className="relative h-full w-full">
       <Lottie name={a.lottie} className="mx-auto h-full w-full transition-transform duration-500 group-hover:scale-105" label={a.label} />
-      <span aria-hidden className={`${chip} left-2 top-2 bg-[#C7F04A]`}>
+      <span aria-hidden className={`${chip} left-2 top-2 bg-[#B6FF1F]`}>
         {a.chips[0]}
       </span>
       <span aria-hidden className={`${chip} bottom-3 left-2 bg-white`} style={{ animationDelay: '-1.4s' }}>
@@ -66,15 +66,15 @@ function CameraArt() {
     <svg viewBox="0 0 200 150" className="h-full w-full" aria-hidden>
       <g className="motion-safe:animate-float" style={{ transformBox: 'fill-box' }}>
         <rect x="34" y="44" width="132" height="84" rx="16" fill="#fff" stroke={L} strokeWidth="4" />
-        <path d="M70 44 L80 28 H120 L130 44" fill="#B8A7E8" stroke={L} strokeWidth="4" strokeLinejoin="round" />
-        <circle cx="100" cy="86" r="30" fill="#C8E5F2" stroke={L} strokeWidth="4" />
+        <path d="M70 44 L80 28 H120 L130 44" fill="#A07CFF" stroke={L} strokeWidth="4" strokeLinejoin="round" />
+        <circle cx="100" cy="86" r="30" fill="#9EDCFF" stroke={L} strokeWidth="4" />
         <circle cx="100" cy="86" r="18" fill={L} />
         <circle cx="93" cy="79" r="5" fill="#fff" />
         <circle cx="106" cy="92" r="2.5" fill="#fff" opacity=".8" />
         <rect x="140" y="54" width="16" height="10" rx="3" fill="#FFE7A8" stroke={L} strokeWidth="3" />
-        <circle cx="50" cy="58" r="5" fill="#F18B7B" stroke={L} strokeWidth="2.5" />
-        <path d="M58 116 q10 6 20 0" fill="none" stroke="#F2C0CE" strokeWidth="5" strokeLinecap="round" />
-        <path d="M122 116 q10 6 20 0" fill="none" stroke="#F2C0CE" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="50" cy="58" r="5" fill="#FF6B57" stroke={L} strokeWidth="2.5" />
+        <path d="M58 116 q10 6 20 0" fill="none" stroke="#FF94C2" strokeWidth="5" strokeLinecap="round" />
+        <path d="M122 116 q10 6 20 0" fill="none" stroke="#FF94C2" strokeWidth="5" strokeLinecap="round" />
       </g>
       <g
         className="motion-safe:animate-ping"
@@ -84,7 +84,7 @@ function CameraArt() {
           animationDuration: '2.4s',
         }}
       >
-        <path d="M148 20 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#C7F04A" stroke={L} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M148 20 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#B6FF1F" stroke={L} strokeWidth="2.5" strokeLinejoin="round" />
       </g>
       <path d="M22 30 v12 M16 36 h12" stroke={L} strokeWidth="3.5" strokeLinecap="round" />
     </svg>

@@ -82,7 +82,8 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    target: 'es2022',
+    // the oldest browsers Tailwind v4 supports; also sets the CSS syntax level and prefixes
+    target: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 520,
   },

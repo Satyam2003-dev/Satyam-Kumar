@@ -10,7 +10,7 @@ export const site = {
    * Once set, the build adds the canonical link and the share-preview image
    * (public/og.png) for LinkedIn, WhatsApp, X and friends. Leave '' until it is live.
    */
-  url: '',
+  url: 'https://satyam-kumar-dev.vercel.app',
   roles: ['DevOps Engineer at Kimbal', 'DevSecOps & Cybersecurity', 'AI & Cyber Security Student'],
   tagline: 'CREATING. BUILDING. SECURING.',
   altTagline: 'Curious Mind. Creative Soul. Secure Systems.',

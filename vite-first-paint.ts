@@ -10,7 +10,7 @@ import { hero, site } from './src/data/profile';
  *     with the live hero (see hooks/intro.ts for how the two hand over).
  *     KEEP THE COPY IN STEP WITH src/sections/Hero.tsx: same elements, same classes, or the
  *     page shifts when React takes over. No test covers this: compare the two by eye.
- *     Very old browsers that cannot run the site keep this page and its working links;
+ *     If the app never starts (very old browser, blocked script) this page and its links stay;
  *  2. preloads the fonts, the hero picture and the below-the-fold chunk, which the browser
  *     would otherwise only discover after the JavaScript had run;
  *  3. describes the page for search engines and link previews (JSON-LD, and the
@@ -20,15 +20,15 @@ import { hero, site } from './src/data/profile';
 // Plain CSS on purpose: the curtain must cover the page even where the app's layered
 // stylesheet is ignored (old engines) or late. Timings are mirrored in hooks/intro.ts.
 const style = `
-.boot-curtain{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#c8e5f2;color:#18233a;animation:boot-lift .55s cubic-bezier(.76,0,.24,1) .35s forwards}
+.boot-curtain{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#9edcff;color:#18233a;animation:boot-lift .55s cubic-bezier(.76,0,.24,1) .35s forwards}
 html[data-theme=dark] .boot-curtain{background:#1f2a40;color:#eef2f8}
 @keyframes boot-lift{to{transform:translateY(-101%)}}
-.boot-old{position:fixed;left:0;right:0;bottom:0;z-index:201;margin:0;padding:10px 12px;background:#c8e5f2;color:#18233a;font:700 13px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:center;opacity:0;pointer-events:none;animation:boot-old .3s 12s forwards}
+.boot-old{position:fixed;left:0;right:0;bottom:0;z-index:201;margin:0;padding:10px 12px;background:#9edcff;color:#18233a;font:700 13px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:center;opacity:0;pointer-events:none;animation:boot-old .3s 12s forwards}
 .boot-old a{margin:0 6px;color:#4c2db3}
 @keyframes boot-old{to{opacity:1;pointer-events:auto}}
 @media (prefers-reduced-motion:reduce){.boot-curtain{display:none}}
 /* development only: the small centred card shown while Vite compiles */
-.boot{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#c8e5f2;color:#18233a;font:700 28px/1.2 system-ui,sans-serif}
+.boot{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#9edcff;color:#18233a;font:700 28px/1.2 system-ui,sans-serif}
 html[data-theme=dark] .boot{background:#1f2a40;color:#eef2f8}`;
 
 const escape = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -65,7 +65,7 @@ const oldBrowserNote = () => {
     .filter(([, href]) => href)
     .map(([label, href]) => `<a href="${escape(href)}" rel="noreferrer">${label}</a>`)
     .join('');
-  return `<p class="boot-old">This browser cannot run the full animated site. ${links}</p>`;
+  return `<p class="boot-old">The animated site has not loaded yet. Try reloading, or visit: ${links}</p>`;
 };
 
 /** Still copy of the first screen. Mirrors the markup of src/sections/Hero.tsx. */

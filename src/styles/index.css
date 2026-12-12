@@ -26,31 +26,31 @@
 :root,
 :root[data-theme='light'] {
   --bg: #fafbfd;
-  --bg-tint: #eef6fb;
-  --bg-blue: #c8e5f2;
-  --bg-lav: #efeafb;
-  --bg-pink: #fbeef2;
+  --bg-tint: #e0f3ff;
+  --bg-blue: #9edcff;
+  --bg-lav: #ebe1ff;
+  --bg-pink: #ffe2ee;
   --surface: #ffffff;
   --surface-2: #f4f8fc;
   --ink: #18233a;
   --ink-soft: #3a475e;
   --border: #25354d;
   --shadow: #25354d;
-  --sky: #75b9d7;
-  --light-blue: #c8e5f2;
-  --lav: #b8a7e8;
-  --pink: #f2c0ce;
-  --purple: #7951d9;
-  --lime: #c7f04a;
-  --coral: #f18b7b;
+  --sky: #1fb2ff;
+  --light-blue: #9edcff;
+  --lav: #a07cff;
+  --pink: #ff94c2;
+  --purple: #6b35ff;
+  --lime: #b6ff1f;
+  --coral: #ff6b57;
   --navy: #25354d;
   --charcoal: #171922;
-  --accent: #7951d9;
+  --accent: #6b35ff;
   --on-accent: #ffffff;
   --doodle: #25354d;
-  --logo-accent: #7951d9;
+  --logo-accent: #6b35ff;
   /* Dev Mode (code workspace) */
-  --dm-bg: #eef6fb;
+  --dm-bg: #e0f3ff;
   --dm-veil: rgba(238, 246, 251, 0.82);
   --dm-veil-strong: rgba(238, 246, 251, 0.94);
   --dm-ink: #25354d;
@@ -68,9 +68,9 @@
   --term-out: #55657e;
   --stage-idle: #f4f8fc;
   --track: rgba(37, 53, 77, 0.12);
-  --packet: #7951d9;
-  --star: #b8a7e8;
-  --band-bg: #e9ecfb;
+  --packet: #6b35ff;
+  --star: #a07cff;
+  --band-bg: #dfe5ff;
   --rain: rgba(70, 105, 150, 0.6);
   --band-veil: rgba(233, 236, 251, 0.86);
   --hand-accent: #5a33c4;
@@ -89,10 +89,10 @@
   --ink-soft: #a7b2c6;
   --border: #39425c;
   --shadow: #0b0d14;
-  --accent: #c7f04a;
+  --accent: #b6ff1f;
   --on-accent: #171922;
-  --doodle: #c7f04a;
-  --logo-accent: #b8a7e8;
+  --doodle: #b6ff1f;
+  --logo-accent: #a07cff;
   --dm-bg: #11131c;
   --dm-veil: rgba(17, 19, 28, 0.8);
   --dm-veil-strong: rgba(17, 19, 28, 0.95);
@@ -102,12 +102,12 @@
   --win-bar: #1b2030;
   --win-line: #0b0d14;
   --code-ln: #4b5675;
-  --syn-str: #c7f04a;
-  --syn-kw: #f2c0ce;
-  --syn-key: #75b9d7;
+  --syn-str: #b6ff1f;
+  --syn-kw: #ff94c2;
+  --syn-key: #1fb2ff;
   --syn-punct: #8f9bb3;
   --syn-text: #eef2f8;
-  --term-prompt: #c7f04a;
+  --term-prompt: #b6ff1f;
   --term-out: #b4bed0;
   --stage-idle: #2a3145;
   --track: rgba(255, 255, 255, 0.1);
@@ -115,7 +115,7 @@
   --star: #ffffff;
   --band-bg: #171922;
   --band-veil: rgba(23, 25, 34, 0.82);
-  --hand-accent: #f2c0ce;
+  --hand-accent: #ff94c2;
   color-scheme: dark;
 }
 
@@ -348,8 +348,8 @@ body {
     --ink-soft: #b4bed0;
     --border: #0b0d14;
     --shadow: #0b0d14;
-    --accent: #c7f04a;
-    --doodle: #c7f04a;
+    --accent: #b6ff1f;
+    --doodle: #b6ff1f;
     background: #171922;
     color: var(--ink);
   }
@@ -632,9 +632,13 @@ body {
   transform: rotate(12deg);
   animation: rain-fall linear infinite;
 }
+/* transform, not `translate`: every engine can run it off the main thread */
 @keyframes rain-fall {
+  from {
+    transform: translate(0, 0) rotate(12deg);
+  }
   to {
-    translate: -60px 110vh;
+    transform: translate(-60px, 110vh) rotate(12deg);
   }
 }
 .firefly {
@@ -967,14 +971,14 @@ body {
   0%,
   80% {
     opacity: 0;
-    translate: 0 0;
+    transform: translate(0, 0) rotate(-28deg);
   }
   83% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    translate: -420px 220px;
+    transform: translate(-420px, 220px) rotate(-28deg);
   }
 }
 .code-float {

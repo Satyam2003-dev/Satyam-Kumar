@@ -51,7 +51,7 @@ export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }:
           transition={{ type: 'spring', stiffness: 160, damping: 18 }}
         >
           {title.split(' ').map((word, i) => (
-            <span key={word} style={{ color: ['#FFFFFF', '#C7F04A', '#FFB8CF'][i % 3] }}>
+            <span key={word} style={{ color: ['#FFFFFF', '#B6FF1F', '#FFB8CF'][i % 3] }}>
               {word}
             </span>
           ))}
