@@ -7,19 +7,19 @@ function RocketArt({ boost }: { boost: boolean }) {
     <svg viewBox="0 0 80 140" className="h-full w-full overflow-visible" aria-hidden>
       {/* flame */}
       <g className="rocket-flame" style={{ transformOrigin: '40px 104px', transform: `scaleY(${boost ? 1.9 : 1})`, transition: 'transform .25s' }}>
-        <path d="M27 100 Q40 150 53 100 Z" fill="#F18B7B" />
-        <path d="M32 100 Q40 134 48 100 Z" fill="#FFD978" />
+        <path d="M27 100 Q40 150 53 100 Z" fill="#FF6B57" />
+        <path d="M32 100 Q40 134 48 100 Z" fill="#FFD23F" />
         <path d="M36 100 Q40 120 44 100 Z" fill="#fff" />
       </g>
       {/* fins */}
-      <path d="M22 70 L6 98 L24 92 Z" fill="#7951D9" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M58 70 L74 98 L56 92 Z" fill="#7951D9" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M22 70 L6 98 L24 92 Z" fill="#6B35FF" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M58 70 L74 98 L56 92 Z" fill="#6B35FF" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
       {/* body */}
       <path d="M40 4 C62 22 64 62 58 100 L22 100 C16 62 18 22 40 4 Z" fill="#FAFBFD" stroke="#25354D" strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M40 4 C50 12 56 22 58 32 L22 32 C24 22 30 12 40 4 Z" fill="#F2C0CE" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M40 4 C50 12 56 22 58 32 L22 32 C24 22 30 12 40 4 Z" fill="#FF94C2" stroke="#25354D" strokeWidth="3" strokeLinejoin="round" />
       {/* window with a tiny shield */}
-      <circle cx="40" cy="54" r="11" fill="#75B9D7" stroke="#25354D" strokeWidth="3.5" />
-      <path d="M40 47 L46 49.5 L46 54 Q46 59 40 61.5 Q34 59 34 54 L34 49.5 Z" fill="#C7F04A" stroke="#25354D" strokeWidth="1.8" />
+      <circle cx="40" cy="54" r="11" fill="#1FB2FF" stroke="#25354D" strokeWidth="3.5" />
+      <path d="M40 47 L46 49.5 L46 54 Q46 59 40 61.5 Q34 59 34 54 L34 49.5 Z" fill="#B6FF1F" stroke="#25354D" strokeWidth="1.8" />
       <circle cx="44" cy="50" r="2.4" fill="#fff" opacity=".9" />
       {/* belly stripe + nozzle */}
       <path d="M21 82 L59 82" stroke="#25354D" strokeWidth="3" />

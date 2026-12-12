@@ -56,7 +56,7 @@ function Editor() {
     <div ref={ref} className="overflow-hidden rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] shadow-[6px_6px_0_var(--shadow)] backdrop-blur">
       <div className="flex items-center gap-2 border-b-2 border-[var(--win-line)] bg-[var(--win-bar)] px-4 py-2">
         <span className="h-3 w-3 rounded-full bg-coral" />
-        <span className="h-3 w-3 rounded-full bg-[#FFD978]" />
+        <span className="h-3 w-3 rounded-full bg-[#FFD23F]" />
         <span className="h-3 w-3 rounded-full bg-lime" />
         <span className="ml-3 rounded-t-md border-x-2 border-t-2 border-[var(--win-line)] bg-[var(--win-bg)] px-3 py-0.5 font-mono text-xs text-[var(--dm-ink)]">satyam.ts</span>
         <span className="px-2 font-mono text-xs text-[var(--dm-soft)]">pipeline.yml</span>
@@ -106,7 +106,7 @@ function Terminal() {
     <div ref={ref} className="overflow-hidden rounded-2xl border-[2.5px] border-[var(--win-line)] bg-[var(--win-bg)] shadow-[6px_6px_0_var(--shadow)] backdrop-blur">
       <div className="flex items-center gap-2 border-b-2 border-[var(--win-line)] bg-[var(--win-bar)] px-4 py-2">
         <span className="h-3 w-3 rounded-full bg-coral" />
-        <span className="h-3 w-3 rounded-full bg-[#FFD978]" />
+        <span className="h-3 w-3 rounded-full bg-[#FFD23F]" />
         <span className="h-3 w-3 rounded-full bg-lime" />
         <span className="ml-2 font-mono text-xs text-[var(--dm-soft)]">satyam@delhi: ~</span>
       </div>
@@ -245,7 +245,7 @@ export function DevMode() {
           <span
             key={g}
             className="code-float"
-            style={{ left: `${6 + i * 9.5}%`, animationDelay: `${-i * 1.6}s`, fontSize: `${14 + (i % 3) * 6}px`, color: ['#C7F04A', '#F2C0CE', '#75B9D7', '#B8A7E8'][i % 4] }}
+            style={{ left: `${6 + i * 9.5}%`, animationDelay: `${-i * 1.6}s`, fontSize: `${14 + (i % 3) * 6}px`, color: ['#B6FF1F', '#FF94C2', '#1FB2FF', '#A07CFF'][i % 4] }}
           >
             {g}
           </span>

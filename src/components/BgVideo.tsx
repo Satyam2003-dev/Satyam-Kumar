@@ -29,12 +29,24 @@ export function BgVideo({ src, fallback, className = '' }: { src: string; fallba
     return () => io.disconnect();
   }, [allowed]);
 
+  // H.264 first (hardware decoded almost everywhere); the WebM copy is for builds
+  // without it, such as plain Chromium on some Linux systems
+  const [source] = useState(() =>
+    document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? src : src.replace(/\.mp4$/, '.webm'),
+  );
+
   // play only once the source is attached and the section is on screen
   useEffect(() => {
     const v = ref.current;
     if (!v || !near) return;
-    if (visible) void v.play().catch(() => {});
-    else v.pause();
+    if (!visible) return v.pause();
+    // some browsers (iOS low power mode, strict autoplay settings) refuse until the
+    // visitor has touched the page: try again on the first tap, click or key press
+    const events = ['pointerup', 'keydown'] as const;
+    const retry = () => void v.play().catch(() => {});
+    v.muted = true;
+    v.play().catch(() => events.forEach((e) => addEventListener(e, retry, { once: true })));
+    return () => events.forEach((e) => removeEventListener(e, retry));
   }, [near, visible]);
 
   return (
@@ -44,7 +56,7 @@ export function BgVideo({ src, fallback, className = '' }: { src: string; fallba
         <video
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
-          src={near ? src : undefined}
+          src={near ? source : undefined}
           muted
           loop
           playsInline

@@ -11,7 +11,7 @@ export function ClickSparks() {
     layer.className = 'spark-layer';
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
-    const colors = ['#C7F04A', '#F2C0CE', '#B8A7E8', '#75B9D7', '#FFD978'];
+    const colors = ['#B6FF1F', '#FF94C2', '#A07CFF', '#1FB2FF', '#FFD23F'];
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       for (let i = 0; i < 8; i++) {
@@ -139,19 +139,19 @@ const palette: Record<Kind, [string, string][]> = {
     ['#FDD9E4', '#F29AB7'],
   ],
   maple: [
-    ['#F18B7B', '#B9442F'],
+    ['#FF6B57', '#B9442F'],
     ['#E4553F', '#8E2E1E'],
     ['#F2A65A', '#B8651F'],
   ],
   flower: [
-    ['#B8A7E8', '#FFD978'],
+    ['#A07CFF', '#FFD23F'],
     ['#D9CCF7', '#F2C14E'],
   ],
   ginkgo: [['#F2C14E', '#C79A2B']],
-  snow: [['#FFFFFF', '#B8A7E8']],
+  snow: [['#FFFFFF', '#A07CFF']],
   leaf: [
     ['#8FCB8B', '#4E8E4A'],
-    ['#C7F04A', '#7FA51E'],
+    ['#B6FF1F', '#7FA51E'],
   ],
 };
 const mixes: Record<Season, Kind[]> = {
