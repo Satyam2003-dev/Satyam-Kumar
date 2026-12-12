@@ -329,8 +329,8 @@ export function AnimeSky({ theme }: { theme: 'light' | 'dark' }) {
   const isNight = phase === 'night';
   const showStars = phase === 'night' || phase === 'dusk' || (phase === 'dawn' && progress < 0.02);
   // body travels along an arc across the top of the hero
-  // arc across the whole top of the hero: it peaks in the free space above the portrait
-  const x = 12 + progress * 82;
+  // arc across the left and middle of the hero: it never runs behind the portrait and its speech bubble
+  const x = 8 + progress * 46;
   // the sky box starts 20% above the hero, so keep the whole arc inside the part you can see
   const y = 56 - Math.sin(progress * Math.PI) * 28.5;
   const glow = {

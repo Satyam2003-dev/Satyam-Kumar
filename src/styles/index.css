@@ -1604,6 +1604,10 @@ html.power-up .cursor-ring::before {
   --s-edu-b: var(--bg-tint);
   --s-ach-b: var(--bg);
   --s-contact-b: var(--bg-lav);
+  --s-skills-b: var(--bg);
+  --s-proj-a: var(--band-bg);
+  --s-int-b: var(--bg-pink);
+  --s-edu-a: var(--bg-tint);
   --contact-bg: linear-gradient(180deg, var(--bg-blue), var(--bg-lav));
   --footer-bg: linear-gradient(180deg, var(--band-bg), var(--band-veil) 45%, var(--band-bg));
 }
@@ -1614,26 +1618,30 @@ html.power-up .cursor-ring::before {
   --s-edu-b: #bff3e2;
   --s-ach-b: #ffc4c4;
   --s-contact-b: #ff9ccf;
+  --s-skills-b: #fff1b0;
+  --s-proj-a: #aab9ff;
+  --s-int-b: #ffd2b6;
+  --s-edu-a: #8fdcff;
   --contact-bg: linear-gradient(180deg, #6fd3ff 0%, #b49cff 55%, #ff9ccf 100%);
   --footer-bg: linear-gradient(180deg, #ff9ccf 0%, #c3b0ff 45%, #93b4ff 100%);
 }
 :root:not([data-theme='dark']) #about {
-  background: linear-gradient(180deg, #a9e4ff 0%, #c4d8ff 50%, var(--s-about-b) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, #a9e4ff 22%, #c4d8ff 60%, var(--s-about-b) 100%);
 }
 :root:not([data-theme='dark']) #experience {
-  background: linear-gradient(165deg, #d9c4ff 0%, #f2c2f5 50%, var(--s-exp-b) 100%);
+  background: linear-gradient(180deg, #d9c4ff 0%, #f2c2f5 50%, var(--s-exp-b) 100%);
 }
 :root:not([data-theme='dark']) #skills {
-  background: linear-gradient(180deg, #8edcff 0%, #b5ecff 55%, #fff1b0 100%);
+  background: linear-gradient(180deg, #8edcff 0%, #b5ecff 55%, var(--s-skills-b) 100%);
 }
 :root:not([data-theme='dark']) #projects {
-  background: linear-gradient(165deg, #aab9ff 0%, #d4b0ff 50%, var(--s-proj-b) 100%);
+  background: linear-gradient(180deg, var(--s-proj-a) 0%, #d4b0ff 50%, var(--s-proj-b) 100%);
 }
 :root:not([data-theme='dark']) section.bg-pinkbg {
-  background: linear-gradient(180deg, #ffb6d9 0%, #ffd2b6 100%);
+  background: linear-gradient(180deg, #ffb6d9 0%, var(--s-int-b) 100%);
 }
 :root:not([data-theme='dark']) #education {
-  background: linear-gradient(180deg, #8fdcff 0%, #aeeaf5 55%, var(--s-edu-b) 100%);
+  background: linear-gradient(180deg, var(--s-edu-a) 0%, #aeeaf5 55%, var(--s-edu-b) 100%);
 }
 :root:not([data-theme='dark']) #achievements {
   background: linear-gradient(180deg, #ffe39a 0%, #ffd1b0 55%, var(--s-ach-b) 100%);

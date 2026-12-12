@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { HeroPetals } from './Ambient';
 
 /** Full-width anime landscape with slow parallax and a big line of type over it. */
-export function SceneBanner({ image, title, kicker, fadeTo = 'var(--band-bg)' }: { image: string; title: string; kicker: string; fadeTo?: string }) {
+export function SceneBanner({ image, title, kicker, fadeTo = 'var(--s-proj-b)' }: { image: string; title: string; kicker: string; fadeTo?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({

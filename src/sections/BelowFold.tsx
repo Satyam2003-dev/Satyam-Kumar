@@ -32,11 +32,11 @@ export default function BelowFold() {
         <DevMode />
         <Experience />
         <Skills />
-        <SlangMarquee above="var(--bg)" below="var(--band-bg)" />
+        <SlangMarquee above="var(--s-skills-b)" below="var(--s-proj-a)" />
         <Projects />
         <SceneBanner image={starryCity} kicker="where creativity meets security" title="CREATING. BUILDING. SECURING." />
         <Interests />
-        <SlangMarquee tone="pink" reverse above="var(--bg-pink)" below="var(--bg-tint)" />
+        <SlangMarquee tone="pink" reverse above="var(--s-int-b)" below="var(--s-edu-a)" />
         <Education />
         <Achievements />
         <Contact />
