@@ -78,43 +78,43 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #251236;
-  --bg-tint: #371a50;
-  --bg-blue: #42106e;
-  --bg-lav: #461f68;
-  --bg-pink: #4a1f5c;
-  --surface: #3b1e55;
-  --surface-2: #39244b;
-  --ink: #f3eef8;
-  --ink-soft: #d3c2e2;
-  --border: #4c3065;
-  --shadow: #100a15;
+  --bg: #0e0e10;
+  --bg-tint: #151518;
+  --bg-blue: #19191d;
+  --bg-lav: #1c1c21;
+  --bg-pink: #1f1a1e;
+  --surface: #1b1b1f;
+  --surface-2: #25252a;
+  --ink: #f2f2f4;
+  --ink-soft: #c9c9d0;
+  --border: #3a3a42;
+  --shadow: #050506;
   --accent: #a6ff00;
-  --on-accent: #1d1326;
+  --on-accent: #111113;
   --doodle: #a6ff00;
   --logo-accent: #b35cff;
-  --dm-bg: #220f33;
-  --dm-veil: rgba(23, 15, 30, 0.8);
-  --dm-veil-strong: rgba(23, 15, 30, 0.95);
-  --dm-ink: #f3eef8;
-  --dm-soft: #c3add7;
-  --win-bg: rgba(30, 19, 39, 0.95);
-  --win-bar: #261833;
-  --win-line: #100a15;
-  --code-ln: #623e82;
+  --dm-bg: #0b0b0d;
+  --dm-veil: rgba(10, 10, 12, 0.8);
+  --dm-veil-strong: rgba(10, 10, 12, 0.95);
+  --dm-ink: #f2f2f4;
+  --dm-soft: #b9b9c2;
+  --win-bg: rgba(18, 18, 21, 0.95);
+  --win-bar: #1c1c20;
+  --win-line: #050506;
+  --code-ln: #55555f;
   --syn-str: #a6ff00;
   --syn-kw: #ff6fb1;
-  --syn-key: #8800ff;
-  --syn-punct: #a380c2;
-  --syn-text: #f3eef8;
+  --syn-key: #b9a0ff;
+  --syn-punct: #8e8e99;
+  --syn-text: #f2f2f4;
   --term-prompt: #a6ff00;
-  --term-out: #c3add7;
-  --stage-idle: #39244b;
+  --term-out: #b9b9c2;
+  --stage-idle: #25252a;
   --track: rgba(255, 255, 255, 0.1);
   --packet: #ffffff;
   --star: #ffffff;
-  --band-bg: #251236;
-  --band-veil: rgba(29, 19, 38, 0.82);
+  --band-bg: #0e0e10;
+  --band-veil: rgba(18, 18, 20, 0.82);
   --hand-accent: #ff6fb1;
   color-scheme: dark;
 }
@@ -356,15 +356,15 @@ body {
   }
   /* dark featured bands stay dark in both themes */
   .band-dark {
-    --surface: #222838;
-    --surface-2: #2a3145;
-    --ink: #eef2f8;
-    --ink-soft: #b4bed0;
-    --border: #0b0d14;
-    --shadow: #0b0d14;
+    --surface: #1c1c20;
+    --surface-2: #26262b;
+    --ink: #f2f2f4;
+    --ink-soft: #b9b9c2;
+    --border: #050506;
+    --shadow: #050506;
     --accent: #a6ff00;
     --doodle: #a6ff00;
-    background: #171922;
+    background: #121214;
     color: var(--ink);
   }
   /* Featured band: soft periwinkle in light mode, charcoal in dark mode */
@@ -374,12 +374,12 @@ body {
     transition: background-color 0.4s ease;
   }
   [data-theme='dark'] .band {
-    --surface: #222838;
-    --surface-2: #2a3145;
-    --ink: #eef2f8;
-    --ink-soft: #b4bed0;
-    --border: #0b0d14;
-    --shadow: #0b0d14;
+    --surface: #1c1c20;
+    --surface-2: #26262b;
+    --ink: #f2f2f4;
+    --ink-soft: #b9b9c2;
+    --border: #050506;
+    --shadow: #050506;
   }
   .dot-grid {
     background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1.4px, transparent 1.4px);
@@ -431,7 +431,7 @@ body {
   background: #fff;
 }
 [data-theme='dark'] .lottie-card {
-  background: #eef2f8;
+  background: #e9e9ee;
 }
 
 /* ---------- anime sky ---------- */
@@ -1205,72 +1205,6 @@ body {
   }
 }
 
-/* ---------- power-up mode (hooks/powerUp.ts): neon outlines everywhere ---------- */
-html.power-up .sticker,
-html.power-up .sticker-sm,
-html.power-up .btn {
-  box-shadow:
-    4px 4px 0 var(--shadow),
-    0 0 0 2px var(--lime),
-    0 0 22px 4px color-mix(in srgb, var(--purple) 55%, transparent);
-}
-html.power-up h1,
-html.power-up h2 {
-  animation: power-text 1.4s ease-in-out infinite alternate;
-}
-@keyframes power-text {
-  from {
-    text-shadow: 0 0 10px color-mix(in srgb, var(--lime) 80%, transparent);
-  }
-  to {
-    text-shadow: 0 0 22px color-mix(in srgb, var(--pink) 90%, transparent);
-  }
-}
-html.power-up .cursor-ring::before {
-  border-color: var(--lime);
-  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--lime) 70%, transparent);
-}
-.power-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lime) 55%, transparent) 0 2deg, transparent 2deg 9deg);
-  mask-image: radial-gradient(circle, transparent 18%, #000 62%);
-  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 62%);
-}
-.power-word {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 301;
-  pointer-events: none;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 11vw, 7rem);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--lime);
-  -webkit-text-stroke: 3px #25354d;
-  paint-order: stroke fill;
-  text-shadow: 6px 6px 0 #25354d;
-}
-.power-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.25rem;
-  z-index: 301;
-  translate: -50% 0;
-  padding: 0.5rem 1rem;
-  border: 2.5px solid var(--border);
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--charcoal);
-  font-weight: 800;
-  font-size: 0.9rem;
-  box-shadow: 4px 4px 0 var(--shadow);
-}
 /* fixed-width glyphs: a wide one over a narrow letter (i, l) must not spill onto its neighbours */
 .scr-ch[data-ch]::after {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;

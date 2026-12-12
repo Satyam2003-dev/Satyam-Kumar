@@ -21,7 +21,7 @@ import { hero, site } from './src/data/profile';
 // stylesheet is ignored (old engines) or late. Timings are mirrored in hooks/intro.ts.
 const style = `
 .boot-curtain{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#9edcff;color:#18233a;animation:boot-lift .55s cubic-bezier(.76,0,.24,1) .35s forwards}
-html[data-theme=dark] .boot-curtain{background:#1f2a40;color:#eef2f8}
+html[data-theme=dark] .boot-curtain{background:#16161a;color:#eef2f8}
 @keyframes boot-lift{to{transform:translateY(-101%)}}
 .boot-old{position:fixed;left:0;right:0;bottom:0;z-index:201;margin:0;padding:10px 12px;background:#9edcff;color:#18233a;font:700 13px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:center;opacity:0;pointer-events:none;animation:boot-old .3s 12s forwards}
 .boot-old a{margin:0 6px;color:#4c2db3}
@@ -29,7 +29,7 @@ html[data-theme=dark] .boot-curtain{background:#1f2a40;color:#eef2f8}
 @media (prefers-reduced-motion:reduce){.boot-curtain{display:none}}
 /* development only: the small centred card shown while Vite compiles */
 .boot{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#9edcff;color:#18233a;font:700 28px/1.2 system-ui,sans-serif}
-html[data-theme=dark] .boot{background:#1f2a40;color:#eef2f8}`;
+html[data-theme=dark] .boot{background:#16161a;color:#eef2f8}`;
 
 const escape = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 

@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
-import { makeTapCounter } from '../hooks/powerUp';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { nav } from '../data/profile';
@@ -17,8 +16,6 @@ export function Nav() {
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
-  // five quick taps on the logo: secret power-up mode (hooks/powerUp.ts)
-  const tap = useMemo(() => makeTapCounter(), []);
 
   useMotionValueEvent(scrollY, 'change', (y) => setCompact(y > 40));
 
@@ -56,10 +53,7 @@ export function Nav() {
         >
           <a
             href="#home"
-            onClick={(e) => {
-              if (tap()) e.preventDefault();
-              else go(e, 'home');
-            }} className="shrink-0 px-1 text-ink sm:px-2" aria-label="SATYAM. Back to top">
+            onClick={(e) => go(e, 'home')} className="shrink-0 px-1 text-ink sm:px-2" aria-label="SATYAM. Back to top">
             <Logo />
           </a>
 

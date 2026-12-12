@@ -4,7 +4,6 @@ import { CheckCircle2, GitCommitHorizontal, Hammer, KeyRound, Rocket, TestTube2 
 import { SectionHeading } from '../components/SectionHeading';
 import { scrollToId } from '../hooks/smoothScroll';
 import { useTheme } from '../hooks/theme';
-import { togglePowerUp } from '../hooks/powerUp';
 import { site } from '../data/profile';
 import { BgVideo } from '../components/BgVideo';
 import { RocketLaunch } from '../components/RocketLaunch';
@@ -106,7 +105,6 @@ const HELP = [
   'contact           jump to the contact form',
   'socials           where to find me',
   'theme             switch light / dark',
-  'powerup           ✦ try it',
   'sudo hire satyam  you know you want to',
   'clear             clean the screen',
 ];
@@ -147,8 +145,6 @@ function run(input: string, toggleTheme: () => void): string[] | 'clear' {
     case 'theme':
       toggleTheme();
       return ['theme switched ✓'];
-    case 'powerup':
-      return [togglePowerUp() ? '⚡ POWER UP! neon mode on' : 'power-up mode off'];
     case 'sudo':
       if (/^hire\s+satyam/i.test(arg)) {
         setTimeout(() => scrollToId('contact'), 1200);

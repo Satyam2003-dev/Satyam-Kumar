@@ -119,7 +119,7 @@ export function Hero() {
       </motion.div>
       <HeroPetals />
       {/* the hero melts into the next section instead of ending on a line */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-44 bg-gradient-to-b from-transparent to-[var(--s-about-a)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-56" style={{ background: 'linear-gradient(180deg, transparent, var(--s-about-a) 62%)' }} />
       </div>
       <AnimeSticker name="shiba-stare" caption="psst… scroll" className="absolute bottom-28 left-3 z-20 hidden 2xl:block" size="h-24 w-24" tilt={-3} delay={1.4} />
 

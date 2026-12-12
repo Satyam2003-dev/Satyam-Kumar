@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './hooks/theme';
 import { startSmoothScroll } from './hooks/smoothScroll';
 import { useOffscreenPause } from './hooks/useOffscreenPause';
-import { usePowerUpKeys } from './hooks/powerUp';
 import { Nav } from './components/Nav';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Loader } from './components/Loader';
@@ -44,7 +43,6 @@ function useIdle() {
 export function App() {
   useEffect(() => startSmoothScroll(), []);
   useOffscreenPause();
-  usePowerUpKeys();
   // decoration only: mounted once the hero is up, so it never competes with the first paint
   const idle = useIdle();
   // Vercel Web Analytics (page views only, no cookies). Loaded once the page is idle;
